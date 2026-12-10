@@ -65,10 +65,11 @@ for call in (lambda: curl_cffi.requests.get('https://example.com'), lambda: _htt
         call()
     except safe_jobfeed.Refused:
         refused += 1
-print(refused, 'applications' in sys.modules)
+from jobfeed import main as jm
+print(refused, 'applications' in sys.modules, jm.scrape_heavy_targets is safe_jobfeed.guarded_heavy_targets)
 '''.format(root=str(ROOT), up=str(upstream))
         result = subprocess.run([sys.executable, '-c', code], cwd=upstream, capture_output=True, text=True, timeout=120)
-        self.assertEqual(result.stdout.strip(), '3 False', result.stderr[-2000:])
+        self.assertEqual(result.stdout.strip(), '3 False True', result.stderr[-2000:])
 
     # --- scan quotidien
     def test_plan_prioritises_least_recent_attempt(self):
