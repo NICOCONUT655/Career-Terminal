@@ -73,11 +73,30 @@ jobs:
             commit -q -m "État du $(date -u +%F)"
           git push -q --force origin HEAD:refs/heads/etat
 
+      - name: Instantané hebdomadaire (dimanche, 8 semaines conservées)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [ "$(date -u +%u)" = "7" ]; then
+            git -C etat push -q --force origin "HEAD:refs/heads/etat-sem-$(date -u +%G-%V)"
+            git ls-remote --heads origin 'etat-sem-*' | awk '{print $2}' | sed 's#refs/heads/##' | sort | head -n -8 \
+              | while read -r old; do git push -q origin --delete "$old"; done
+          fi
+
       - name: Briefing (ticket GitHub, notifié par e-mail)
         if: steps.rapport.outcome == 'success'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python notify_github.py
+
+      - name: Veille des mises à jour Jobfeed (dimanche)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%u)" = "7" ]; then python upstream_check.py; fi
 
       - name: Signaler un rapport en échec
         if: steps.rapport.outcome != 'success'

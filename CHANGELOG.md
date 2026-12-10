@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 — tri, rapport lisible, 423 employeurs
+
+- Rapport Excel refondu : accueil avec tuiles et liens, colonnes Entreprise (icône de famille), Poste, Niveau, Lieu (ville unifiée et drapeau), Catégorie, Pertinence (étoiles) et lien « Ouvrir ↗ ». Les tableaux sont filtrables et les ID masqués. Les onglets techniques sont gris et placés en fin de classeur.
+- Tri dans la colonne Action (poubelle, postulé, favori, masquer l'entreprise) et enregistrement par `trier_et_actualiser.cmd`. Le fichier `decisions.csv` est partagé avec le cloud. Nouveaux onglets POSTULÉES, FAVORIS, CORBEILLE, OUVERTS et DÉCOUVERTE.
+- Pertinence sur 0–100 en 4 niveaux. Les postes manager ou sénior sont exclus des onglets de travail et l'année doit correspondre à la diplomation 2028. Les deadlines passées sont retirées des onglets de travail.
+- Ajout de la liste personnelle (135 entreprises, `entreprises_perso.csv`), de CDPQ et de 6 nouveaux flux Workday (U.S. Bancorp, Capital One, Lloyd's, Hiscox, Howden, Airbus). Palier Découverte avec tous les autres employeurs éligibles de Jobfeed, soit 423 employeurs en collecte automatique.
+- E-mail : top 10 des nouvelles cibles, deadlines de tes candidatures et favoris, sources en panne depuis 3 jours ou plus, récapitulatif du dimanche.
+- Instantané hebdomadaire de l'état (8 semaines) et rappel trimestriel si Jobfeed évolue en amont (mise à jour jamais automatique).
+- 39 tests.
+
 ## 2026-12-10 — mise en service cloud
 
 - Déploiement sans secret : branche privée `etat` (bases compressées, contrôle d’intégrité, refus de toute baisse du nombre d’offres canoniques), workflow quotidien avec un budget de collecte de 22 min.

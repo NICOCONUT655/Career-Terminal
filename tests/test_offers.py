@@ -67,7 +67,7 @@ class TestControl(unittest.TestCase):
         self.assertEqual(applications, {})
 
     def test_application_notes_survive_refresh_and_alias_merge(self):
-        from terminal import export
+        from report import export
         path = ROOT / f'{uuid4().hex}.xlsx'
         edited = ROOT / f'{uuid4().hex}.xlsx'
         report = ROOT / f'{uuid4().hex}.xlsx'

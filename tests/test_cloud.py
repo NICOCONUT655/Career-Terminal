@@ -40,7 +40,9 @@ class TestCloud(unittest.TestCase):
         rows = build(targets, [('Citi', 'Banques'), ('Inconnue', 'Banques')], 5)
         self.assertEqual(rows[0][:2], ['Citi', 'Citigroup'])
         self.assertEqual(rows[1][5], 'manuel')
-        self.assertEqual(len({r[0] for r in rows if r[5] == 'auto'}), 5)
+        self.assertEqual(len({r[0] for r in rows if r[5] == 'auto' and r[4] < 3}), 5)
+        self.assertEqual(len({r[0] for r in rows if r[5] == 'auto'}), 11)  # the rest is scanned as « Découverte »
+        self.assertEqual({r[4] for r in rows[7:]}, {3})
 
     def test_real_coverage_has_200_automatic_employers(self):
         from coverage import read_coverage
@@ -171,12 +173,12 @@ print(refused, 'applications' in sys.modules, jm.scrape_heavy_targets is safe_jo
                    'health': {'Collecte terminee': 1}}
         links = {'report': 'r', 'ics': 'i', 'run': 'u'}
         title, body = build_briefing(summary, dt.date(2026, 12, 13), links)
-        self.assertIn('1 PRIORITAIRE', title)
-        self.assertIn('Perspectives de la semaine', body)
+        self.assertIn('🔴 1 nouvelle(s) cible(s)', title)
+        self.assertIn('Récap du dimanche', body)
         self.assertIn('[Summer Analyst](https://example.com/1)', body)
         title, body = build_briefing(dict(summary, new_match_rows=[]), dt.date(2026, 12, 14), links)
-        self.assertNotIn('PRIORITAIRE', title)
-        self.assertNotIn('Perspectives', body)
+        self.assertIn('aucune nouvelle cible', title)
+        self.assertNotIn('Récap', body)
         self.assertNotIn('candidature', json.dumps(summary))
 
 

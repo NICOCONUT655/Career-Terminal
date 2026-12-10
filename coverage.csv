@@ -1,236 +1,508 @@
-﻿entreprise,cible_jobfeed,famille,ats,palier,mode,raison
-Goldman Sachs,Goldman Sachs,Banques internationales,goldman,1,manuel,Conditions d’utilisation restrictives : alertes officielles uniquement.
-J.P. Morgan,J.P. Morgan,Banques internationales,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples."
-Morgan Stanley,Morgan Stanley,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-HSBC,HSBC,Banques internationales,eightfold,1,auto,"Flux public, requêtes HTTP simples."
-Citi,Citigroup,Banques internationales,talentbrew,1,auto,"Flux public, requêtes HTTP simples."
-Barclays,Barclays,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-UBS,UBS,Banques internationales,brassring_hosted,1,auto,"Flux public, requêtes HTTP simples."
-Deutsche Bank,Deutsche Bank,Banques internationales,beesite,1,auto,"Flux public, requêtes HTTP simples."
-Bank of America,Bank of America,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-ING,ING Wholesale Banking,Banques internationales,talentbrew,1,auto,"Flux public, requêtes HTTP simples."
-Nomura,Nomura,Banques internationales,successfactors,1,auto,"Flux public, requêtes HTTP simples."
-Macquarie,Macquarie Group,Banques internationales,avature,1,auto,"Flux public, requêtes HTTP simples."
-Standard Chartered,Standard Chartered,Banques internationales,successfactors_api,1,auto,"Flux public, requêtes HTTP simples."
-MUFG,MUFG,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-Mizuho,Mizuho (EMEA),Banques internationales,successfactors_dwr,1,auto,"Flux public, requêtes HTTP simples."
-Mizuho,Mizuho (Americas),Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-RBC,RBC Capital Markets,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-RBC,RBC Capital Markets (Campus),Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-TD Securities,TD Securities,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples."
-Scotiabank,Scotiabank Global Banking and Markets,Banques internationales,successfactors,1,auto,"Flux public, requêtes HTTP simples."
-BNP Paribas,BNP Paribas,Banques françaises,bnpparibas_paced,1,manuel,Connecteur amont fondé sur une rotation de sessions après HTTP 403.
-BGL BNP Paribas,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Société Générale,Société Générale,Banques françaises,societegenerale,1,auto,"Flux public, requêtes HTTP simples."
-Crédit Agricole CIB,Crédit Agricole CIB,Banques françaises,talentsoft,1,auto,"Flux public, requêtes HTTP simples."
-Natixis CIB,Natixis CIB,Banques françaises,bpce,1,manuel,Connecteur bpce exclu (accès non standard ou manuel).
-Crédit Mutuel Arkéa,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-La Banque Postale,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-ODDO BHF,ODDO BHF Asset Management,Banques françaises,generic,1,manuel,Connecteur generic exclu (accès non standard ou manuel).
-Rothschild & Co,Rothschild & Co,Banques françaises,workday,1,auto,"Flux public, requêtes HTTP simples."
-Lazard,Lazard,Banques françaises,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples."
-BRED,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Jane Street,Jane Street,Trading et market making,janestreet,1,auto,"Flux public, requêtes HTTP simples."
-Optiver,Optiver,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-IMC,IMC Trading,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Flow Traders,Flow Traders,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-DRW,DRW,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Citadel Securities,Citadel Securities,Trading et market making,citadel,1,manuel,Connecteur citadel exclu (accès non standard ou manuel).
-SIG,SIG (Susquehanna),Trading et market making,jibe,1,auto,"Flux public, requêtes HTTP simples."
-Maven Securities,Maven Securities,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Jump Trading,Jump Trading,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-XTX Markets,XTX Markets,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Tower Research,Tower Research Capital,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Akuna Capital,Akuna Capital,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Vitol,Vitol,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples."
-Trafigura,Trafigura,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-Glencore,Glencore,Commodities et énergie,glencore,1,auto,"Flux public, requêtes HTTP simples."
-Gunvor,Gunvor Group,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-Mercuria,Mercuria Energy Group,Commodities et énergie,wp_job,1,manuel,Connecteur wp_job exclu (accès non standard ou manuel).
-TotalEnergies,TotalEnergies Trading,Commodities et énergie,avature,1,auto,"Flux public, requêtes HTTP simples."
-Shell,Shell Trading & Supply,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-BP,BP Supply & Trading,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-BP,BP Supply & Trading (Early Careers),Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-ENGIE,Engie Global Markets,Commodities et énergie,successfactors_api,1,auto,"Flux public, requêtes HTTP simples."
-EDF Trading,EDF Trading,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-Axpo,Axpo Group,Commodities et énergie,teamtailor,1,auto,"Flux public, requêtes HTTP simples."
-Cargill,Cargill,Commodities et énergie,talentbrew,1,auto,"Flux public, requêtes HTTP simples."
-Louis Dreyfus Company,Louis Dreyfus Company,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples."
-MET Group,MET Group,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples."
-RWE,RWE Supply & Trading,Commodities et énergie,rwe,1,auto,"Flux public, requêtes HTTP simples."
-Freepoint Commodities,Freepoint Commodities,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples."
-BlackRock,BlackRock,Gestion d’actifs et hedge funds,talentbrew,1,auto,"Flux public, requêtes HTTP simples."
-Amundi,Amundi,Gestion d’actifs et hedge funds,talentsoft,1,auto,"Flux public, requêtes HTTP simples."
-PIMCO,PIMCO,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples."
-Fidelity,Fidelity International,Gestion d’actifs et hedge funds,talnet,1,auto,"Flux public, requêtes HTTP simples."
-Schroders,Schroders,Gestion d’actifs et hedge funds,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples."
-Man Group,Man Group / Man AHL,Gestion d’actifs et hedge funds,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Point72,Point72 Asset Management,Gestion d’actifs et hedge funds,greenhouse,1,auto,"Flux public, requêtes HTTP simples."
-Millennium,Millennium Management,Gestion d’actifs et hedge funds,eightfold,1,auto,"Flux public, requêtes HTTP simples."
-Millennium,Millennium Management (Campus),Gestion d’actifs et hedge funds,eightfold,1,auto,"Flux public, requêtes HTTP simples."
-Brevan Howard,Brevan Howard,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples."
-Marshall Wace,Marshall Wace,Gestion d’actifs et hedge funds,manual,1,manuel,Connecteur manual exclu (accès non standard ou manuel).
-Balyasny,Balyasny Asset Management,Gestion d’actifs et hedge funds,balyasny,1,auto,"Flux public, requêtes HTTP simples."
-Carmignac,Carmignac,Gestion d’actifs et hedge funds,manual,1,manuel,Connecteur manual exclu (accès non standard ou manuel).
-DNCA,,Gestion d’actifs et hedge funds,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Candriam,Candriam,Gestion d’actifs et hedge funds,talentsoft,1,auto,"Flux public, requêtes HTTP simples."
-Robeco,Robeco,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples."
-Capital Group,Capital Group,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples."
-Tikehau Capital,Tikehau Capital,Gestion d’actifs et hedge funds,talentview,1,manuel,Connecteur talentview exclu (accès non standard ou manuel).
-Leonteq,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Marex,Marex,Produits structurés et courtiers,breezy,1,auto,"Flux public, requêtes HTTP simples."
-TP ICAP,TP ICAP,Produits structurés et courtiers,workday,1,auto,"Flux public, requêtes HTTP simples."
-BGC Group,BGC Group,Produits structurés et courtiers,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples."
-Kepler Cheuvreux,Kepler Cheuvreux,Produits structurés et courtiers,teamtailor,1,auto,"Flux public, requêtes HTTP simples."
-Aurel BGC,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Sigma Investissement,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Equitim,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-iCapital,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Silex,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-FinIQ,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Vontobel,Vontobel,Produits structurés et courtiers,workday,1,auto,"Flux public, requêtes HTTP simples."
-Business France,,VIE,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.
-Alantra,Alantra,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Arcano Partners,Arcano Partners,Global Investment Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-Bank of America,Bank of America (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-Carlsquare,Carlsquare,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples."
-Clearwater International,Clearwater International,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples."
-DC Advisory,DC Advisory,Global Investment Banks,workable,2,auto,"Flux public, requêtes HTTP simples."
-Evercore,Evercore,Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-Evercore,Evercore (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-GP Bullhound,GP Bullhound,Global Investment Banks,sesame,2,auto,"Flux public, requêtes HTTP simples."
-Guggenheim Securities,Guggenheim Securities,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Houlihan Lokey,Houlihan Lokey,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Houlihan Lokey,Houlihan Lokey (Campus),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Lazard (Students),Lazard (Students),Global Investment Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples."
-Lincoln International,Lincoln International,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-LionTree,LionTree,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-MCF Corporate Finance,MCF Corporate Finance,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples."
-Moelis & Company,Moelis & Company,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Moelis & Company (University),Moelis & Company (University),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Morgan Stanley,Morgan Stanley (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-Nomura,Nomura (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-PJT Partners,PJT Partners,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-PJT Partners (Students),PJT Partners (Students),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Perella Weinberg Partners,Perella Weinberg Partners,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Perella Weinberg Partners (Students),Perella Weinberg Partners (Students),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Piper Sandler,Piper Sandler,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Raymond James,Raymond James,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Robert W. Baird,Robert W. Baird,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Rothschild & Co (Students),Rothschild & Co (Students),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples."
-SMBC (APAC),SMBC (APAC),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-SMBC (Americas),SMBC (Americas),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-SMBC (EMEA),SMBC (EMEA),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Stifel,Stifel,Global Investment Banks,icims,2,auto,"Flux public, requêtes HTTP simples."
-UBS (Graduate Careers),UBS (Graduate Careers),Global Investment Banks,brassring_hosted,2,auto,"Flux public, requêtes HTTP simples."
-William Blair,William Blair,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-i5invest,i5invest,Global Investment Banks,breezy,2,auto,"Flux public, requêtes HTTP simples."
-ABG Sundal Collier,ABG Sundal Collier,European & Regional Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-ABN AMRO,ABN AMRO,European & Regional Banks,abnamro,2,auto,"Flux public, requêtes HTTP simples."
-BBVA CIB,BBVA CIB,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-BMO Capital Markets,BMO Capital Markets,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-BMO Capital Markets,BMO Capital Markets (Campus),European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Banc Sabadell,Banc Sabadell,European & Regional Banks,successfactors_dwr,2,auto,"Flux public, requêtes HTTP simples."
-BayernLB,BayernLB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-CIBC Capital Markets,CIBC Capital Markets,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-CIBC Capital Markets,CIBC Capital Markets (Campus),European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-CaixaBank,CaixaBank,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Commerzbank AG,Commerzbank AG,European & Regional Banks,beesite,2,auto,"Flux public, requêtes HTTP simples."
-DNB Carnegie,DNB Carnegie,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-DNB Markets,DNB Markets,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-DZ Bank,DZ Bank,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Danske Bank,Danske Bank,European & Regional Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples."
-Handelsbanken Capital Markets,Handelsbanken Capital Markets,European & Regional Banks,peoplebank,2,auto,"Flux public, requêtes HTTP simples."
-Intesa Sanpaolo IMI CIB,Intesa Sanpaolo IMI CIB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Investec,Investec,European & Regional Banks,rss,2,auto,"Flux public, requêtes HTTP simples."
-Jefferies,Jefferies,European & Regional Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples."
-KBC Group,KBC Group,European & Regional Banks,successfactors_api,2,auto,"Flux public, requêtes HTTP simples."
-LBBW,LBBW,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Lloyds Banking Group,Lloyds Banking Group,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Lloyds Banking Group,Lloyds Banking Group (Campus),European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Mediobanca,Mediobanca,European & Regional Banks,intervieweb,2,auto,"Flux public, requêtes HTTP simples."
-NORD/LB,NORD/LB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-NatWest Markets,NatWest Markets,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Nordea Markets,Nordea Markets,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Rabobank,Rabobank,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Raiffeisen Bank International,Raiffeisen Bank International,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-SEB,SEB,European & Regional Banks,lever,2,auto,"Flux public, requêtes HTTP simples."
-Santander CIB,Santander CIB,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples."
-Santander Early Talent,Santander Early Talent,European & Regional Banks,universia,2,auto,"Flux public, requêtes HTTP simples."
-Swedbank Markets,Swedbank Markets,European & Regional Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-UniCredit CIB,UniCredit CIB,European & Regional Banks,avature,2,auto,"Flux public, requêtes HTTP simples."
-Wells Fargo Securities,Wells Fargo Securities,European & Regional Banks,wellsfargo,2,auto,"Flux public, requêtes HTTP simples."
-B2C2,B2C2,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Belvedere Trading,Belvedere Trading,Prop Trading & Market Makers,lever,2,auto,"Flux public, requêtes HTTP simples."
-Chicago Trading Company,Chicago Trading Company,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Da Vinci Derivatives,Da Vinci Derivatives,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Five Rings,Five Rings,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Galaxy Digital,Galaxy Digital,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Geneva Trading,Geneva Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Headlands Technologies,Headlands Technologies,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Hudson River Trading,Hudson River Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Keyrock,Keyrock,Prop Trading & Market Makers,ashby,2,auto,"Flux public, requêtes HTTP simples."
-Kraken,Kraken,Prop Trading & Market Makers,ashby,2,auto,"Flux public, requêtes HTTP simples."
-Mako Trading,Mako Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Old Mission Capital,Old Mission Capital,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-PEAK6,PEAK6,Prop Trading & Market Makers,workday,2,auto,"Flux public, requêtes HTTP simples."
-Qube Research & Technologies,Qube Research & Technologies,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Radix Trading,Radix Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Radix Trading,Radix Trading (Campus),Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Tibra Global Securities,Tibra Global Securities,Prop Trading & Market Makers,workable,2,auto,"Flux public, requêtes HTTP simples."
-Virtu Financial,Virtu Financial,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Wintermute,Wintermute,Prop Trading & Market Makers,lever,2,auto,"Flux public, requêtes HTTP simples."
-Wolverine Trading,Wolverine Trading,Prop Trading & Market Makers,pinpoint,2,auto,"Flux public, requêtes HTTP simples."
-ACT Commodities,ACT Commodities,Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-ADM,ADM,Physical Commodity Merchants,brassring,2,auto,"Flux public, requêtes HTTP simples."
-ArrowResources (ex-AOT Energy),ArrowResources (ex-AOT Energy),Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples."
-BB Energy,BB Energy,Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples."
-Bunge,Bunge,Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-COFCO International,COFCO International,Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Castleton Commodities International,Castleton Commodities International,Physical Commodity Merchants,workday,2,auto,"Flux public, requêtes HTTP simples."
-Engelhart,Engelhart,Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Glencore Early Careers (UK),Glencore Early Careers (UK),Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Heraeus Precious Metals,Heraeus Precious Metals,Physical Commodity Merchants,successfactors_classic,2,auto,"Flux public, requêtes HTTP simples."
-Itochu Corporation,Itochu Corporation,Physical Commodity Merchants,adp_careercenter,2,auto,"Flux public, requêtes HTTP simples."
-MKS PAMP,MKS PAMP,Physical Commodity Merchants,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-Olam Group,Olam Group,Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Onyx Capital Group,Onyx Capital Group,Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples."
-Petroineos,Petroineos,Physical Commodity Merchants,pinpoint,2,auto,"Flux public, requêtes HTTP simples."
-Sumitomo Corporation (Americas),Sumitomo Corporation (Americas),Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Sumitomo Corporation EMEA,Sumitomo Corporation EMEA,Physical Commodity Merchants,successfactors_dwr,2,auto,"Flux public, requêtes HTTP simples."
-Alpiq,Alpiq,Energy Utilities w/ Trading,alpiq,2,auto,"Flux public, requêtes HTTP simples."
-Centrica Energy Marketing,Centrica Energy Marketing,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples."
-E.ON,E.ON,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-EDP,EDP,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-ESB (Trading Academy),ESB (Trading Academy),Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-EnBW,EnBW,Energy Utilities w/ Trading,phenom,2,auto,"Flux public, requêtes HTTP simples."
-Enel Global Trading,Enel Global Trading,Energy Utilities w/ Trading,avature,2,auto,"Flux public, requêtes HTTP simples."
-Eni,Eni,Energy Utilities w/ Trading,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples."
-Equinor Energy Trading,Equinor Energy Trading,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples."
-Fortum,Fortum,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Iberdrola,Iberdrola,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples."
-MFT Energy,MFT Energy,Energy Utilities w/ Trading,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-OMV Gas & Power,OMV Gas & Power,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Repsol,Repsol,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples."
-SEFE,SEFE,Energy Utilities w/ Trading,successfactors_api,2,auto,"Flux public, requêtes HTTP simples."
-Statkraft,Statkraft,Energy Utilities w/ Trading,smartrecruiters,2,auto,"Flux public, requêtes HTTP simples."
-Uniper,Uniper,Energy Utilities w/ Trading,uniper,2,auto,"Flux public, requêtes HTTP simples."
-Vattenfall Energy Trading,Vattenfall Energy Trading,Energy Utilities w/ Trading,attrax,2,auto,"Flux public, requêtes HTTP simples."
-Verbund,Verbund,Energy Utilities w/ Trading,verbund,2,auto,"Flux public, requêtes HTTP simples."
-AQR Capital Management,AQR Capital Management,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Acadian Asset Management,Acadian Asset Management,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Aspect Capital,Aspect Capital,Systematic HFs & Quant AMs,hibob,2,auto,"Flux public, requêtes HTTP simples."
-Capital Fund Management (CFM),Capital Fund Management (CFM),Systematic HFs & Quant AMs,successfactors,2,auto,"Flux public, requêtes HTTP simples."
-Capula Investment Management,Capula Investment Management,Systematic HFs & Quant AMs,workable,2,auto,"Flux public, requêtes HTTP simples."
-D.E. Shaw,D.E. Shaw,Systematic HFs & Quant AMs,deshaw,2,auto,"Flux public, requêtes HTTP simples."
-GSA Capital,GSA Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Jain Global,Jain Global,Systematic HFs & Quant AMs,workday,2,auto,"Flux public, requêtes HTTP simples."
-Lynx Asset Management,Lynx Asset Management,Systematic HFs & Quant AMs,teamtailor,2,auto,"Flux public, requêtes HTTP simples."
-Magnetar Capital,Magnetar Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Ossiam,Ossiam,Systematic HFs & Quant AMs,ossiam,2,auto,"Flux public, requêtes HTTP simples."
-Quadrature Capital,Quadrature Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Quoniam Asset Management,Quoniam Asset Management,Systematic HFs & Quant AMs,umantis,2,auto,"Flux public, requêtes HTTP simples."
-Schonfeld,Schonfeld,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Squarepoint Capital,Squarepoint Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples."
-Systematica Investments,Systematica Investments,Systematic HFs & Quant AMs,pinpoint,2,auto,"Flux public, requêtes HTTP simples."
-Two Sigma,Two Sigma,Systematic HFs & Quant AMs,avature,2,auto,"Flux public, requêtes HTTP simples."
+﻿entreprise,cible_jobfeed,famille,ats,palier,mode,raison,site
+Goldman Sachs,Goldman Sachs,Banques internationales,goldman,1,manuel,Conditions d’utilisation restrictives : alertes officielles uniquement.,https://higher.gs.com/results
+J.P. Morgan,J.P. Morgan,Banques internationales,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://careers.jpmorgan.com
+Morgan Stanley,Morgan Stanley,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://morganstanley.wd1.myworkdayjobs.com/Experienced_Jobs
+HSBC,HSBC,Banques internationales,eightfold,1,auto,"Flux public, requêtes HTTP simples.",https://www.hsbc.com/careers
+Citi,Citigroup,Banques internationales,talentbrew,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.citi.com
+Barclays,Barclays,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://search.jobs.barclays
+UBS,UBS,Banques internationales,brassring_hosted,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.ubs.com/TGnewUI/Search/Home/Home?partnerid=25008&siteid=5012
+Deutsche Bank,Deutsche Bank,Banques internationales,beesite,1,auto,"Flux public, requêtes HTTP simples.",https://deutschebank.wd3.myworkdayjobs.com/DB_External_Career_Site
+Bank of America,Bank of America,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://careers.bankofamerica.com
+ING,ING Wholesale Banking,Banques internationales,talentbrew,1,auto,"Flux public, requêtes HTTP simples.",https://www.ing.jobs
+Nomura,Nomura,Banques internationales,successfactors,1,auto,"Flux public, requêtes HTTP simples.",
+Macquarie,Macquarie Group,Banques internationales,avature,1,auto,"Flux public, requêtes HTTP simples.",
+Standard Chartered,Standard Chartered,Banques internationales,successfactors_api,1,auto,"Flux public, requêtes HTTP simples.",https://www.sc.com/en/careers/
+MUFG,MUFG,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",
+Mizuho,Mizuho (EMEA),Banques internationales,successfactors_dwr,1,auto,"Flux public, requêtes HTTP simples.",https://www.mizuhogroup.com/emea/careers
+Mizuho,Mizuho (Americas),Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://mizuho.wd1.myworkdayjobs.com/mizuhoamericas
+RBC,RBC Capital Markets,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.rbc.com
+RBC,RBC Capital Markets (Campus),Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.rbc.com
+TD Securities,TD Securities,Banques internationales,workday,1,auto,"Flux public, requêtes HTTP simples.",
+Scotiabank,Scotiabank Global Banking and Markets,Banques internationales,successfactors,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.scotiabank.com/
+BNP Paribas,BNP Paribas,Banques françaises,bnpparibas_paced,1,manuel,Connecteur amont fondé sur une rotation de sessions après HTTP 403.,https://group.bnpparibas/en/careers/all-job-offers
+BGL BNP Paribas,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Société Générale,Société Générale,Banques françaises,societegenerale,1,auto,"Flux public, requêtes HTTP simples.",https://careers.societegenerale.com
+Crédit Agricole CIB,Crédit Agricole CIB,Banques françaises,talentsoft,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.ca-cib.com/homepage.aspx?LCID=2057
+Natixis CIB,Natixis CIB,Banques françaises,bpce,1,manuel,Connecteur bpce exclu (accès non standard ou manuel).,https://recrutement.natixis.com/en
+Crédit Mutuel Arkéa,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.fortuneo.fr/recrutement
+La Banque Postale,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.labanquepostale.com/recrutement.html
+ODDO BHF,ODDO BHF Asset Management,Banques françaises,generic,1,manuel,Connecteur generic exclu (accès non standard ou manuel).,https://recrutement.altays-progiciels.com/oddo/en/recherche.html
+Rothschild & Co,Rothschild & Co,Banques françaises,workday,1,auto,"Flux public, requêtes HTTP simples.",https://rothschildandco.wd3.myworkdayjobs.com/Rothschildandco_Lateral
+Lazard,Lazard,Banques françaises,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardProfessionalCareers
+BRED,,Banques françaises,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.bred.fr/recrutement
+Jane Street,Jane Street,Trading et market making,janestreet,1,auto,"Flux public, requêtes HTTP simples.",https://www.janestreet.com/join-jane-street/
+Optiver,Optiver,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://optiver.com/working-at-optiver/career-opportunities/
+IMC,IMC Trading,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.imc.com/eu/careers
+Flow Traders,Flow Traders,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.flowtraders.com/careers
+DRW,DRW,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://drw.com/work-at-drw/
+Citadel Securities,Citadel Securities,Trading et market making,citadel,1,manuel,Connecteur citadel exclu (accès non standard ou manuel).,https://www.citadelsecurities.com/careers/
+SIG,SIG (Susquehanna),Trading et market making,jibe,1,auto,"Flux public, requêtes HTTP simples.",https://careers.sig.com
+Maven Securities,Maven Securities,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.mavensecurities.com/careers/
+Jump Trading,Jump Trading,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.jumptrading.com/careers/
+XTX Markets,XTX Markets,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.xtxmarkets.com/careers/
+Tower Research,Tower Research Capital,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",
+Akuna Capital,Akuna Capital,Trading et market making,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",
+Vitol,Vitol,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples.",https://www.vitol.com/careers
+Trafigura,Trafigura,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.trafigura.com/careers/
+Glencore,Glencore,Commodities et énergie,glencore,1,auto,"Flux public, requêtes HTTP simples.",https://www.glencore.com/careers
+Gunvor,Gunvor Group,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://gunvorgroup.com/careers/
+Mercuria,Mercuria Energy Group,Commodities et énergie,wp_job,1,manuel,Connecteur wp_job exclu (accès non standard ou manuel).,https://mercuria.com/careers/
+TotalEnergies,TotalEnergies Trading,Commodities et énergie,avature,1,auto,"Flux public, requêtes HTTP simples.",https://totalenergies.com/careers
+Shell,Shell Trading & Supply,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.shell.com/careers.html
+BP,BP Supply & Trading,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://careers.bp.com/listing
+BP,BP Supply & Trading (Early Careers),Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://careers.bp.com/early-careers
+ENGIE,Engie Global Markets,Commodities et énergie,successfactors_api,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.engie.com
+EDF Trading,EDF Trading,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.edftrading.com/careers/
+Axpo,Axpo Group,Commodities et énergie,teamtailor,1,auto,"Flux public, requêtes HTTP simples.",
+Cargill,Cargill,Commodities et énergie,talentbrew,1,auto,"Flux public, requêtes HTTP simples.",https://careers.cargill.com
+Louis Dreyfus Company,Louis Dreyfus Company,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples.",https://www.ldc.com/careers/
+MET Group,MET Group,Commodities et énergie,smartrecruiters,1,auto,"Flux public, requêtes HTTP simples.",https://careers.smartrecruiters.com/metgroup
+RWE,RWE Supply & Trading,Commodities et énergie,rwe,1,auto,"Flux public, requêtes HTTP simples.",https://www.rwe.com/en/careers/
+Freepoint Commodities,Freepoint Commodities,Commodities et énergie,workday,1,auto,"Flux public, requêtes HTTP simples.",https://freepoint.wd12.myworkdayjobs.com/Freepoint_Commodities
+BlackRock,BlackRock,Gestion d’actifs et hedge funds,talentbrew,1,auto,"Flux public, requêtes HTTP simples.",https://careers.blackrock.com
+Amundi,Amundi,Gestion d’actifs et hedge funds,talentsoft,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.amundi.com/homepage.aspx?LCID=2057
+PIMCO,PIMCO,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.pimco.com/us/en/about-us/careers
+Fidelity,Fidelity International,Gestion d’actifs et hedge funds,talnet,1,auto,"Flux public, requêtes HTTP simples.",https://careers.fidelityinternational.com
+Schroders,Schroders,Gestion d’actifs et hedge funds,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",
+Man Group,Man Group / Man AHL,Gestion d’actifs et hedge funds,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",
+Point72,Point72 Asset Management,Gestion d’actifs et hedge funds,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",
+Millennium,Millennium Management,Gestion d’actifs et hedge funds,eightfold,1,auto,"Flux public, requêtes HTTP simples.",
+Millennium,Millennium Management (Campus),Gestion d’actifs et hedge funds,eightfold,1,auto,"Flux public, requêtes HTTP simples.",
+Brevan Howard,Brevan Howard,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples.",https://brevanhoward.wd3.myworkdayjobs.com/BH_ExternalCareers
+Marshall Wace,Marshall Wace,Gestion d’actifs et hedge funds,manual,1,manuel,Connecteur manual exclu (accès non standard ou manuel).,https://www.mwam.com/join-us/
+Balyasny,Balyasny Asset Management,Gestion d’actifs et hedge funds,balyasny,1,auto,"Flux public, requêtes HTTP simples.",https://bambusdev.my.site.com/s/
+Carmignac,Carmignac,Gestion d’actifs et hedge funds,manual,1,manuel,Connecteur manual exclu (accès non standard ou manuel).,https://www.carmignac.com/en/about-us/careers
+DNCA,,Gestion d’actifs et hedge funds,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Candriam,Candriam,Gestion d’actifs et hedge funds,talentsoft,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.candriam.com/homepage.aspx?LCID=2057
+Robeco,Robeco,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.robeco.com/en-int/careers
+Capital Group,Capital Group,Gestion d’actifs et hedge funds,workday,1,auto,"Flux public, requêtes HTTP simples.",https://capgroup.wd1.myworkdayjobs.com/capitalgroupcareers
+Tikehau Capital,Tikehau Capital,Gestion d’actifs et hedge funds,talentview,1,manuel,Connecteur talentview exclu (accès non standard ou manuel).,https://tikehau-capital-career.talentview.io/en/all-jobs
+Leonteq,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Marex,Marex,Produits structurés et courtiers,breezy,1,auto,"Flux public, requêtes HTTP simples.",
+TP ICAP,TP ICAP,Produits structurés et courtiers,workday,1,auto,"Flux public, requêtes HTTP simples.",https://tp.wd107.myworkdayjobs.com/TP-ICAP
+BGC Group,BGC Group,Produits structurés et courtiers,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://hdow.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/jobs
+Kepler Cheuvreux,Kepler Cheuvreux,Produits structurés et courtiers,teamtailor,1,auto,"Flux public, requêtes HTTP simples.",https://keplercheuvreux.teamtailor.com
+Aurel BGC,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Sigma Investissement,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Equitim,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+iCapital,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Silex,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+FinIQ,,Produits structurés et courtiers,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+Vontobel,Vontobel,Produits structurés et courtiers,workday,1,auto,"Flux public, requêtes HTTP simples.",https://vontobel.wd3.myworkdayjobs.com/Vontobel_External_Career
+Business France,,VIE,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,
+CDPQ,CDPQ,Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://cdpq.wd10.myworkdayjobs.com/en-US/CDPQ
+CDPQ,CDPQ (Campus),Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://cdpq.wd10.myworkdayjobs.com/en-US/CDPQ-recrutement-universitaire
+PSP Investments,,Fonds de pension et institutions canadiennes,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.investpsp.com/en/work/careers/
+CPP Investments,CPP Investments,Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://cppib.wd10.myworkdayjobs.com/cppinvestments
+Ontario Teachers' Pension Plan (OTPP),Ontario Teachers' Pension Plan (OTPP),Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://otppb.wd3.myworkdayjobs.com/OntarioTeachers_Careers
+Brookfield Asset Management,Brookfield Asset Management,Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://brookfield.wd5.myworkdayjobs.com/brookfield
+BMO Capital Markets,BMO Capital Markets,Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://bmo.wd3.myworkdayjobs.com/External
+BMO Capital Markets,BMO Capital Markets (Campus),Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.bmo.com
+CIBC Capital Markets,CIBC Capital Markets,Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://cibc.wd3.myworkdayjobs.com/search
+CIBC Capital Markets,CIBC Capital Markets (Campus),Fonds de pension et institutions canadiennes,workday,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.cibc.com
+Banco Santander,Santander CIB,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.santander.com/en/careers
+Banco Santander,Santander Early Talent,Ma liste · Banque,universia,1,auto,"Flux public, requêtes HTTP simples.",https://www.santander.com/en/careers
+Wells Fargo,Wells Fargo Securities,Ma liste · Banque,wellsfargo,1,auto,"Flux public, requêtes HTTP simples.",https://www.wellsfargojobs.com
+Crédit Mutuel,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://recrutement.creditmutuel.fr
+Lloyds Banking Group,Lloyds Banking Group,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.lloydsbankinggroup.com/careers.html
+Lloyds Banking Group,Lloyds Banking Group (Campus),Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.lloydsbankinggroup.com/careers.html
+UniCredit,UniCredit CIB,Ma liste · Banque,avature,1,auto,"Flux public, requêtes HTTP simples.",https://www.unicreditgroup.eu/en/careers.html
+BBVA,BBVA CIB,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://careers.bbva.com
+Nordea,Nordea Markets,Ma liste · Banque,successfactors,1,auto,"Flux public, requêtes HTTP simples.",https://www.nordea.com/en/careers
+Rabobank,Rabobank,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://www.rabobank.com/careers
+U.S. Bancorp,U.S. Bancorp,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers
+Capital One,Capital One,Ma liste · Banque,workday,1,auto,"Flux public, requêtes HTTP simples.",https://capitalone.wd12.myworkdayjobs.com/Capital_One
+PNC Financial Services,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://careers.pnc.com
+State Street Investment Management,State Street Global Advisors (SSGA),Ma liste · Gestion d'actifs,workday,1,auto,"Flux public, requêtes HTTP simples.",https://statestreet.wd1.myworkdayjobs.com/Global
+Allianz Global Investors,Allianz Global Investors,Ma liste · Gestion d'actifs,phenom_widgets,1,auto,"Flux public, requêtes HTTP simples.",https://careers.allianz.com/global/en/search-results?keywords=Allianz%20Global%20Investors
+Invesco,Invesco,Ma liste · Gestion d'actifs,workday,1,auto,"Flux public, requêtes HTTP simples.",https://invesco.wd1.myworkdayjobs.com/IVZ
+DWS,DWS Group,Ma liste · Gestion d'actifs,workday,1,auto,"Flux public, requêtes HTTP simples.",https://careers.dws.com
+Generali Investments,Generali Investments / Generali AM,Ma liste · Gestion d'actifs,generali,1,auto,"Flux public, requêtes HTTP simples.",https://gogenerali.com/home/jobs
+Pictet Asset Management,Pictet Asset Management,Ma liste · Gestion d'actifs,successfactors_dwr,1,auto,"Flux public, requêtes HTTP simples.",https://career012.successfactors.eu/career?company=banquepict
+Swiss Re,Swiss Re Asset Management,Ma liste · Réassureur,successfactors,1,auto,"Flux public, requêtes HTTP simples.",https://careers.swissre.com/search/
+Munich Re,Munich Re,Ma liste · Réassureur,radancy,1,auto,"Flux public, requêtes HTTP simples.",https://careers.munichre.com/en/munichre
+Hannover Re,Hannover Re,Ma liste · Réassureur,successfactors,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.hannover-re.com/
+SCOR,SCOR,Ma liste · Réassureur,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://www.scor.com/en/careers
+Berkshire Hathaway Reinsurance / Gen Re,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.genre.com/careers
+Lloyd's of London (syndicats),Lloyd's of London,Ma liste · Marché de réassurance,workday,1,auto,"Flux public, requêtes HTTP simples.",https://lloyds.wd3.myworkdayjobs.com/Lloyds-of-London
+TransRe,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.transre.com/careers/
+RGA,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.rgare.com/careers
+AXA XL,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://axaxl.com/about-us/careers
+Hiscox Re,Hiscox,Ma liste · Réassureur,workday,1,auto,"Flux public, requêtes HTTP simples.",https://hiscox.wd3.myworkdayjobs.com/Hiscox_External_Site
+Mapfre Re,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.mapfre.com/talento/
+Arundo Re,,Ma liste · Réassureur,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.arundore.com
+Aon,,Ma liste · Courtier en réassurance,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://jobs.aon.com
+Guy Carpenter,,Ma liste · Courtier en réassurance,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://careers.marshmclennan.com
+Gallagher Re,,Ma liste · Courtier en réassurance,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.ajg.com/gallagherre/careers/
+Howden Re,Howden Group,Ma liste · Courtier en réassurance,workday,1,auto,"Flux public, requêtes HTTP simples.",https://hyperiongrp.wd3.myworkdayjobs.com/hyperion_external
+Lockton Re,,Ma liste · Courtier en réassurance,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://global.lockton.com/careers
+BMS Re,,Ma liste · Courtier en réassurance,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.bmsgroup.com/careers/
+Uniper,Uniper,Ma liste · Énergéticien (trading),uniper,1,auto,"Flux public, requêtes HTTP simples.",https://www.uniper.energy/careers
+Eni Global Energy Markets,Eni,Ma liste · Major pétrolière (trading),oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://jobs.eni.com/en/sites/CX_1004/
+Bunge,Bunge,Ma liste · Maison de négoce,successfactors,1,auto,"Flux public, requêtes HTTP simples.",https://www.bunge.com/careers
+ADM,ADM,Ma liste · Maison de négoce,brassring,1,auto,"Flux public, requêtes HTTP simples.",https://www.adm.com/en-us/careers/
+Hartree Partners,Hartree Partners,Ma liste · Maison de négoce,manual,1,manuel,Connecteur manual exclu (accès non standard ou manuel).,https://www.hartreepartners.com/
+Hudson River Trading,Hudson River Trading,Ma liste · Prop trading / market maker,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.hudsonrivertrading.com/careers/
+Da Vinci Derivatives,Da Vinci Derivatives,Ma liste · Prop trading / market maker,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.davincitrading.com/careers/
+Virtu Financial,Virtu Financial,Ma liste · Prop trading / market maker,greenhouse,1,auto,"Flux public, requêtes HTTP simples.",https://www.virtu.com/careers/
+ArcelorMittal,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://corporate.arcelormittal.com/careers
+SES,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.ses.com/careers
+EDF,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.edf.fr/edf-recrute
+Air Liquide,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.airliquide.com/careers
+Vinci,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://jobs.vinci.com
+Airbus,Airbus,Ma liste · Entreprise,workday,1,auto,"Flux public, requêtes HTTP simples.",https://ag.wd3.myworkdayjobs.com/Airbus
+Air France-KLM,,Ma liste · Entreprise,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://recrutement.airfrance.com
+CIC,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://recrutement.creditmutuel.fr
+LCL,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.lcl.fr/decouvrir-lcl/recrutement
+Banque Populaire,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://recrutement.bpce.fr
+Caisse d'Épargne,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,http://www.caisse-epargne-recrutement.fr/
+Crédit Coopératif,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.credit-cooperatif.coop/votre-banque/une-autre-banque-est-possible/nous-rejoindre/
+Banque Palatine,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://recrutement.bpce.fr
+Indosuez Wealth Management,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://ca-indosuez.com/discover-us/career-opportunities
+Banque Transatlantique,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.banquetransatlantique.com/fr/carrieres/nos-metiers.html
+Hello bank!,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.hellobank.fr/fr/recrutement/
+BoursoBank,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.welcometothejungle.com/fr/companies/boursorama/jobs
+BforBank,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.bforbank.com/nous-rejoindre
+CCF,,Ma liste · Banque,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://groupeccf.fr/en/candidates-area
+Bpifrance,,Ma liste · Banque publique,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://talents.bpifrance.fr
+SFIL,,Ma liste · Banque publique,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://careers.flatchr.io/fr/company/sfil/
+AFD,,Ma liste · Banque publique,,1,manuel,Aucun connecteur Jobfeed : veille via alertes officielles ou import.,https://www.afd.fr/fr/lafd-recrute
+Edmond de Rothschild,Edmond de Rothschild,Ma liste · Banque,oracle_hcm,1,auto,"Flux public, requêtes HTTP simples.",https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/jobs
+Alantra,Alantra,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://www.alantra.com/careers/
+Arcano Partners,Arcano Partners,Global Investment Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",https://talento.arcanopartners.com/en-GB/jobs
+Bank of America,Bank of America (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",https://campus.bankofamerica.com/
+Carlsquare,Carlsquare,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples.",https://www.carlsquare.com/career/open-positions/
+Clearwater International,Clearwater International,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples.",https://www.clearwatercf.com/careers/
+DC Advisory,DC Advisory,Global Investment Banks,workable,2,auto,"Flux public, requêtes HTTP simples.",https://www.dcadvisory.com/careers/
+Evercore,Evercore,Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",https://www.evercore.com/careers/professionals/
+Evercore,Evercore (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",
+GP Bullhound,GP Bullhound,Global Investment Banks,sesame,2,auto,"Flux public, requêtes HTTP simples.",https://app.sesametime.com/jobs/GPBullhoundCareers/all
+Guggenheim Securities,Guggenheim Securities,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://www.guggenheimpartners.com/firm/careers
+Houlihan Lokey,Houlihan Lokey,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://hl.wd1.myworkdayjobs.com/Lateral
+Houlihan Lokey,Houlihan Lokey (Campus),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Lazard (Students),Lazard (Students),Global Investment Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples.",
+Lincoln International,Lincoln International,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://www.lincolninternational.com/careers/
+LionTree,LionTree,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://liontree.com/
+MCF Corporate Finance,MCF Corporate Finance,Global Investment Banks,personio,2,auto,"Flux public, requêtes HTTP simples.",https://mcfcorpfin.com/careers/
+Moelis & Company,Moelis & Company,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://moelis.wd1.myworkdayjobs.com/Experienced-Hires
+Moelis & Company (University),Moelis & Company (University),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Morgan Stanley,Morgan Stanley (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",
+Nomura,Nomura (Campus),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",
+PJT Partners,PJT Partners,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://pjtpartners.wd1.myworkdayjobs.com/Careers
+PJT Partners (Students),PJT Partners (Students),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Perella Weinberg Partners,Perella Weinberg Partners,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://www.pwpartners.com/careers
+Perella Weinberg Partners (Students),Perella Weinberg Partners (Students),Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Piper Sandler,Piper Sandler,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://www.pipersandler.com/careers
+Raymond James,Raymond James,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://www.raymondjames.com/careers
+Robert W. Baird,Robert W. Baird,Global Investment Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",https://bairdcareers.com/
+Rothschild & Co (Students),Rothschild & Co (Students),Global Investment Banks,talnet,2,auto,"Flux public, requêtes HTTP simples.",
+SMBC (APAC),SMBC (APAC),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careerasia.smbc.co.jp
+SMBC (Americas),SMBC (Americas),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://www.smbcgroup.com/americas/careers
+SMBC (EMEA),SMBC (EMEA),Global Investment Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://www.smbcgroup.com/emea/careers
+Stifel,Stifel,Global Investment Banks,icims,2,auto,"Flux public, requêtes HTTP simples.",https://www.stifel.com/careers
+UBS (Graduate Careers),UBS (Graduate Careers),Global Investment Banks,brassring_hosted,2,auto,"Flux public, requêtes HTTP simples.",
+William Blair,William Blair,Global Investment Banks,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://www.williamblair.com/careers
+i5invest,i5invest,Global Investment Banks,breezy,2,auto,"Flux public, requêtes HTTP simples.",
+ABG Sundal Collier,ABG Sundal Collier,European & Regional Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",https://abgsc.teamtailor.com/jobs
+ABN AMRO,ABN AMRO,European & Regional Banks,abnamro,2,auto,"Flux public, requêtes HTTP simples.",
+Banc Sabadell,Banc Sabadell,European & Regional Banks,successfactors_dwr,2,auto,"Flux public, requêtes HTTP simples.",https://www.sabadellcareers.com/?language=es
+BayernLB,BayernLB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.bayernlb.de/career?company=BayernLB
+CaixaBank,CaixaBank,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",
+Commerzbank AG,Commerzbank AG,European & Regional Banks,beesite,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.commerzbank.com/index.php?ac=search_result
+DNB Carnegie,DNB Carnegie,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.carnegie.se/search/
+DNB Markets,DNB Markets,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",
+DZ Bank,DZ Bank,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",
+Danske Bank,Danske Bank,European & Regional Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples.",https://danskebank.com/careers/apply
+Handelsbanken Capital Markets,Handelsbanken Capital Markets,European & Regional Banks,peoplebank,2,auto,"Flux public, requêtes HTTP simples.",
+Intesa Sanpaolo IMI CIB,Intesa Sanpaolo IMI CIB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",
+Investec,Investec,European & Regional Banks,rss,2,auto,"Flux public, requêtes HTTP simples.",https://careers.investec.co.uk/
+Jefferies,Jefferies,European & Regional Banks,oracle_hcm,2,auto,"Flux public, requêtes HTTP simples.",
+KBC Group,KBC Group,European & Regional Banks,successfactors_api,2,auto,"Flux public, requêtes HTTP simples.",https://careers.kbc-group.com/search/
+LBBW,LBBW,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://karriere.lbbw.de
+Mediobanca,Mediobanca,European & Regional Banks,intervieweb,2,auto,"Flux public, requêtes HTTP simples.",
+NORD/LB,NORD/LB,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://karriere.nordlb.de
+NatWest Markets,NatWest Markets,European & Regional Banks,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Raiffeisen Bank International,Raiffeisen Bank International,European & Regional Banks,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.rbinternational.com
+SEB,SEB,European & Regional Banks,lever,2,auto,"Flux public, requêtes HTTP simples.",
+Swedbank Markets,Swedbank Markets,European & Regional Banks,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",
+B2C2,B2C2,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://www.b2c2.com/join-b2c2/careers
+Belvedere Trading,Belvedere Trading,Prop Trading & Market Makers,lever,2,auto,"Flux public, requêtes HTTP simples.",
+Chicago Trading Company,Chicago Trading Company,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Five Rings,Five Rings,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Galaxy Digital,Galaxy Digital,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/galaxydigitalservices
+Geneva Trading,Geneva Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Headlands Technologies,Headlands Technologies,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Keyrock,Keyrock,Prop Trading & Market Makers,ashby,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.ashbyhq.com/keyrock
+Kraken,Kraken,Prop Trading & Market Makers,ashby,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.ashbyhq.com/kraken.com
+Mako Trading,Mako Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Old Mission Capital,Old Mission Capital,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+PEAK6,PEAK6,Prop Trading & Market Makers,workday,2,auto,"Flux public, requêtes HTTP simples.",https://peak6group.wd1.myworkdayjobs.com/apexfintechsolutions
+Qube Research & Technologies,Qube Research & Technologies,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Radix Trading,Radix Trading,Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Radix Trading,Radix Trading (Campus),Prop Trading & Market Makers,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Tibra Global Securities,Tibra Global Securities,Prop Trading & Market Makers,workable,2,auto,"Flux public, requêtes HTTP simples.",
+Wintermute,Wintermute,Prop Trading & Market Makers,lever,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.lever.co/wintermute-trading
+Wolverine Trading,Wolverine Trading,Prop Trading & Market Makers,pinpoint,2,auto,"Flux public, requêtes HTTP simples.",
+ACT Commodities,ACT Commodities,Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://careers.actgroup.com/vacancies
+ArrowResources (ex-AOT Energy),ArrowResources (ex-AOT Energy),Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples.",https://www.arrowresources.com/careers
+BB Energy,BB Energy,Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples.",https://apply.workable.com/b-dot-b-energy/
+COFCO International,COFCO International,Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careers.cofcointernational.com/
+Castleton Commodities International,Castleton Commodities International,Physical Commodity Merchants,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Engelhart,Engelhart,Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/engelhart
+Glencore Early Careers (UK),Glencore Early Careers (UK),Physical Commodity Merchants,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Heraeus Precious Metals,Heraeus Precious Metals,Physical Commodity Merchants,successfactors_classic,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.heraeus.com
+Itochu Corporation,Itochu Corporation,Physical Commodity Merchants,adp_careercenter,2,auto,"Flux public, requêtes HTTP simples.",https://www.itochu.co.jp/en/about/recruit/career/
+MKS PAMP,MKS PAMP,Physical Commodity Merchants,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",https://mkspampgroup.teamtailor.com
+Olam Group,Olam Group,Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careers.olamgroup.com/search/
+Onyx Capital Group,Onyx Capital Group,Physical Commodity Merchants,workable,2,auto,"Flux public, requêtes HTTP simples.",https://apply.workable.com/onyx-capital-group/
+Petroineos,Petroineos,Physical Commodity Merchants,pinpoint,2,auto,"Flux public, requêtes HTTP simples.",https://petroineos.pinpointhq.com
+Sumitomo Corporation (Americas),Sumitomo Corporation (Americas),Physical Commodity Merchants,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careers.sumitomocorp.com
+Sumitomo Corporation EMEA,Sumitomo Corporation EMEA,Physical Commodity Merchants,successfactors_dwr,2,auto,"Flux public, requêtes HTTP simples.",https://career5.successfactors.eu/career?company=S004690996D
+Alpiq,Alpiq,Energy Utilities w/ Trading,alpiq,2,auto,"Flux public, requêtes HTTP simples.",https://www.alpiq.com/career/open-jobs
+Centrica Energy Marketing,Centrica Energy Marketing,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples.",
+E.ON,E.ON,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careers.eon.com
+EDP,EDP,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.edp.com
+ESB (Trading Academy),ESB (Trading Academy),Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://careers.esb.ie/go/All-Jobs/882102/
+EnBW,EnBW,Energy Utilities w/ Trading,phenom,2,auto,"Flux public, requêtes HTTP simples.",
+Enel Global Trading,Enel Global Trading,Energy Utilities w/ Trading,avature,2,auto,"Flux public, requêtes HTTP simples.",
+Equinor Energy Trading,Equinor Energy Trading,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples.",
+Fortum,Fortum,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.fortum.com
+Iberdrola,Iberdrola,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples.",https://iberdrola.wd3.myworkdayjobs.com/Iberdrola
+MFT Energy,MFT Energy,Energy Utilities w/ Trading,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",https://career.mft-energy.com
+OMV Gas & Power,OMV Gas & Power,Energy Utilities w/ Trading,successfactors,2,auto,"Flux public, requêtes HTTP simples.",
+Repsol,Repsol,Energy Utilities w/ Trading,workday,2,auto,"Flux public, requêtes HTTP simples.",https://repsol.wd3.myworkdayjobs.com/Repsol
+SEFE,SEFE,Energy Utilities w/ Trading,successfactors_api,2,auto,"Flux public, requêtes HTTP simples.",https://careers.sefe.eu/search/
+Statkraft,Statkraft,Energy Utilities w/ Trading,smartrecruiters,2,auto,"Flux public, requêtes HTTP simples.",
+Vattenfall Energy Trading,Vattenfall Energy Trading,Energy Utilities w/ Trading,attrax,2,auto,"Flux public, requêtes HTTP simples.",
+Verbund,Verbund,Energy Utilities w/ Trading,verbund,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.verbund.com/de
+AQR Capital Management,AQR Capital Management,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Acadian Asset Management,Acadian Asset Management,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://www.acadian-asset.com/careers/open-positions
+Aspect Capital,Aspect Capital,Systematic HFs & Quant AMs,hibob,2,auto,"Flux public, requêtes HTTP simples.",
+Capital Fund Management (CFM),Capital Fund Management (CFM),Systematic HFs & Quant AMs,successfactors,2,auto,"Flux public, requêtes HTTP simples.",https://jobs.cfm.com/search/
+Capula Investment Management,Capula Investment Management,Systematic HFs & Quant AMs,workable,2,auto,"Flux public, requêtes HTTP simples.",
+D.E. Shaw,D.E. Shaw,Systematic HFs & Quant AMs,deshaw,2,auto,"Flux public, requêtes HTTP simples.",
+GSA Capital,GSA Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Jain Global,Jain Global,Systematic HFs & Quant AMs,workday,2,auto,"Flux public, requêtes HTTP simples.",https://jainglobal.wd5.myworkdayjobs.com/LinkedInCareerSite
+Lynx Asset Management,Lynx Asset Management,Systematic HFs & Quant AMs,teamtailor,2,auto,"Flux public, requêtes HTTP simples.",https://careers.lynxhedge.se/jobs
+Magnetar Capital,Magnetar Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Ossiam,Ossiam,Systematic HFs & Quant AMs,ossiam,2,auto,"Flux public, requêtes HTTP simples.",https://www.ossiam.com/EN/careers
+Quadrature Capital,Quadrature Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/quadraturecapital
+Quoniam Asset Management,Quoniam Asset Management,Systematic HFs & Quant AMs,umantis,2,auto,"Flux public, requêtes HTTP simples.",https://www.quoniam.com/karriere/stellenangebote/
+Schonfeld,Schonfeld,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Squarepoint Capital,Squarepoint Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Systematica Investments,Systematica Investments,Systematic HFs & Quant AMs,pinpoint,2,auto,"Flux public, requêtes HTTP simples.",
+Two Sigma,Two Sigma,Systematic HFs & Quant AMs,avature,2,auto,"Flux public, requêtes HTTP simples.",
+Verition Fund Management,Verition Fund Management,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Walleye Capital,Walleye Capital,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Walleye Capital (Students),Walleye Capital (Students),Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Winton Group,Winton Group,Systematic HFs & Quant AMs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+BlueCrest Capital,BlueCrest Capital,Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Bridgewater Associates,Bridgewater Associates,Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/bridgewater89
+Bridgewater Associates,Bridgewater Associates (Campus),Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Capstone Investment Advisors,Capstone Investment Advisors,Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/capstoneinvestmentadvisors
+Caxton Associates,Caxton Associates,Discretionary Macro HFs,workable,2,auto,"Flux public, requêtes HTTP simples.",
+ExodusPoint Capital,ExodusPoint Capital,Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",
+Garda Capital Partners,Garda Capital Partners,Discretionary Macro HFs,greenhouse,2,auto,"Flux public, requêtes HTTP simples.",https://job-boards.greenhouse.io/gardacp
+Graham Capital Management,Graham Capital Management,Discretionary Macro HFs,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Rokos Capital Management,Rokos Capital Management,Discretionary Macro HFs,kernel,3,auto,"Découverte : employeur hors liste, flux public.",https://www.rokoscapital.com/careers
+Symmetry Investments,Symmetry Investments,Discretionary Macro HFs,lever,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.lever.co/symmetryinvestments
+Taula Capital,Taula Capital,Discretionary Macro HFs,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/taulacapital
+Tudor Investment Corp,Tudor Investment Corp,Discretionary Macro HFs,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Aegon Asset Management,Aegon Asset Management,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://transamerica.wd5.myworkdayjobs.com/AegonAM
+AllianceBernstein,AllianceBernstein,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://abglobal.wd1.myworkdayjobs.com/alliancebernsteincareers
+AllianceBernstein,AllianceBernstein (Campus),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Ampega Asset Management (Talanx),Ampega Asset Management (Talanx),Traditional Asset Managers,successfactors_api,3,auto,"Découverte : employeur hors liste, flux public.",https://www.ampega.de/karriere/unsere-jobs/
+Anima Sgr,Anima Sgr,Traditional Asset Managers,intervieweb_career,3,auto,"Découverte : employeur hors liste, flux public.",https://zinrec.intervieweb.it/animasgr/it/career
+Anthos Fund & Asset Management,Anthos Fund & Asset Management,Traditional Asset Managers,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/afam
+Aviva Investors,Aviva Investors,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Baillie Gifford,Baillie Gifford,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://bailliegifford.wd3.myworkdayjobs.com/BaillieGiffordCareers
+Baillie Gifford,Baillie Gifford (Campus),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Barings,Barings,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://barings.wd1.myworkdayjobs.com/Barings
+Barings (Early Talent),Barings (Early Talent),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Berenberg,Berenberg,Traditional Asset Managers,avature,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.berenberg.com/de
+Bestinver,Bestinver,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://acciona.wd3.myworkdayjobs.com/ACCIONA_Employment_Channel
+BlueOrchard,BlueOrchard,Traditional Asset Managers,bamboohr,3,auto,"Découverte : employeur hors liste, flux public.",https://www.blueorchard.com/careers/
+Brown Advisory,Brown Advisory,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://brownadvisory.wd1.myworkdayjobs.com/Brown
+Capital Four,Capital Four,Traditional Asset Managers,emply,3,auto,"Découverte : employeur hors liste, flux public.",https://capital-four.career.emply.com/vacancies
+Columbia Threadneedle Investments,Columbia Threadneedle Investments,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://ameriprise.wd5.myworkdayjobs.com/Ameriprise
+DJE Kapital,DJE Kapital,Traditional Asset Managers,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://dje-kapital-ag.jobs.personio.de/
+Deka Investments,Deka Investments,Traditional Asset Managers,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",
+Dimensional Fund Advisors,Dimensional Fund Advisors,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://dimensional.wd5.myworkdayjobs.com/DFA_Careers
+First Sentier Investors,First Sentier Investors,Traditional Asset Managers,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.firstsentiergroup.com/careers
+Fisch Asset Management,Fisch Asset Management,Traditional Asset Managers,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://www.fam.ch/about-us/jobs/open-positions
+Flossbach von Storch,Flossbach von Storch,Traditional Asset Managers,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://flossbach-von-storch-ag.jobs.personio.de/
+Franklin Templeton,Franklin Templeton,Traditional Asset Managers,phenom,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.franklintempleton.com/us/en/search-results
+GMO,GMO,Traditional Asset Managers,lever,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.lever.co/gmo
+Hauck Aufhäuser Lampe,Hauck Aufhäuser Lampe,Traditional Asset Managers,getnoticed,3,auto,"Découverte : employeur hors liste, flux public.",https://karriere.abnamro.de/stellenangebote
+Insight Investment,Insight Investment,Traditional Asset Managers,workable,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.workable.com/insight-investment/
+Invesco,Invesco (Campus),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+J. Safra Sarasin,J. Safra Sarasin,Traditional Asset Managers,umantis,3,auto,"Découverte : employeur hors liste, flux public.",https://jsafrasarasin.umantis.com/Jobs/All
+Janus Henderson Investors,Janus Henderson Investors,Traditional Asset Managers,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.janushenderson.com
+KfW,KfW,Traditional Asset Managers,beesite_sitemap,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.kfw.de/index.php?ac=jobad_overview
+LBBW Asset Management,LBBW Asset Management,Traditional Asset Managers,rss,3,auto,"Découverte : employeur hors liste, flux public.",https://www.lbbw-am.de/karriere
+LGIM,LGIM,Traditional Asset Managers,attrax,3,auto,"Découverte : employeur hors liste, flux public.",
+Lombard Odier,Lombard Odier,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://lombardodier.wd3.myworkdayjobs.com/Lombard_Odier_Careers
+M&G plc,M&G plc,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://mgpru.wd3.myworkdayjobs.com/mandgprudential
+MEAG (Munich Re AM),MEAG (Munich Re AM),Traditional Asset Managers,radancy,3,auto,"Découverte : employeur hors liste, flux public.",
+MFS Investment Management,MFS Investment Management,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://mfs.wd1.myworkdayjobs.com/MFS-Careers
+Metzler Asset Management,Metzler Asset Management,Traditional Asset Managers,metzler,3,auto,"Découverte : employeur hors liste, flux public.",https://www.metzler.com/de/karriere/offene-stellen
+Muzinich & Co,Muzinich & Co,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://muzinich.wd5.myworkdayjobs.com/muzinichcareers
+Neuberger Berman,Neuberger Berman,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://nb.wd1.myworkdayjobs.com/NBCareers
+Newton Investment Management,Newton Investment Management,Traditional Asset Managers,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers
+Nuveen / TIAA,Nuveen / TIAA,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://tiaa.wd1.myworkdayjobs.com/Search
+PGIM,PGIM,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://pru.wd5.myworkdayjobs.com/PGIM_Careers
+Raiffeisen Capital Management (KAG),Raiffeisen Capital Management (KAG),Traditional Asset Managers,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://www.rcm.at/at-de/global/karriere
+Storebrand Asset Management,Storebrand Asset Management,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://storebrand.wd3.myworkdayjobs.com/Storebrand_Careers
+Swiss Life Asset Managers,Swiss Life Asset Managers,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://swisslife.wd3.myworkdayjobs.com/Swiss_Life_Asset_Managers_Career_Site
+Swisscanto / ZKB Asset Management,Swisscanto / ZKB Asset Management,Traditional Asset Managers,refline,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.refline.ch/792841/search.html
+T. Rowe Price,T. Rowe Price,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://troweprice.wd5.myworkdayjobs.com/TRowePrice
+T. Rowe Price (International),T. Rowe Price (International),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://troweprice.wd5.myworkdayjobs.com/TRowePriceInternational
+Union Investment,Union Investment,Traditional Asset Managers,beesite,3,auto,"Découverte : employeur hors liste, flux public.",
+Van Lanschot Kempen Investment Management,Van Lanschot Kempen Investment Management,Traditional Asset Managers,vanlanschot,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.vanlanschotkempen.com/en-nl/vacancies
+Vanguard,Vanguard,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Walter Scott,Walter Scott,Traditional Asset Managers,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.walterscott.com/careers/
+Wellington Management,Wellington Management,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://wellington.wd5.myworkdayjobs.com/External
+Wellington Management,Wellington Management (Campus),Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+abrdn,abrdn,Traditional Asset Managers,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://abrdn.wd3.myworkdayjobs.com/abrdn
+Advent International,Advent International,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://adventinternational.wd12.myworkdayjobs.com/AdventCareers
+Antin Infrastructure Partners,Antin Infrastructure Partners,Private Equity & Private Markets,teamtailor,3,auto,"Découverte : employeur hors liste, flux public.",https://antininfrastructurepartners-1655458195.teamtailor.com
+Apax Partners,Apax Partners,Private Equity & Private Markets,lever,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.lever.co/apax
+Apollo Global Management,Apollo Global Management,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://athene.wd5.myworkdayjobs.com/Apollo_Careers
+Apollo Global Management,Apollo Global Management (Campus),Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Ardian,Ardian,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://ardian.wd103.myworkdayjobs.com/ArdianCareers
+Ares Management,Ares Management,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://aresmgmt.wd1.myworkdayjobs.com/External
+BC Partners,BC Partners,Private Equity & Private Markets,recruitee,3,auto,"Découverte : employeur hors liste, flux public.",https://bcpartners.recruitee.com/
+Bain Capital,Bain Capital,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://baincapital.wd1.myworkdayjobs.com/External_Public
+Blackstone,Blackstone,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://blackstone.wd1.myworkdayjobs.com/Blackstone_Careers
+Blackstone,Blackstone (Campus),Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Breega,Breega,Private Equity & Private Markets,teamtailor,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.breega.com
+Bridgepoint,Bridgepoint,Private Equity & Private Markets,smartrecruiters,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.smartrecruiters.com/Bridgepoint
+Carlyle Group,Carlyle Group,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://carlyle.wd1.myworkdayjobs.com/Carlyle
+Cinven,Cinven,Private Equity & Private Markets,pinpoint,3,auto,"Découverte : employeur hors liste, flux public.",https://cinven.pinpointhq.com
+EQT,EQT,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.eu.greenhouse.io/eqtpartners
+Eurazeo,Eurazeo,Private Equity & Private Markets,csod,3,auto,"Découverte : employeur hors liste, flux public.",https://eurazeo.csod.com/ux/ats/careersite/1/home?c=eurazeo
+General Atlantic,General Atlantic,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/generalatlantic
+General Atlantic,General Atlantic (Campus),Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Golub Capital,Golub Capital,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://wd501.myworkdaysite.com/recruiting/golubcapital/Golub_Capital_Careers
+HarbourVest Partners,HarbourVest Partners,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://harbourvest.wd5.myworkdayjobs.com/HVP
+Hayfin Capital Management,Hayfin Capital Management,Private Equity & Private Markets,workable,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.workable.com/hayfin-capital-management/
+ICG (Intermediate Capital Group),ICG (Intermediate Capital Group),Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://icg.wd3.myworkdayjobs.com/external_careers
+KKR,KKR,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://www.kkr.com/careers/career-opportunities
+KKR,KKR (Campus),Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+LGT Capital Partners,LGT Capital Partners,Private Equity & Private Markets,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://lgtcp.wd502.myworkdayjobs.com/lgtcpcurrentvacancies
+Nordic Capital,Nordic Capital,Private Equity & Private Markets,teamtailor,3,auto,"Découverte : employeur hors liste, flux public.",https://career.nordiccapital.com
+PAI Partners,PAI Partners,Private Equity & Private Markets,recruitee,3,auto,"Découverte : employeur hors liste, flux public.",https://paipartners.recruitee.com
+Partners Group,Partners Group,Private Equity & Private Markets,successfactors_classic,3,auto,"Découverte : employeur hors liste, flux public.",https://career5.successfactors.eu/career?company=PartnersGroup
+Pemberton Asset Management,Pemberton Asset Management,Private Equity & Private Markets,ashby,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.ashbyhq.com/Pemberton
+Permira,Permira,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.eu.greenhouse.io/permiraexternalprivate
+TPG,TPG,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/tpgcareers
+Warburg Pincus,Warburg Pincus,Private Equity & Private Markets,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/warburgpincusllc
+Adyen,Adyen,Market Infrastructure & Fintech,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Bloomberg L.P.,Bloomberg L.P.,Market Infrastructure & Fintech,avature,3,auto,"Découverte : employeur hors liste, flux public.",https://bloomberg.avature.net/careers/SearchJobs
+CME Group,CME Group,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Cboe Global Markets,Cboe Global Markets,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://cboe.wd1.myworkdayjobs.com/External_Career_CBOE
+Clarksons,Clarksons,Market Infrastructure & Fintech,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.clarksons.com/Clarksons/search/
+Coinbase Institutional,Coinbase Institutional,Market Infrastructure & Fintech,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Deutsche Börse / Eurex,Deutsche Börse / Eurex,Market Infrastructure & Fintech,deutscheboerse,3,auto,"Découverte : employeur hors liste, flux public.",
+Ebury,Ebury,Market Infrastructure & Fintech,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.eu.greenhouse.io/ebury
+Euroclear,Euroclear,Market Infrastructure & Fintech,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",
+Euronext,Euronext,Market Infrastructure & Fintech,euronext,3,auto,"Découverte : employeur hors liste, flux public.",
+Freight Investor Services,Freight Investor Services,Market Infrastructure & Fintech,zoho_recruit,3,auto,"Découverte : employeur hors liste, flux public.",https://freightinvestorservices.zohorecruit.eu/jobs/Careers
+ICE,ICE,Market Infrastructure & Fintech,jibe,3,auto,"Découverte : employeur hors liste, flux public.",
+LSEG,LSEG,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+LSEG (Graduate Careers),LSEG (Graduate Careers),Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+MSCI,MSCI,Market Infrastructure & Fintech,icims,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.msci.com/
+MarketAxess,MarketAxess,Market Infrastructure & Fintech,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Monex Europe,Monex Europe,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://monex.wd3.myworkdayjobs.com/Careers
+Nasdaq,Nasdaq,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://nasdaq.wd1.myworkdayjobs.com/Global_External_Site
+S&P Global,S&P Global,Market Infrastructure & Fintech,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://spgi.wd5.myworkdayjobs.com/SPGI_Careers
+SIX Group,SIX Group,Market Infrastructure & Fintech,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.six-group.com/viewalljobs/?locale=en_US
+StoneX Group,StoneX Group,Market Infrastructure & Fintech,icims,3,auto,"Découverte : employeur hors liste, flux public.",https://careers-stonex.icims.com/jobs/search
+Tradeweb,Tradeweb,Market Infrastructure & Fintech,directemployers,3,auto,"Découverte : employeur hors liste, flux public.",
+BIS,BIS,"MDBs, Central Banks & IFIs",bis,3,auto,"Découverte : employeur hors liste, flux public.",
+Bank of England,Bank of England,"MDBs, Central Banks & IFIs",oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.bankofengland.co.uk/careers
+Deutsche Bundesbank,Deutsche Bundesbank,"MDBs, Central Banks & IFIs",bundesbank,3,auto,"Découverte : employeur hors liste, flux public.",https://jobportal.bundesbank.de/index.php?ac=search_result&language=1
+EBRD,EBRD,"MDBs, Central Banks & IFIs",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",
+European Central Bank,European Central Bank,"MDBs, Central Banks & IFIs",avature,3,auto,"Découverte : employeur hors liste, flux public.",
+European Investment Bank,European Investment Bank,"MDBs, Central Banks & IFIs",eib,3,auto,"Découverte : employeur hors liste, flux public.",https://erecruitment.eib.org/psc/hr/EIBJOBS/CAREERS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1
+European Investment Fund,European Investment Fund,"MDBs, Central Banks & IFIs",eib,3,auto,"Découverte : employeur hors liste, flux public.",https://erecruitment.eib.org/psc/hr/EIBJOBS/CAREERS/c/HRS_HRAM_FL.HRS_CG_SEARCH_FL.GBL?Page=HRS_APP_SCHJOB_FL&Action=U&FOCUS=Applicant&SiteId=1
+IFC,IFC,"MDBs, Central Banks & IFIs",csod,3,auto,"Découverte : employeur hors liste, flux public.",https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup
+IMF,IMF,"MDBs, Central Banks & IFIs",workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Inter-American Development Bank,Inter-American Development Bank,"MDBs, Central Banks & IFIs",successfactors_api,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.iadb.org
+OECD,OECD,"MDBs, Central Banks & IFIs",smartrecruiters,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.smartrecruiters.com/OECD
+Reserve Bank of Australia,Reserve Bank of Australia,"MDBs, Central Banks & IFIs",workday,3,auto,"Découverte : employeur hors liste, flux public.",https://rba.wd105.myworkdayjobs.com/RBA_Careers
+World Bank Group,World Bank Group,"MDBs, Central Banks & IFIs",csod,3,auto,"Découverte : employeur hors liste, flux public.",https://worldbankgroup.csod.com/ux/ats/careersite/1/home?c=worldbankgroup
+ALH Gruppe,ALH Gruppe,"Pensions, Insurance & Sovereign Investors",alh,3,auto,"Découverte : employeur hors liste, flux public.",https://www.alh.de/deine-karriere/freie-stellen
+ATP,ATP,"Pensions, Insurance & Sovereign Investors",hr_manager,3,auto,"Découverte : employeur hors liste, flux public.",https://www.atp.dk/karriere/ledige-stillinger
+AXA Group (GIE AXA),AXA Group (GIE AXA),"Pensions, Insurance & Sovereign Investors",jibe,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.axa.com
+AXA Switzerland,AXA Switzerland,"Pensions, Insurance & Sovereign Investors",jibe,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.axa.com
+Achmea Investment Management,Achmea Investment Management,"Pensions, Insurance & Sovereign Investors",achmea,3,auto,"Découverte : employeur hors liste, flux public.",https://www.werkenbijachmea.nl/vacatures
+Athora,Athora,"Pensions, Insurance & Sovereign Investors",workday,3,auto,"Découverte : employeur hors liste, flux public.",https://athora.wd3.myworkdayjobs.com/athora-careers
+Baloise (Helvetia Baloise),Baloise (Helvetia Baloise),"Pensions, Insurance & Sovereign Investors",avature,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.baloise.com/en_US/careers/SearchJobs
+Barmenia Gothaer,Barmenia Gothaer,"Pensions, Insurance & Sovereign Investors",smartrecruiters,3,auto,"Découverte : employeur hors liste, flux public.",https://karriere.barmenia-gothaer.de/
+Continentale,Continentale,"Pensions, Insurance & Sovereign Investors",dvinci,3,auto,"Découverte : employeur hors liste, flux public.",https://karriere.continentale.de/
+Debeka,Debeka,"Pensions, Insurance & Sovereign Investors",workday,3,auto,"Découverte : employeur hors liste, flux public.",https://debeka.wd3.myworkdayjobs.com/Karriere
+ERGO Group,ERGO Group,"Pensions, Insurance & Sovereign Investors",radancy,3,auto,"Découverte : employeur hors liste, flux public.",https://www.ergo.com/de/karriere
+European Stability Mechanism (ESM),European Stability Mechanism (ESM),"Pensions, Insurance & Sovereign Investors",oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://vacancies.esm.europa.eu/
+GIC,GIC,"Pensions, Insurance & Sovereign Investors",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.gic.com.sg/search/
+HUK-Coburg,HUK-Coburg,"Pensions, Insurance & Sovereign Investors",oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.huk.de/de/sites/CX_1/jobs
+Just Group,Just Group,"Pensions, Insurance & Sovereign Investors",workday,3,auto,"Découverte : employeur hors liste, flux public.",https://just.wd3.myworkdayjobs.com/JUST_External
+Mandatum Asset Management,Mandatum Asset Management,"Pensions, Insurance & Sovereign Investors",teamtailor,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.mandatum.fi/
+Nürnberger Versicherung,Nürnberger Versicherung,"Pensions, Insurance & Sovereign Investors",nuernberger,3,auto,"Découverte : employeur hors liste, flux public.",https://www.nuernberger.com/karriere/stellenangebote/
+PFA,PFA,"Pensions, Insurance & Sovereign Investors",pfa,3,auto,"Découverte : employeur hors liste, flux public.",https://www.pfa.dk/om-pfa/job-i-pfa/ledige-job/
+PGGM,PGGM,"Pensions, Insurance & Sovereign Investors",talentbrew,3,auto,"Découverte : employeur hors liste, flux public.",https://www.werkenbijpggm.nl/nl/vacatures-zoeken
+Pension Insurance Corporation (PIC),Pension Insurance Corporation (PIC),"Pensions, Insurance & Sovereign Investors",workable,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.workable.com/pension-services-corporation-limited/
+Provinzial (Konzern),Provinzial (Konzern),"Pensions, Insurance & Sovereign Investors",provinzial,3,auto,"Découverte : employeur hors liste, flux public.",https://karriere-provinzial.de/stellenmarkt
+R+V Versicherung,R+V Versicherung,"Pensions, Insurance & Sovereign Investors",smartrecruiters,3,auto,"Découverte : employeur hors liste, flux public.",https://www.ruv.de/karriere/jobsuche
+Railpen,Railpen,"Pensions, Insurance & Sovereign Investors",workday,3,auto,"Découverte : employeur hors liste, flux public.",https://railpen.wd3.myworkdayjobs.com/Railpen
+Rothesay,Rothesay,"Pensions, Insurance & Sovereign Investors",greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://www.rothesay.com/about-us/working-here/careers/open-positions/
+Rothesay (Graduates),Rothesay (Graduates),"Pensions, Insurance & Sovereign Investors",greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",
+Signal Iduna,Signal Iduna,"Pensions, Insurance & Sovereign Investors",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.signal-iduna.de/
+Standard Life (Phoenix Group),Standard Life (Phoenix Group),"Pensions, Insurance & Sovereign Investors",oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.standardlifeplc.com/careers
+Temasek,Temasek,"Pensions, Insurance & Sovereign Investors",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://jobs.temasek.com.sg/search/
+USS Investment Management,USS Investment Management,"Pensions, Insurance & Sovereign Investors",appellia,3,auto,"Découverte : employeur hors liste, flux public.",https://www.usscareers.co.uk/
+Uniqa,Uniqa,"Pensions, Insurance & Sovereign Investors",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.uniqagroup.com/
+Vienna Insurance Group,Vienna Insurance Group,"Pensions, Insurance & Sovereign Investors",vig,3,auto,"Découverte : employeur hors liste, flux public.",https://group.vig/karriere/bewerben/jobs/
+W&W Asset Management / Gruppe,W&W Asset Management / Gruppe,"Pensions, Insurance & Sovereign Investors",ww,3,auto,"Découverte : employeur hors liste, flux public.",https://www.ww-ag.com/de/karriere
+Zurich Insurance (Investment Management),Zurich Insurance (Investment Management),"Pensions, Insurance & Sovereign Investors",successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://www.careers.zurich.com/search/
+AlixPartners,AlixPartners,Consulting & Advisory,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://www.alixpartners.com/careers/job-search/
+Altman Solon,Altman Solon,Consulting & Advisory,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://www.altmansolon.com/careers/job-opportunities
+Arthur D. Little,Arthur D. Little,Consulting & Advisory,icims,3,auto,"Découverte : employeur hors liste, flux public.",https://www.adlittle.com/en/careers
+Aurora Energy Research,Aurora Energy Research,Consulting & Advisory,pinpoint,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.auroraer.com
+BCG,BCG,Consulting & Advisory,phenom_widgets,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.bcg.com/global/en/search-results
+BDO,BDO,Consulting & Advisory,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.bdo.com/careers
+BDO,BDO (Campus),Consulting & Advisory,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",
+Bain & Company,Bain & Company,Consulting & Advisory,avature,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.bain.com/jobs
+Baker Tilly,Baker Tilly,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://bakertilly.wd5.myworkdayjobs.com/BTCareers
+Baringa,Baringa,Consulting & Advisory,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.eu.greenhouse.io/baringa
+Berkeley Research Group,Berkeley Research Group,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://thinkbrg.wd5.myworkdayjobs.com/BRG_External_Career_Site
+Brattle Group,Brattle Group,Consulting & Advisory,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/thebrattlegroup
+Capital Economics,Capital Economics,Consulting & Advisory,workable,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.workable.com/capital-economics/
+Charles River Associates,Charles River Associates,Consulting & Advisory,greenhouse,3,auto,"Découverte : employeur hors liste, flux public.",https://job-boards.greenhouse.io/charlesriverassociates
+Compass Lexecon,Compass Lexecon,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://fticonsulting.wd108.myworkdayjobs.com/CompassLexeconCareers
+Concentro Management,Concentro Management,Consulting & Advisory,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://www.concentro.de/karriere
+Copenhagen Economics,Copenhagen Economics,Consulting & Advisory,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://copenhagen-economics.jobs.personio.de
+Cornerstone Research,Cornerstone Research,Consulting & Advisory,icims,3,auto,"Découverte : employeur hors liste, flux public.",https://www.cornerstone.com/careers/analyst/
+Deloitte,Deloitte,Consulting & Advisory,avature,3,auto,"Découverte : employeur hors liste, flux public.",https://apply.deloitte.com/en_US/careers/SearchJobs
+E.CA Economics,E.CA Economics,Consulting & Advisory,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://www.e-ca.com/careers/
+EY,EY,Consulting & Advisory,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.ey.com/ey/search/
+Eight Advisory,Eight Advisory,Consulting & Advisory,recruitee,3,auto,"Découverte : employeur hors liste, flux public.",https://8advisory.recruitee.com/l/en
+FTI Consulting,FTI Consulting,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://fticonsulting.wd108.myworkdayjobs.com/FTIConsultingCareers
+Fitch Ratings,Fitch Ratings,Consulting & Advisory,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.fitch.group
+FocusEconomics,FocusEconomics,Consulting & Advisory,personio,3,auto,"Découverte : employeur hors liste, flux public.",https://focuseconomics.jobs.personio.de
+Frontier Economics,Frontier Economics,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://www.frontier-economics.com/uk/en/careers/vacancies-and-apply/
+Grant Thornton,Grant Thornton,Consulting & Advisory,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://www.grantthornton.com/careers
+KPMG Spain,KPMG Spain,Consulting & Advisory,successfactors,3,auto,"Découverte : employeur hors liste, flux public.",https://carreras.kpmg.es
+Kroll,Kroll,Consulting & Advisory,oracle_hcm,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.kroll.com/en/listing-page
+L.E.K. Consulting,L.E.K. Consulting,Consulting & Advisory,talnet,3,auto,"Découverte : employeur hors liste, flux public.",https://lek.tal.net/
+Lear,Lear,Consulting & Advisory,lear,3,auto,"Découverte : employeur hors liste, flux public.",https://www.learlab.com/careers/vacancies/
+Moody's,Moody's,Consulting & Advisory,radancy,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.moodys.com/en/search-jobs
+NERA Economic Consulting,NERA Economic Consulting,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.marsh.com/global/en/nera-search
+Oliver Wyman,Oliver Wyman,Consulting & Advisory,phenom_widgets,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.marsh.com/global/en/oliver-wyman-search
+Oxera,Oxera,Consulting & Advisory,teamtailor,3,auto,"Découverte : employeur hors liste, flux public.",https://oxera.teamtailor.com
+Oxford Economics,Oxford Economics,Consulting & Advisory,pinpoint,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.oxfordeconomics.com/
+PwC,PwC,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers
+PwC,PwC (Campus),Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",
+Roland Berger,Roland Berger,Consulting & Advisory,smartrecruiters,3,auto,"Découverte : employeur hors liste, flux public.",https://careers.smartrecruiters.com/RolandBerger
+Simon-Kucher & Partners,Simon-Kucher & Partners,Consulting & Advisory,csod,3,auto,"Découverte : employeur hors liste, flux public.",https://simon-kucher.csod.com/ux/ats/careersite/6/home?c=simon-kucher
+Strategy&,Strategy&,Consulting & Advisory,workday,3,auto,"Découverte : employeur hors liste, flux public.",https://pwc.wd3.myworkdayjobs.com/Global_Strategyand_Careers

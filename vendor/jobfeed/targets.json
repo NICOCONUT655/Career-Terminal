@@ -7741,5 +7741,119 @@
   "career_url": "https://job-boards.eu.greenhouse.io/ebury",
   "alumni": true,
   "notes": "FX fintech (Madrid/London/Malaga). 163 at wiring 2026-09-29, tech-heavy; global filter sheds it. Added from the the school placement analysis 2026-09-29 (brain 10_bse/program/placement-analysis.md)."
+ },
+ {
+  "name": "CDPQ",
+  "grad_scheme": false,
+  "grad_scheme_url": "https://www.cdpq.com/en/careers",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "cdpq",
+   "version": "wd10",
+   "board": "CDPQ"
+  },
+  "verified": true,
+  "career_url": "https://cdpq.wd10.myworkdayjobs.com/en-US/CDPQ",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis cdpq.com/en/careers."
+ },
+ {
+  "name": "CDPQ (Campus)",
+  "grad_scheme": true,
+  "grad_scheme_url": "https://www.cdpq.com/en/careers",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "cdpq",
+   "version": "wd10",
+   "board": "CDPQ-recrutement-universitaire"
+  },
+  "verified": true,
+  "career_url": "https://cdpq.wd10.myworkdayjobs.com/en-US/CDPQ-recrutement-universitaire",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis cdpq.com/en/careers."
+ },
+ {
+  "name": "U.S. Bancorp",
+  "grad_scheme": false,
+  "category": "European & Regional Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "usbank",
+   "version": "wd1",
+   "board": "US_Bank_Careers"
+  },
+  "verified": true,
+  "career_url": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "Capital One",
+  "grad_scheme": false,
+  "category": "European & Regional Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "capitalone",
+   "version": "wd12",
+   "board": "Capital_One"
+  },
+  "verified": true,
+  "career_url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "Lloyd's of London",
+  "grad_scheme": false,
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "lloyds",
+   "version": "wd3",
+   "board": "Lloyds-of-London"
+  },
+  "verified": true,
+  "career_url": "https://lloyds.wd3.myworkdayjobs.com/Lloyds-of-London",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "Hiscox",
+  "grad_scheme": false,
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "hiscox",
+   "version": "wd3",
+   "board": "Hiscox_External_Site"
+  },
+  "verified": true,
+  "career_url": "https://hiscox.wd3.myworkdayjobs.com/Hiscox_External_Site",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "Howden Group",
+  "grad_scheme": false,
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "hyperiongrp",
+   "version": "wd3",
+   "board": "hyperion_external"
+  },
+  "verified": true,
+  "career_url": "https://hyperiongrp.wd3.myworkdayjobs.com/hyperion_external",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "Airbus",
+  "grad_scheme": false,
+  "category": "Corporates",
+  "ats": "workday",
+  "workday": {
+   "tenant": "ag",
+   "version": "wd3",
+   "board": "Airbus"
+  },
+  "verified": true,
+  "career_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
  }
 ]

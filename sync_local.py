@@ -29,6 +29,9 @@ def backup():
     target = BACKUPS / dt.datetime.now().strftime('%Y-%m-%d_%H%M%S_state')
     shutil.copytree(STATE, target)
     print(f'Sauvegarde locale : {target}')
+    # only the automatic copies made by this script rotate (10 kept); any other backup folder is never touched
+    for old in sorted(BACKUPS.glob('????-??-??_??????_state'))[:-10]:
+        shutil.rmtree(old)
     return target
 
 

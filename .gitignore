@@ -12,3 +12,4 @@ state/
 etat/
 /tmp*/
 jobfeed-upstream/
+vendor/jobfeed/verify_state.json

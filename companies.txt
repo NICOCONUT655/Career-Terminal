@@ -1,4 +1,4 @@
-﻿[Banques internationales]
+[Banques internationales]
 Goldman Sachs, J.P. Morgan, Morgan Stanley, HSBC, Citi, Barclays, UBS, Deutsche Bank, Bank of America, ING, Nomura, Macquarie, Standard Chartered, MUFG, Mizuho, RBC, TD Securities, Scotiabank
 
 [Banques françaises]
@@ -18,3 +18,6 @@ Leonteq, Marex, TP ICAP, BGC Group, Kepler Cheuvreux, Aurel BGC, Sigma Investiss
 
 [VIE]
 Business France
+
+[Fonds de pension et institutions canadiennes]
+CDPQ, PSP Investments, CPP Investments, Ontario Teachers' Pension Plan (OTPP), Brookfield Asset Management, BMO Capital Markets, CIBC Capital Markets

@@ -55,6 +55,18 @@ Le site Business France ne publie ses offres que par une API protégée par jeto
 
 Chaque offre reçoit un identifiant canonique persistant (`state/jobs-canonical.db`) grâce aux alias : identifiant source, lien normalisé (sans paramètres de suivi) et référence officielle. Les sites « Campus » d’un même employeur sont fusionnés sous un seul nom. À chaque export, `duplicate_groups` vérifie qu’aucun identifiant ni lien n’apparaît deux fois. Le cas échéant, le workflow échoue et GitHub vous prévient. Une référence distincte reste un poste distinct.
 
+## Trier les offres (poubelle, postulé, favori)
+
+1. Ouvre `output\Career_Terminal.xlsx` (ou récupère le rapport du jour avec `synchroniser_cloud.cmd`).
+2. Dans la colonne **Action** (colonne A), choisis `🗑 Poubelle`, `✅ Postulé`, `⭐ Favori`, `🚫 Masquer l’entreprise` ou `↩ Rétablir`.
+3. Enregistre, ferme Excel, puis double-clique sur `trier_et_actualiser.cmd`.
+
+Ton tri est écrit dans `decisions.csv` et envoyé dans le dépôt privé : le rapport cloud du lendemain l'applique aussi. Les offres jetées vont dans CORBEILLE, et les candidatures dans POSTULÉES. Leurs deadlines apparaissent sur l'accueil et dans l'e-mail. Les offres dont la deadline est passée quittent les onglets de travail, mais restent dans HISTORIQUE.
+
+Onglets : 🔴 CIBLES (métier + lieu + niveau débutant), 🟠 PROCHES, 🟢 OUVERTS (autres métiers débutants), 🔎 DÉCOUVERTE (employeurs hors liste), VIE, DEADLINES, NOUVELLES. La colonne **Niveau** indique Stage, Alternance, VIE, Graduate ou Entry level. Les postes manager ou sénior ne sont jamais présentés. La pertinence va de ★ à ★★★★★, et « Pourquoi » explique la note.
+
+Ta liste d'entreprises est dans `entreprises_perso.csv`, avec leur type, leurs métiers et leur site carrière. Pour en ajouter, ajoute une ligne puis lance `python coverage.py`.
+
 ## Utilisation sur le PC (facultative)
 
 - **synchroniser_cloud.cmd** : récupère l’état cloud (après une sauvegarde datée de `state/` dans `..\Sauvegardes`), puis régénère le rapport avec votre classeur de contrôle.

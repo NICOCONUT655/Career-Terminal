@@ -28,44 +28,56 @@ def today():
         return dt.date.today()
 
 
+def offer_line(row):
+    company, title, location, url, deadline = row[:5]
+    return f"- **{company}** — [{title}]({url}) — {location or 'lieu ?'}" + (f" — ⏳ {deadline}" if deadline else '')
+
+
 def build(summary, day, links):
-    new_matches = summary.get('new_match_rows', [])
+    new_targets = sorted(summary.get('new_match_rows', []), key=lambda r: -(r[5] if len(r) > 5 else 0))
     total_new = sum(summary.get('new_by_company', {}).values())
     initial = total_new > 300
+    sunday = day.weekday() == 6
     title = f"Career Terminal — {day:%d/%m/%Y} — "
-    title += (f"{len(new_matches)} PRIORITAIRE(S) — " if new_matches else '') + f"{total_new} nouvelle(s) offre(s)"
+    title += f"🔴 {len(new_targets)} nouvelle(s) cible(s)" if new_targets else 'aucune nouvelle cible'
+    title += ' (inventaire initial)' if initial else (' — récap de la semaine' if sunday else '')
+    lines = [f"**{summary.get('matches', 0)}** cibles ouvertes · **{summary.get('new_close', 0)}** nouvelles offres proches 🟠 · "
+             f"**{summary.get('new_open', 0)}** nouveaux postes débutants 🟢 · "
+             f"**{summary.get('offers', 0)}** offres suivies · doublons : **{summary.get('duplicates', 0)}**", '']
     if initial:
-        title += ' (inventaire initial)'
-    lines = [f"**{summary.get('matches', 0)}** offres correspondent aux trois critères (métier, lieu, contrat) "
-             f"sur **{summary.get('offers', 0)}** suivies. Doublons : **{summary.get('duplicates', 0)}**.", '']
-    if initial:
-        lines += ['> Premier passage sur de nouvelles entreprises : les « nouvelles » offres sont surtout un inventaire.', '']
-    lines.append(f"## 🔔 Nouvelles correspondances prioritaires ({len(new_matches)})")
-    lines += [f"- **{c}** — [{t}]({u}) — {loc or 'lieu ?'}" + (f" — deadline {d}" if d else '')
-              for c, t, loc, u, d in new_matches[:60]] or ['- Aucune aujourd’hui.']
+        lines += ['> Premier passage sur de nouvelles entreprises : les nouveautés sont surtout un inventaire.', '']
+    lines.append(f"## 🔴 Top 10 des nouvelles cibles ({len(new_targets)})")
+    lines += [offer_line(r) for r in new_targets[:10]] or ['- Aucune nouvelle cible aujourd’hui.']
+    if len(new_targets) > 10:
+        lines.append(f"- … et {len(new_targets) - 10} autre(s) dans l’onglet NOUVELLES du [rapport]({links['report']}).")
+    mine = summary.get('selection_deadlines', [])
+    if mine:
+        lines += ['', f"## ⏰ Tes candidatures et favoris : deadlines sous 21 jours ({len(mine)})"]
+        lines += [f"- {d} — {'✅' if kind == 'Postulé' else '⭐'} **{c}** — [{t}]({u})" for c, t, u, d, kind in mine[:10]]
     deadlines = summary.get('deadline_rows', [])
-    lines += ['', f"## ⏳ Deadlines connues dans les 14 jours ({len(deadlines)})"]
-    lines += [f"- {d} — **{c}** — [{t}]({u})" for c, t, u, d in deadlines[:40]] or ['- Aucune deadline connue.']
-    changes = summary.get('radar_changes', [])
-    soon = summary.get('radar_soon', [])
-    lines += ['', '## 📡 Radar des ouvertures']
-    lines += [f"- Page modifiée : **{c}** — {p} — [vérifier]({u})" for c, p, u in changes]
-    lines += [f"- {kind} : **{c}** — {p} {cycle} — à surveiller dès le {start}" for c, p, cycle, kind, start in soon]
-    if not changes and not soon:
-        lines.append('- Aucun signal dans les 30 prochains jours.')
-    if day.weekday() == 6:
-        lines += ['', '## 🗓️ Perspectives de la semaine',
-                  f"- {len(deadlines)} deadline(s) dans les 14 jours, {len(soon)} ouverture(s) estimée(s) dans les 30 jours.",
-                  '- Pensez à reporter vos candidatures et contrôles dans Career_Terminal_Controle.xlsx.']
-    by_company = sorted(summary.get('new_by_company', {}).items(), key=lambda item: -item[1])
-    lines += ['', '<details><summary>Nouvelles offres par entreprise</summary>', '']
-    lines += [f"- {c} : {n}" for c, n in by_company[:80]] or ['- Aucune.']
-    lines += ['', '</details>', '', '## Collecte']
-    lines += [f"- {status} : {count}" for status, count in sorted(summary.get('health', {}).items())]
-    lines += ['', f"📊 [Rapport Excel]({links['report']}) · [Calendrier .ics]({links['ics']}) · [Exécution]({links['run']})",
+    if deadlines:
+        lines += ['', f"## ⏳ Deadlines dans les 14 jours ({len(deadlines)})"]
+        lines += [f"- {d} — **{c}** — [{t}]({u})" for c, t, u, d in deadlines[:10]]
+    changes, soon = summary.get('radar_changes', []), summary.get('radar_soon', [])
+    if changes or soon:
+        lines += ['', '## 📡 Radar']
+        lines += [f"- Page modifiée : **{c}** — {p} — [vérifier]({u})" for c, p, u in changes]
+        lines += [f"- {kind} : **{c}** — {p} {cycle} — à surveiller dès le {start}" for c, p, cycle, kind, start in soon]
+    failing = summary.get('failing_since', [])
+    if failing:
+        lines += ['', f"## ⚠️ Sources en panne depuis 3 jours ou plus ({len(failing)})"]
+        lines += [f"- {name} — depuis le {since} — {detail}" for name, since, detail in failing[:15]]
+    if sunday:
+        top = summary.get('top_targets', [])
+        lines += ['', f"## 🗓️ Récap du dimanche : les {len(top)} meilleures cibles ouvertes"]
+        lines += [offer_line(r) for r in top] or ['- Aucune.']
+        lines += ['', '_Pensez à mettre à jour votre suivi (classeur de contrôle ou suivi.csv)._']
+    health = summary.get('health', {})
+    lines += ['', f"Collecte : {health.get('Collecte terminee', 0)} OK · {health.get('Erreur', 0)} en erreur · "
+                  f"{health.get('Veille manuelle', 0)} en veille manuelle (onglet ALERTES OFFICIELLES).",
+              '', f"📊 [Rapport Excel]({links['report']}) · 🗓️ [Calendrier]({links['ics']}) · [Exécution]({links['run']})",
               '', '_Aucune candidature n’est envoyée automatiquement. Vérifiez chaque offre sur la page officielle._']
-    body = '\n'.join(lines)
-    return title, body[:MAX_BODY]
+    return title, '\n'.join(lines)[:MAX_BODY]
 
 
 def api(method, url, token, payload=None):

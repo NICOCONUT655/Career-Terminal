@@ -1,0 +1,136 @@
+entreprise,nom_complet,type,pays,metiers,site,couvert_par,cible_jobfeed,note
+JPMorgan Chase,JPMorgan Chase,Banque,États-Unis,"Sales & trading, IB, recherche, banque privée, banque transactionnelle, prime brokerage",https://careers.jpmorgan.com,J.P. Morgan,,
+HSBC,HSBC,Banque,Royaume-Uni,"Sales & trading, trade finance, banque transactionnelle, banque privée, DCM",https://www.hsbc.com/careers,HSBC,,
+Bank of America,Bank of America,Banque,États-Unis,"Sales & trading, IB, recherche, banque transactionnelle",https://careers.bankofamerica.com,Bank of America,,
+BNP Paribas,BNP Paribas,Banque,France,"Sales & trading, structurés, recherche (Exane), financement négoce, wealth, asset management, IB",https://group.bnpparibas/en/careers,BNP Paribas,,Bloqué 403 (Akamai) – passer par bwelcome.hr.bn
+Crédit Agricole,"Crédit Agricole (CACIB, Indosuez, Amundi)",Banque,France,"Sales & trading, financement structuré et projets, négoce, wealth (Indosuez), asset management (Amundi)",https://groupecreditagricole.jobs,Crédit Agricole CIB,,
+Citigroup,Citigroup,Banque,États-Unis,"Sales & trading (change), banque transactionnelle, trade finance, banque privée",https://jobs.citi.com,Citi,,
+Banco Santander,Banco Santander,Banque,Espagne,"Corporate banking, trade finance, sales & trading, wealth",https://www.santander.com/en/careers,,Santander CIB;Santander Early Talent,
+Wells Fargo,Wells Fargo,Banque,États-Unis,"Corporate banking, IB, sales & trading (surtout US)",https://www.wellsfargojobs.com,,Wells Fargo Securities,Bloqué 403 (Cloudflare) – lisible via WebFetch
+Barclays,Barclays,Banque,Royaume-Uni,"Sales & trading, structurés, IB, banque privée",https://search.jobs.barclays,Barclays,,
+Société Générale,Société Générale,Banque,France,"Sales & trading, dérivés actions, structurés, financement négoce et projets, banque privée",https://careers.societegenerale.com,Société Générale,,
+Groupe BPCE,"Groupe BPCE (Natixis CIB, Natixis IM)",Banque,France,"Sales & trading, structurés, financement négoce et projets, asset management, économie",https://recrutement.bpce.fr,Natixis CIB,,JavaScript pur – offres via l'API recr
+Goldman Sachs,Goldman Sachs,Banque,États-Unis,"Sales & trading, IB, recherche, matières premières, wealth, asset management",https://www.goldmansachs.com/careers,Goldman Sachs,,
+Royal Bank of Canada,Royal Bank of Canada (RBC),Banque,Canada,"Sales & trading, IB, wealth (RBC Wealth Management)",https://jobs.rbc.com,RBC,,
+Deutsche Bank,Deutsche Bank,Banque,Allemagne,"Sales & trading (taux, change), banque transactionnelle, wealth, économie",https://careers.db.com,Deutsche Bank,,
+UBS,UBS,Banque,Suisse,"Banque privée, sales & trading, structurés, asset management",https://www.ubs.com/global/en/careers.html,UBS,,Akamai – offres via jobs.ubs.com (BrassRing) ou Talendo
+Crédit Mutuel,"Crédit Mutuel (CIC, Banque de Luxembourg)",Banque,France,"Banque privée (Banque de Luxembourg), CIC Marchés, corporate banking",https://recrutement.creditmutuel.fr,,,
+Morgan Stanley,Morgan Stanley,Banque,États-Unis,"Sales & trading, prime brokerage, IB, wealth, recherche",https://www.morganstanley.com/people,Morgan Stanley,,
+Lloyds Banking Group,Lloyds Banking Group,Banque,Royaume-Uni,"Corporate banking, sales taux et change (surtout UK)",https://www.lloydsbankinggroup.com/careers.html,,Lloyds Banking Group;Lloyds Banking Group (Campus),
+ING Group,ING Group,Banque,Pays-Bas,"Financement négoce (Genève), corporate banking, sales & trading, économie, banque privée (Luxembourg)",https://www.ing.jobs,ING,,
+Scotiabank,Scotiabank,Banque,Canada,"Sales & trading, matières premières, corporate banking",https://jobs.scotiabank.com,Scotiabank,,
+Bank of Montreal,Bank of Montreal (BMO),Banque,Canada,"Sales & trading, IB, matières premières",https://jobs.bmo.com,BMO Capital Markets,,
+UniCredit,UniCredit,Banque,Italie,"Sales & trading, corporate banking, trade finance",https://www.unicreditgroup.eu/en/careers.html,,UniCredit CIB,
+BBVA,BBVA,Banque,Espagne,"Sales & trading, corporate banking, trade finance",https://careers.bbva.com,,BBVA CIB,
+Standard Chartered,Standard Chartered,Banque,Royaume-Uni,"Trade finance, banque transactionnelle, change, banque privée (Singapour)",https://www.sc.com/en/careers/,Standard Chartered,,
+La Banque Postale,La Banque Postale,Banque,France,"Trésorerie, ALM, asset management (LBP AM)",https://www.labanquepostale.com/recrutement.html,La Banque Postale,,Akamai – mais la liste labanquepostale.com/candidats/offres-d-emploi se lit via W
+CIBC,CIBC,Banque,Canada,"Sales & trading, IB",https://jobs.cibc.com,CIBC Capital Markets,,"Ne répond pas – programmes Summer 2027 fermés, résidence canadienne exigée"
+Nordea,Nordea,Banque,Finlande,"Sales & trading, corporate banking, banque privée (Luxembourg)",https://www.nordea.com/en/careers,,Nordea Markets,
+Rabobank,Rabobank,Banque,Pays-Bas,"Financement négoce agricole, trade finance, économie (recherche agricole)",https://www.rabobank.com/careers,,Rabobank,Bloqué 403 – offres via rabobank.jobs
+U.S. Bancorp,U.S. Bancorp,Banque,États-Unis,"Corporate banking, banque transactionnelle (surtout US)",https://careers.usbank.com,,U.S. Bancorp,
+Capital One,Capital One,Banque,États-Unis,Surtout banque de détail US,https://www.capitalonecareers.com,,Capital One,
+PNC Financial Services,PNC Financial Services,Banque,États-Unis,"Corporate banking, banque transactionnelle (surtout US)",https://careers.pnc.com,,,
+BlackRock,BlackRock,Gestion d'actifs,États-Unis,"Gestion, allocation, spécialiste produit, distribution, infrastructure (GIP)",https://careers.blackrock.com,BlackRock,,
+Fidelity Investments / Fidelity International,Fidelity Investments / Fidelity International,Gestion d'actifs,États-Unis / Royaume-Uni,"Analyste buy-side, gestion, distribution (Luxembourg)",https://careers.fidelityinternational.com,Fidelity,,
+State Street Investment Management,State Street Investment Management,Gestion d'actifs,États-Unis,"Gestion indicielle, ETF, distribution",https://careers.statestreet.com,,State Street Global Advisors (SSGA),
+JPMorgan Asset Management,JPMorgan Asset Management,Gestion d'actifs,États-Unis,"Gestion, distribution (Luxembourg), stratégie macro",https://careers.jpmorgan.com,J.P. Morgan,,
+Goldman Sachs Asset Management,Goldman Sachs Asset Management,Gestion d'actifs,États-Unis,"Gestion, alternatifs, distribution",https://www.goldmansachs.com/careers,Goldman Sachs,,
+Amundi,Amundi,Gestion d'actifs,France,"Gestion, économie, distribution, ESG, assistant gérant",https://jobs.amundi.com,Amundi,,
+UBS Asset Management,UBS Asset Management,Gestion d'actifs,Suisse,"Gestion, allocation, distribution",https://www.ubs.com/global/en/careers.html,UBS,,"Bloqué 403 (Akamai) – lisible via WebFetch, offres en JavaScript"
+PIMCO,PIMCO,Gestion d'actifs,États-Unis,"Gestion obligataire, économie, spécialiste produit",https://www.pimco.com/us/en/about-us/careers,PIMCO,,
+Allianz Global Investors,Allianz Global Investors,Gestion d'actifs,Allemagne,"Gestion, économie, distribution",https://careers.allianz.com/global/en/search-results?keywords=Allianz%20Global%20Investors,,Allianz Global Investors,
+Capital Group,Capital Group,Gestion d'actifs,États-Unis,"Analyste buy-side, gestion",https://careers.capitalgroup.com,Capital Group,,Ne répond pas (délai dépassé)
+Invesco,Invesco,Gestion d'actifs,États-Unis,"Gestion, ETF, distribution",https://careers.invesco.com,,Invesco,
+Natixis Investment Managers,"Natixis Investment Managers (Ostrum, Mirova)",Gestion d'actifs,France,"Gestion, assistant gérant, distribution",https://recrutement.natixis.com/en,Natixis CIB,,"Page JavaScript pure, aucune offre lisible"
+BNP Paribas Asset Management,BNP Paribas Asset Management (dont AXA IM),Gestion d'actifs,France,"Gestion, ESG, distribution, spécialiste produit",https://group.bnpparibas/en/careers,BNP Paribas,,Bloqué 403 (Akamai) – passer par bwelcome.hr.bnpparibas
+DWS,DWS,Gestion d'actifs,Allemagne,"Gestion, ETF (Xtrackers), distribution (Luxembourg)",https://careers.dws.com,,DWS Group,Site muet – offres via dws-earlycareers.groupgti.com et careers.db.com
+Morgan Stanley Investment Management,Morgan Stanley Investment Management,Gestion d'actifs,États-Unis,"Gestion, distribution",https://www.morganstanley.com/people,Morgan Stanley,,
+Generali Investments,Generali Investments,Gestion d'actifs,Italie,"Gestion, ESG",https://www.generali.com/people-and-careers,,Generali Investments / Generali AM,
+Robeco,Robeco,Gestion d'actifs,Pays-Bas,"Gestion, ESG",https://www.robeco.com/en-int/careers,Robeco,,
+Pictet Asset Management,Pictet Asset Management,Gestion d'actifs,Suisse,"Spécialiste produit, gestion, distribution",https://www.group.pictet/careers,,Pictet Asset Management,
+HSBC Asset Management,HSBC Asset Management,Gestion d'actifs,Royaume-Uni,"Gestion, distribution",https://www.hsbc.com/careers,HSBC,,
+CPP Investments,CPP Investments,Fonds de pension,Canada,"Investissement, infrastructure",https://www.cppinvestments.com/careers/,CPP Investments,,Réponse vide – offres via Workday cppib.wd10.myworkdayjobs.com/CPPInvestments
+CDPQ,CDPQ,Fonds de pension,Canada,"Investissement, infrastructure",https://www.cdpq.com/en/careers,CDPQ,,
+Ontario Teachers' Pension Plan,Ontario Teachers' Pension Plan (OTPP),Fonds de pension,Canada,"Investissement, infrastructure, marchés",https://www.otpp.com/en-ca/careers/,Ontario Teachers' Pension Plan (OTPP),,
+PSP Investments,PSP Investments,Fonds de pension,Canada,"Investissement, infrastructure",https://www.investpsp.com/en/work/careers/,PSP Investments,,
+Swiss Re,Swiss Re,Réassureur,Suisse,"Souscription, ILS, capital, économie (Swiss Re Institute), graduate",https://www.swissre.com/careers.html,,Swiss Re Asset Management,
+Munich Re,Munich Re,Réassureur,Allemagne,"Souscription, clientèle, ILS, investissements (MEAG), graduate",https://www.munichre.com/en/careers.html,,Munich Re,
+Hannover Re,Hannover Re,Réassureur,Allemagne,"Souscription, rétrocession, clientèle",https://www.hannover-re.com/en/career/,,Hannover Re,
+SCOR,SCOR,Réassureur,France,"Souscription, actuariat, investissements (SCOR IP), graduate",https://www.scor.com/en/careers,,SCOR,
+Berkshire Hathaway Reinsurance / Gen Re,Berkshire Hathaway Reinsurance / Gen Re,Réassureur,États-Unis,Souscription,https://www.genre.com/careers,,,
+Lloyd's of London (syndicats),Lloyd's of London (syndicats),Marché de réassurance,Royaume-Uni,"Souscription spécialités, courtage",https://www.lloyds.com/about-lloyds/careers,,Lloyd's of London,
+TransRe,TransRe,Réassureur,États-Unis,Souscription,https://www.transre.com/careers/,,,
+RGA,RGA,Réassureur,États-Unis,Vie et santé,https://www.rgare.com/careers,,,
+AXA XL,AXA XL,Réassureur,France,"Souscription spécialités, facultatives",https://axaxl.com/about-us/careers,,,
+Hiscox Re,Hiscox Re,Réassureur,Royaume-Uni,"Catastrophes, ILS",https://www.hiscoxgroup.com/careers,,Hiscox,
+Mapfre Re,Mapfre Re,Réassureur,Espagne,Souscription,https://www.mapfre.com/talento/,,,
+Arundo Re,Arundo Re (ex-CCR Re),Réassureur,France,Souscription,https://www.arundore.com,,,Renommé Arundo Re en 2025 – aucune offre pertinente au 02/12
+Aon,Aon,Courtier en réassurance,Royaume-Uni / Irlande,"Courtage réassurance, ILS (Aon Securities), modélisation",https://jobs.aon.com,,,
+Guy Carpenter,Guy Carpenter (Marsh McLennan),Courtier en réassurance,États-Unis,"Courtage réassurance, analytics",https://careers.marshmclennan.com,,,
+Gallagher Re,Gallagher Re,Courtier en réassurance,Royaume-Uni,"Courtage réassurance, ILS",https://www.ajg.com/gallagherre/careers/,,,Page vide (Imperva)
+Howden Re,Howden Re,Courtier en réassurance,Royaume-Uni,Courtage réassurance,https://www.howdengroupholdings.com/careers,,Howden Group,
+Lockton Re,Lockton Re,Courtier en réassurance,Royaume-Uni,Courtage réassurance,https://global.lockton.com/careers,,,
+BMS Re,BMS Re,Courtier en réassurance,Royaume-Uni,Courtage réassurance,https://www.bmsgroup.com/careers/,,,
+EDF Trading,EDF Trading,Énergéticien (trading),France / Royaume-Uni,"Trading électricité, gaz, carbone, origination, graduate",https://www.edftrading.com/careers/,EDF Trading,,
+Engie GEMS,Engie GEMS,Énergéticien (trading),France,"Trading, origination PPA, sales énergie, analyse",https://jobs.engie.com,ENGIE,,
+TotalEnergies,"TotalEnergies (Gas & Power, Trading & Shipping)",Major pétrolière (trading),France,"Trading pétrole, GNL, électricité, origination, graduate",https://totalenergies.com/careers,TotalEnergies,,
+RWE Supply & Trading,RWE Supply & Trading,Énergéticien (trading),Allemagne,"Trading électricité, gaz, carbone, analyse",https://www.rwe.com/en/careers/,RWE,,
+Uniper,Uniper,Énergéticien (trading),Allemagne,"Trading gaz et électricité, optimisation",https://www.uniper.energy/careers,,Uniper,Bloqué 403 (Cloudflare)
+Shell Trading,Shell Trading,Major pétrolière (trading),Royaume-Uni,"Trading pétrole, GNL, électricité, graduate",https://www.shell.com/careers.html,Shell,,"Page JavaScript, offres non lisibles"
+BP Trading & Shipping,BP Trading & Shipping,Major pétrolière (trading),Royaume-Uni,"Trading pétrole, gaz, électricité, graduate",https://www.bp.com/en/global/corporate/careers.html,BP,,
+Eni Global Energy Markets,Eni Global Energy Markets,Major pétrolière (trading),Italie,"Trading gaz, GNL, pétrole",https://www.eni.com/en-IT/careers.html,,Eni,
+Vitol,Vitol,Maison de négoce,Suisse / Pays-Bas,"Trading pétrole, gaz, électricité, opérateur, analyse",https://www.vitol.com/careers,Vitol,,
+Trafigura,Trafigura,Maison de négoce,Singapour / Suisse,"Trading pétrole et métaux, opérateur, graduate",https://www.trafigura.com/careers/,Trafigura,,
+Glencore,Glencore,Maison de négoce,Suisse,"Trading métaux, énergie, graduate",https://www.glencore.com/careers,Glencore,,
+Gunvor,Gunvor,Maison de négoce,Suisse,"Trading pétrole, GNL, opérateur",https://gunvorgroup.com/careers/,Gunvor,,
+Mercuria,Mercuria,Maison de négoce,Suisse,"Trading énergie, opérateur, analyse",https://mercuria.com/careers/,Mercuria,,Ne répond pas (délai dépassé)
+Cargill,Cargill,Maison de négoce,États-Unis,"Trading agricole et énergie, graduate",https://careers.cargill.com,Cargill,,
+Louis Dreyfus Company,Louis Dreyfus Company,Maison de négoce,Pays-Bas / Suisse,"Trading agricole, opérateur, graduate",https://www.ldc.com/careers/,Louis Dreyfus Company,,
+Bunge,Bunge,Maison de négoce,États-Unis / Suisse,Trading agricole,https://www.bunge.com/careers,,Bunge,Bloqué 403 (Cloudflare)
+ADM,ADM,Maison de négoce,États-Unis,Trading agricole,https://www.adm.com/en-us/careers/,,ADM,
+Hartree Partners,Hartree Partners,Maison de négoce,États-Unis,Trading énergie,https://www.hartreepartners.com/careers,,Hartree Partners,Bloqué 403
+Optiver,Optiver,Prop trading / market maker,Pays-Bas,"Trader graduate, options",https://optiver.com/working-at-optiver/career-opportunities/,Optiver,,
+IMC Trading,IMC Trading,Prop trading / market maker,Pays-Bas,"Trader graduate, options",https://www.imc.com/eu/careers,IMC,,
+Flow Traders,Flow Traders,Prop trading / market maker,Pays-Bas,"Trader ETF, sales institutionnels",https://www.flowtraders.com/careers,Flow Traders,,
+Susquehanna,Susquehanna (SIG),Prop trading / market maker,États-Unis,"Trader options, graduate",https://careers.sig.com,SIG,,
+Jane Street,Jane Street,Prop trading / market maker,États-Unis,"Trader, sales institutionnels",https://www.janestreet.com/join-jane-street/,Jane Street,,
+Citadel Securities,Citadel Securities,Prop trading / market maker,États-Unis,"Market making, sales institutionnels",https://www.citadelsecurities.com/careers/,Citadel Securities,,"Bloqué 403 (Cloudflare) – lisible via WebFetch, sans offres"
+Hudson River Trading,Hudson River Trading,Prop trading / market maker,États-Unis,Trading,https://www.hudsonrivertrading.com/careers/,,Hudson River Trading,"Bloqué 403 – via Greenhouse : que du quant/tech, rien pour toi"
+Jump Trading,Jump Trading,Prop trading / market maker,États-Unis,Trading,https://www.jumptrading.com/careers/,Jump Trading,,
+DRW,DRW,Prop trading / market maker,États-Unis,"Trading, énergie",https://drw.com/work-at-drw/,DRW,,
+XTX Markets,XTX Markets,Prop trading / market maker,Royaume-Uni,Market making,https://www.xtxmarkets.com/careers/,XTX Markets,,
+Da Vinci Derivatives,Da Vinci Derivatives,Prop trading / market maker,Pays-Bas,Trader options,https://www.davincitrading.com/careers/,,Da Vinci Derivatives,
+Maven Securities,Maven Securities,Prop trading / market maker,Royaume-Uni,Trader graduate,https://www.mavensecurities.com/careers/,Maven Securities,,
+Virtu Financial,Virtu Financial,Prop trading / market maker,États-Unis,"Market making, exécution",https://www.virtu.com/careers/,,Virtu Financial,
+ArcelorMittal,ArcelorMittal,Entreprise,Luxembourg,"Trésorerie, relations investisseurs, couverture matières premières",https://corporate.arcelormittal.com/careers,,,Bloqué 403 (pare-feu)
+SES,SES,Entreprise,Luxembourg,"Trésorerie, relations investisseurs",https://www.ses.com/careers,,,
+Engie,Engie,Entreprise,France,"Trésorerie, relations investisseurs, développement corporate",https://jobs.engie.com,ENGIE,,
+EDF,EDF,Entreprise,France,"Trésorerie, développement corporate, économie de l'énergie",https://www.edf.fr/edf-recrute,,,
+Air Liquide,Air Liquide,Entreprise,France,"Relations investisseurs, couverture énergie",https://www.airliquide.com/careers,,,Bloqué 403 (Akamai)
+Vinci,Vinci,Entreprise,France,"Développement corporate, financement de projets",https://jobs.vinci.com,,,
+Airbus,Airbus,Entreprise,France / Pays-Bas,"Trésorerie, couverture change",https://www.airbus.com/en/careers,,Airbus,Page vide (Imperva)
+Air France-KLM,Air France-KLM,Entreprise,France,Couverture carburant,https://recrutement.airfrance.com,,,
+Crédit Agricole CIB,Crédit Agricole CIB,Banque,France,"Sales & trading, financement structuré, projets et négoce, DCM",https://jobs.ca-cib.com/homepage.aspx?LCID=2057,Crédit Agricole CIB,,
+Natixis CIB,Natixis CIB (Groupe BPCE),Banque,France,"Sales & trading, dérivés, structurés, financement négoce et projets",https://recrutement.natixis.com/en,Natixis CIB,,JavaScript pur – offres via l'API recrutement.natixis.com/app/wp-js
+CIC,CIC (Crédit Mutuel Alliance Fédérale),Banque,France,"CIC Market Solutions, corporate banking, banque privée",https://recrutement.creditmutuel.fr,,,
+LCL,LCL (Crédit Agricole),Banque,France,"Banque privée, corporate banking, banque de détail",https://www.lcl.fr/decouvrir-lcl/recrutement,,,
+Banque Populaire,Banque Populaire (Groupe BPCE),Banque,France,"Banques régionales : entreprises, gestion privée",https://recrutement.bpce.fr,,,"Page JavaScript pure, aucune offre lisible"
+Caisse d'Épargne,Caisse d'Épargne (Groupe BPCE),Banque,France,"Banques régionales : gestion privée, entreprises",http://www.caisse-epargne-recrutement.fr/,,,"Page JavaScript pure, aucune offre lisible"
+BRED Banque Populaire,BRED Banque Populaire,Banque,France,"Salle des marchés, trésorerie, corporate banking, banque privée",https://www.bred.fr/recrutement,BRED,,
+Crédit Coopératif,Crédit Coopératif (Groupe BPCE),Banque,France,"Corporate banking, économie sociale",https://www.credit-cooperatif.coop/votre-banque/une-autre-banque-est-possible/nous-rejoindre/,,,
+Banque Palatine,Banque Palatine (Groupe BPCE),Banque,France,"Banque privée, PME et ETI",https://recrutement.bpce.fr,,,"Page JavaScript pure, aucune offre lisible"
+Indosuez Wealth Management,Indosuez Wealth Management (Crédit Agricole),Banque,France,"Banque privée, gestion discrétionnaire, conseil en investissement",https://ca-indosuez.com/discover-us/career-opportunities,,,
+Banque Transatlantique,Banque Transatlantique (CIC),Banque,France,"Banque privée, clientèle internationale",https://www.banquetransatlantique.com/fr/carrieres/nos-metiers.html,,,
+Exane,Exane (BNP Paribas),Banque,France,"Sales actions, recherche, dérivés actions",https://group.bnpparibas/en/careers,BNP Paribas,,Bloqué 403 (Akamai) – passer par bwelcome.hr.bnpparibas
+Hello bank!,Hello bank! (BNP Paribas),Banque,France,Banque en ligne,https://www.hellobank.fr/fr/recrutement/,,,
+BoursoBank,BoursoBank (Société Générale),Banque,France,"Banque en ligne, bourse, marchés",https://www.welcometothejungle.com/fr/companies/boursorama/jobs,,,Offres sur Welcome to the Jungle
+BforBank,BforBank (Crédit Agricole),Banque,France,"Banque en ligne, bourse",https://www.bforbank.com/nous-rejoindre,,,
+Fortuneo,Fortuneo (Crédit Mutuel Arkéa),Banque,France,"Banque en ligne, bourse",https://www.fortuneo.fr/recrutement,Crédit Mutuel Arkéa,,
+CCF,CCF,Banque,France,"Banque privée, banque de détail, financements spécialisés",https://groupeccf.fr/en/candidates-area,,,
+Bpifrance,Bpifrance,Banque publique,France,"Financement, capital-investissement, export, marchés",https://talents.bpifrance.fr,,,
+SFIL,SFIL,Banque publique,France,"Émissions obligataires, trésorerie, financement export",https://careers.flatchr.io/fr/company/sfil/,,,
+AFD,AFD (Agence française de développement),Banque publique,France,"Financement du développement, trésorerie, économie",https://www.afd.fr/fr/lafd-recrute,,,
+Rothschild & Co,Rothschild & Co,Banque,France,"Banque d'affaires (M&A), banque privée, gestion d'actifs",https://www.rothschildandco.com/en/careers/,Rothschild & Co,,"Bloqué 403 (Cloudflare) – lisible via WebFetch, sans lien d'offres"
+Lazard Frères Banque,Lazard Frères Banque,Banque,France,"Banque d'affaires (M&A), gestion d'actifs",https://www.lazard.com/careers/,Lazard,,
+Oddo BHF,Oddo BHF,Banque,France,"Sales actions, recherche, banque privée, gestion d'actifs",https://www.oddo-bhf.com/fr/carrieres/,ODDO BHF,,
+Edmond de Rothschild,Edmond de Rothschild (France),Banque,France,"Banque privée, gestion d'actifs, private equity",https://www.jobteaser.com/fr/companies/edmond-de-rothschild/job-offers,,Edmond de Rothschild,Offres sur JobTeaser

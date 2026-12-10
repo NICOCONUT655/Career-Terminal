@@ -18,7 +18,7 @@ from pathlib import Path
 from coverage import read_coverage
 
 ROOT = Path(__file__).resolve().parent
-UPSTREAM = ROOT / 'jobfeed-upstream' if (ROOT / 'jobfeed-upstream' / 'targets.json').exists() else ROOT / 'vendor' / 'jobfeed'
+UPSTREAM = ROOT / 'vendor' / 'jobfeed'
 STATE = Path(os.environ.get('CAREER_STATE', ROOT / 'state'))
 OUT = Path(os.environ.get('CAREER_OUTPUT', ROOT / 'output'))
 SCAN_STATE = STATE / 'scan_state.json'
@@ -120,6 +120,9 @@ def main():
                 entry.update(attempt=started, status=status, detail=detail)
                 if status == 'Collecte terminee':
                     entry['success'] = started
+                    entry.pop('fail_since', None)
+                else:
+                    entry.setdefault('fail_since', started)
                 totals[status] = totals.get(status, 0) + 1
                 log.write(f'\n--- {started} | {name} ---\ncareer-terminal: '
                           + json.dumps([status, code if code != 'timeout' else '', detail], ensure_ascii=False) + '\n')

@@ -16,9 +16,10 @@ from pathlib import Path
 from offers import text_key
 
 ROOT = Path(__file__).resolve().parent
-TARGETS = next(p for p in (ROOT / 'jobfeed-upstream' / 'targets.json', ROOT / 'vendor' / 'jobfeed' / 'targets.json') if p.exists())
+TARGETS = ROOT / 'vendor' / 'jobfeed' / 'targets.json'
 COVERAGE = ROOT / 'coverage.csv'
-COLUMNS = ['entreprise', 'cible_jobfeed', 'famille', 'ats', 'palier', 'mode', 'raison']
+COLUMNS = ['entreprise', 'cible_jobfeed', 'famille', 'ats', 'palier', 'mode', 'raison', 'site']
+PERSO = ROOT / 'entreprises_perso.csv'
 
 # Connectors whose upstream code uses browser automation, TLS impersonation, a crawler
 # user-agent, cookie replay or session rotation, plus non-automatable entries.
@@ -44,6 +45,8 @@ ALIASES = {
     'Fidelity': ['Fidelity International'], 'Man Group': ['Man Group / Man AHL'],
     'Point72': ['Point72 Asset Management'], 'Millennium': ['Millennium Management', 'Millennium Management (Campus)'],
     'Balyasny': ['Balyasny Asset Management'],
+    'CDPQ': ['CDPQ', 'CDPQ (Campus)'], 'BMO Capital Markets': ['BMO Capital Markets', 'BMO Capital Markets (Campus)'],
+    'CIBC Capital Markets': ['CIBC Capital Markets', 'CIBC Capital Markets (Campus)'],
 }
 CATEGORY_ORDER = [
     'Global Investment Banks', 'European & Regional Banks', 'Prop Trading & Market Makers',
@@ -54,6 +57,14 @@ CATEGORY_ORDER = [
 ]
 
 
+def perso_rows(path=PERSO):
+    """Your own list (entreprises_perso.csv): employers already covered by a parent are skipped."""
+    if not path.exists():
+        return []
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        return [r for r in csv.DictReader(stream) if r.get('entreprise')]
+
+
 def personal_list(path):
     group, result = '', []
     for line in path.read_text(encoding='utf-8-sig').splitlines():
@@ -62,6 +73,14 @@ def personal_list(path):
             group = line[1:-1]
         elif line:
             result += [(name.strip(), group) for name in line.split(',') if name.strip()]
+    if path.name == 'companies.txt':
+        known = {text_key(name) for name, _ in result}
+        for row in perso_rows():
+            if not row.get('couvert_par') and text_key(row['entreprise']) not in known:
+                if row.get('cible_jobfeed'):
+                    ALIASES.setdefault(row['entreprise'], row['cible_jobfeed'].split(';'))
+                result.append((row['entreprise'], 'Ma liste · ' + row.get('type', '')))
+                known.add(text_key(row['entreprise']))
     return result
 
 
@@ -79,6 +98,8 @@ def mode_for(target, display):
 
 
 def build(targets, personal, limit):
+    sites = {row['entreprise']: row.get('site', '') for row in perso_rows()}
+    sites.update({row['couvert_par']: sites.get(row['couvert_par']) or row.get('site', '') for row in perso_rows() if row.get('couvert_par')})
     by_key = {text_key(t['name']): t for t in targets}
     rows, used = [], set()
     for display, group in personal:
@@ -88,20 +109,20 @@ def build(targets, personal, limit):
             mode, reason = mode_for(target, display)
             name = target['name'] if target else ''
             used.add(name)
-            rows.append([display, name, group, target.get('ats', '') if target else '', 1, mode, reason])
+            rows.append([display, name, group, target.get('ats', '') if target else '', 1, mode, reason,
+                         (target or {}).get('career_url') or sites.get(display, '')])
     ordered = sorted(targets, key=lambda t: (CATEGORY_ORDER.index(t['category']) if t.get('category') in CATEGORY_ORDER
                                               else len(CATEGORY_ORDER), t['name']))
     count = len({r[0] for r in rows if r[5] == 'auto'})
     for target in ordered:
-        if count >= limit:
-            break
         if target['name'] in used:
             continue
         mode, reason = mode_for(target, target['name'])
         if mode != 'auto':
             continue
         display = target['name'].replace(' (Campus)', '').replace(' (Early Careers)', '')
-        rows.append([display, target['name'], target.get('category', ''), target['ats'], 2, mode, reason])
+        rows.append([display, target['name'], target.get('category', ''), target['ats'], 2 if count < limit else 3, mode,
+                     reason if count < limit else 'Découverte : employeur hors liste, flux public.', target.get('career_url', '')])
         used.add(target['name'])
         count = len({r[0] for r in rows if r[5] == 'auto'})
     return rows
@@ -114,7 +135,7 @@ def read_coverage(path=COVERAGE):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--target', type=int, default=200)
+    parser.add_argument('--target', type=int, default=230)
     args = parser.parse_args()
     targets = json.loads(TARGETS.read_text(encoding='utf-8'))
     rows = build(targets, personal_list(ROOT / 'companies.txt'), args.target)

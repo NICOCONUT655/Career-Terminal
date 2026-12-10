@@ -14,13 +14,13 @@ from pathlib import Path
 
 from control import WEIGHTS, apply_control, create_control, read_control
 from offers import normalized_url, store_offers, text_key
-from radar import COLUMNS as RADAR_COLUMNS, calendar_snapshot, read_radar
+from radar import calendar_snapshot
 from sources import read_import
 from coverage import COVERAGE, read_coverage
 from radar_watch import load_state, observed_openings, projections
 
 ROOT = Path(__file__).resolve().parent
-UPSTREAM = ROOT / 'jobfeed-upstream' if (ROOT / 'jobfeed-upstream' / 'targets.json').exists() else ROOT / 'vendor' / 'jobfeed'
+UPSTREAM = ROOT / 'vendor' / 'jobfeed'
 STATE = ROOT / 'state'
 OUT = ROOT / 'output'
 DB = STATE / 'jobs.db'
@@ -39,7 +39,7 @@ def hits(text, keywords):
 
 def rank(row, cfg):
     roles = hits(' '.join(str(row.get(k) or '') for k in ('title','area','desk')), cfg['role_keywords'])
-    places = hits(' '.join(str(row.get(k) or '') for k in ('location','loc_city','loc_country')), cfg['location_keywords'])
+    places = hits(' '.join(str(row.get(k) or '') for k in ('location','loc_city','loc_country','title')), cfg['location_keywords'])
     contracts = hits(' '.join(str(row.get(k) or '') for k in ('title','job_type','seniority')), cfg['contract_keywords'])
     weights = cfg.get('weights', WEIGHTS)
     score = weights['role'] * bool(roles) + weights['location'] * bool(places) + weights['contract'] * bool(contracts)
@@ -119,7 +119,8 @@ def collection_health(companies, coverage, scan_state, legacy_log):
         if row['mode'] != 'auto':
             item = [name, '', 'Veille manuelle', '', row['raison']]
         elif entry:
-            item = [name, entry.get('attempt', ''), entry.get('status', ''), '', entry.get('detail', '')]
+            item = [name, entry.get('attempt', ''), entry.get('status', ''), '', entry.get('detail', ''),
+                    entry.get('fail_since', '')[:10]]
         elif legacy.get(name, [0, 0, 'Non execute'])[2] != 'Non execute':
             item = legacy[name]
         else:
@@ -183,158 +184,6 @@ def company_catalog(targets):
                 rows.append([company, group, ats, target.get('career_url'), target.get('grad_scheme_url'),
                              'Source à examiner' if ats else 'ATS à identifier'])
     return rows
-
-
-def export(rows, cfg, health, path, previous, applications, redirects, targets, radar_auto=(), page_watch=None, duplicates=()):
-    page_watch = page_watch or {}
-    import xlsxwriter
-    today = dt.date.today()
-    records = []
-    evidence = {}
-    for job_id, (_, _, status, checked) in applications.items():
-        canonical_id = redirects.get(job_id, job_id)
-        if checked and checked >= evidence.get(canonical_id, ('', ''))[0]:
-            old_date, old_status = evidence.get(canonical_id, ('', ''))
-            evidence[canonical_id] = (checked, 'Invérifiable' if checked == old_date and status != old_status else status)
-    closed_statuses = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée'}
-    def in_scope(record):
-        return record[1] in cfg['companies']
-
-    for r in rows:
-        score, roles, places, contracts = rank(r, cfg)
-        checked, manual_status = evidence.get(r['id'], ('', ''))
-        status = availability(r, today)
-        if r.get('missing_from_feed') and status.startswith('Présumée'):
-            status = 'Invérifiable'
-        last_seen = parse_date(r.get('last_seen'))
-        if (status.startswith('Présumée') and r['company'] in cfg.get('manual_companies', ()) and last_seen
-                and (today - last_seen).days > 14):
-            status = 'Invérifiable'
-        if checked and checked >= str(r.get('last_seen') or '')[:10]:
-            if manual_status != 'Ouverte confirmée' or (today - parse_date(checked)).days <= 7:
-                status = manual_status
-        if status == 'Ouverte confirmée' and parse_date(r.get('deadline')) and parse_date(r['deadline']) < today:
-            status = 'Deadline passée'
-        deadline = parse_date(r.get('deadline'))
-        days = (deadline-today).days if deadline else None
-        records.append([r['id'],r['company'],r['title'],r.get('location'),score,', '.join(roles),', '.join(places),', '.join(contracts),parse_date(r.get('posted')),parse_date(r.get('start_date')),deadline,days,parse_date(r.get('first_seen')),parse_date(r.get('last_seen')),status,r.get('url'),r.get('id') not in previous if previous is not None else False, parse_date(checked), bool(roles and places and contracts), r.get('source') or 'Jobfeed', r.get('job_type')])
-    records.sort(key=lambda r:(-r[4],str(r[1]),str(r[2])))
-    opened = [r for r in records if in_scope(r) and (r[14].startswith('Présumée') or r[14] == 'Ouverte confirmée')]
-    matches = [r for r in opened if r[18]]
-    similar_keys = [(text_key(r[1]), text_key(r[2]), text_key(r[3])) for r in records]
-    similar_counts = Counter(similar_keys)
-    similar = [record for record, key in zip(records, similar_keys) if all(key) and similar_counts[key] > 1]
-    closed = [r for r in records if r[14] in closed_statuses]
-    unverified = [r for r in records if r[14] in {'Invérifiable', 'À vérifier (ancienneté)'}]
-    discovery = [r for r in records if r[5] and r[7] and (not in_scope(r) or not r[6]) and r[14] not in closed_statuses]
-    new = [r for r in opened if r[16]]
-    deadlines = sorted([r for r in opened if r[11] is not None and 0 <= r[11] <= 14],key=lambda r:r[11])
-    cols = ['ID','Entreprise','Poste','Lieu','Score /100','Métiers détectés','Lieu cible','Contrat détecté','Publication','Début (si disponible)','Deadline','Jours restants','Première détection','Dernière observation','Statut source','Lien officiel','Nouvelle depuis export','Dernier contrôle manuel','Métier + lieu + contrat','Source', 'Contrat source']
-    with xlsxwriter.Workbook(str(path), {'strings_to_formulas':False,'strings_to_urls':False,'in_memory':True}) as wb:
-        header = wb.add_format({'bold':True,'bg_color':'#17365D','font_color':'white','text_wrap':True,'valign':'vcenter'})
-        title = wb.add_format({'bold':True,'font_size':20,'font_color':'#17365D'})
-        number = wb.add_format({'bold':True,'font_size':18,'font_color':'#146C50'})
-        date_format = wb.add_format({'num_format':'dd/mm/yyyy'})
-        wrapped = wb.add_format({'text_wrap': True, 'valign': 'top'})
-        link = wb.add_format({'font_color':'#0563C1','underline':1})
-        dash = wb.add_worksheet('DASHBOARD'); dash.set_column('A:A',42); dash.set_column('B:B',78)
-        dash.write('A1','CAREER TERMINAL',title)
-        for i,(label,val) in enumerate([('Entreprises configurées',len(cfg['companies'])),('Ouvertes ou présumées ouvertes',len(opened)),('Métier + lieu + contrat',len(matches)),('Nouvelles depuis export précédent',len(new)),('Deadlines dans 14 jours',len(deadlines))],3):
-            dash.write(i,0,label); dash.write(i,1,val,number)
-        dash.write('A11','Attention'); dash.write('B11','Premier export = inventaire initial. Les statuts ne sont pas une validation des liens en temps réel.')
-        dash.write('A12','Données manquantes'); dash.write('B12','Date vide = inconnue ; aucun filtre maximal d’année ; aucune convention déduite.')
-        dash.write('A15', 'Collecte (voir SYSTEM HEALTH)', header)
-        for index, (status, count) in enumerate(Counter(row[2] for row in health).most_common(), 15):
-            dash.write(index, 0, status)
-            dash.write(index, 1, count)
-        if duplicates:
-            dash.write(index + 2, 0, 'DOUBLONS DÉTECTÉS')
-            dash.write(index + 2, 1, len(duplicates))
-        dash.write('A13','Suivi personnel')
-        dash.write('B13','Modifier Career_Terminal_Controle.xlsx puis actualiser le rapport.')
-        dash.write('A14','Éligibilité')
-        dash.write('B14','Score fondé sur les critères disponibles. Vérifier la diplomation et le visa dans la source.')
-        counts = wb.add_worksheet('STATISTIQUES')
-        counts.set_column('A:A', 30)
-        counts.write_row('A1', ['Entreprise', 'Ouvertes ou présumées', 'Correspondances'], header)
-        grouped = list(dict.fromkeys(r[1] for r in records))
-        for index, company in enumerate(grouped, 1):
-            counts.write_row(index, 0, [company, sum(r[1] == company for r in opened), sum(r[1] == company for r in matches)])
-        if grouped:
-            chart = wb.add_chart({'type': 'bar'})
-            for column, color in [(1, '#17365D'), (2, '#63A58B')]:
-                chart.add_series({'name': ['STATISTIQUES', 0, column],
-                                  'categories': ['STATISTIQUES', 1, 0, len(grouped), 0],
-                                  'values': ['STATISTIQUES', 1, column, len(grouped), column],
-                                  'fill': {'color': color}})
-            chart.set_title({'name': 'Annonces par entreprise'})
-            counts.insert_chart('E2', chart)
-        def sheet(name, headers, data, widths=None):
-            ws = wb.add_worksheet(name); ws.freeze_panes(1,2 if headers == cols else 0); ws.set_row(0,30)
-            for i,h in enumerate(headers): ws.write(0,i,h,header)
-            for i,h in enumerate(headers): ws.set_column(i,i,(widths or {}).get(i, min(30,max(16,len(h)+2))))
-            for i,rec in enumerate(data,1):
-                for j,v in enumerate(rec):
-                    if v is None: continue
-                    if isinstance(v,str) and j < len(headers) and ('Lien' in headers[j] or headers[j]=='source_url') and safe_url(v):
-                        try: ws.write_url(i,j,v,link,'Ouvrir la source')
-                        except ValueError: ws.write_string(i,j,v[:32767])
-                    elif name == 'APPLICATIONS' and j == 5:
-                        ws.write_string(i,j,v[:32767],wrapped)
-                    elif isinstance(v, dt.date):
-                        ws.write_datetime(i,j,v,date_format)
-                    else: ws.write(i,j,v if not isinstance(v,str) else v[:32767])
-            if data: ws.autofilter(0,0,len(data),len(headers)-1)
-            return ws
-        widths={0:20,1:25,2:65,3:28,5:36,6:26,7:28,14:35,15:24}
-        for name,data in [('ALL JOBS',opened),('MATCHES',matches),('NEW JOBS',new),('DEADLINES',deadlines),('FERMÉES',closed),('À VÉRIFIER',unverified),('DISCOVERY',discovery),('OFFRES SIMILAIRES',similar),('HISTORY',records)]:
-            ws=sheet(name,cols,data,widths)
-            if data:
-                ws.conditional_format(1,4,len(data),4,{'type':'data_bar','bar_color':'#63A58B'})
-                deadline_style = wb.add_format({'bg_color': '#FFE0B2', 'font_color': '#733C00'})
-                ws.conditional_format(1,11,len(data),11,{'type':'formula','criteria':'=AND(ISNUMBER(L2),L2>=0,L2<=7)','format':deadline_style})
-        sheet('VIE', cols, [r for r in opened if r[19] == 'business-france' or hits(f'{r[2]} {r[20]}', ['vie','v.i.e','volontariat international'])], widths)
-        programmes = read_radar(ROOT / 'radar.csv')
-        radar_labels = ['Entreprise', 'Programme', 'Région', 'Cycle', 'État', 'Ouverture officielle',
-                        'Fenêtre à partir du', 'Fenêtre jusqu’au', 'Deadline', 'Rolling', 'Vérifié le',
-                        'Lien source', 'Notes']
-        radar_status = {'watch': 'À surveiller', 'announced': 'Annoncée', 'open': 'Ouverture observée',
-                        'historical': 'Historique', 'estimated': 'Estimation'}
-        radar_rows = [[radar_status[row[key]] if key == 'status' else row[key] for key in RADAR_COLUMNS] for row in programmes]
-        sheet('UPCOMING', radar_labels, radar_rows, {1:35, 11:24, 12:70})
-        sheet('RADAR', ['Entreprise', 'Programme', 'Cycle', 'Type', 'Ouverture observée', 'Surveiller à partir du',
-                        'Jusqu’au', 'Base', 'Lien source'], radar_auto, {0:28, 1:20, 3:22, 7:70, 8:24})
-        sheet('VEILLE PAGES', ['Entreprise', 'Programme', 'État', 'Signaux', 'Dernier changement', 'Contrôlée le',
-                               'Commentaire', 'Lien source'],
-              [[e.get('company'), e.get('programme'), e.get('status'), e.get('signals', ''), parse_date(e.get('changed')),
-                parse_date(e.get('checked')), e.get('detail', ''), url] for url, e in page_watch.items()],
-              {0:22, 1:28, 2:16, 6:50, 7:24})
-        by_id = {r[0]: r for r in records}
-        tracked = {}
-        for original_id, (status, notes, verification, checked) in applications.items():
-            canonical_id = redirects.get(original_id, original_id)
-            r = by_id.get(canonical_id)
-            item = tracked.setdefault(canonical_id, [[], r, [], [], [], []])
-            item[0].append(original_id)
-            for column, value in [(2, status), (3, notes), (4, verification), (5, checked)]:
-                if value and value not in item[column]:
-                    item[column].append(value)
-        tracking_rows = [
-            [canonical_id, ', '.join(original_ids), r[1] if r else None, r[2] if r else None,
-             ' / '.join(statuses), '\n'.join(notes), ' / '.join(verifications),
-             parse_date(max(dates)) if dates else None, r[15] if r else None]
-            for canonical_id, (original_ids, r, statuses, notes, verifications, dates) in tracked.items()
-        ]
-        sheet('APPLICATIONS', ['ID offre', 'ID saisi', 'Entreprise', 'Poste', 'Candidature', 'Notes personnelles',
-                               'Contrôle', 'Date du contrôle', 'Lien officiel'], tracking_rows, {3:54,5:62})
-        details = cfg.get('company_details', {})
-        sheet('COMPANIES', ['Entreprise','Dernier résultat','Lien carrière','Lien Graduate'],
-              [[row[0], row[2], *details.get(row[0], [False, '', ''])[1:]] for row in health], {0:30,1:46})
-        sheet('CATALOGUE', ['Entreprise', 'Famille', 'ATS Jobfeed', 'Lien carrière', 'Lien Graduate', 'État'],
-              company_catalog(targets), {0:30,1:32,3:24,4:24,5:28})
-        sheet('SETTINGS',['Paramètre','Valeur'],[[k,json.dumps(v,ensure_ascii=False)] for k,v in cfg.items()],{0:32,1:90})
-        sheet('SYSTEM HEALTH',['Entreprise','Heure UTC','Résultat technique','Code','Commentaire'],health,{0:25,1:32,2:45,4:72})
-    return {r[0] for r in records}, [r[0] for r in new], programmes, matches
 
 
 def main():
@@ -401,7 +250,9 @@ def run():
         previous = {redirects.get(job_id, job_id) for job_id in previous}
     dest = args.output
     tmp = dest.with_suffix('.tmp.xlsx')
-    ids, new_ids, programmes, matches = export(rows,cfg,health,tmp,previous,applications,redirects,targets,radar_auto,page_watch,duplicates)
+    from report import export
+    ids, new_ids, programmes, matches, records, mine = export(rows, cfg, health, tmp, previous, applications, redirects, targets,
+                                                        radar_auto, page_watch, duplicates, coverage, scan_state)
     try:
         tmp.replace(dest)
     except PermissionError:
@@ -413,7 +264,16 @@ def run():
     calendar_snapshot(OUT / 'Career_Terminal.ics', programmes + estimated, matches, dt.date.today())
     summary = {'sha256': hashlib.sha256(dest.read_bytes()).hexdigest(), 'new_ids': new_ids,
                'new_matches': [r[0] for r in matches if r[16]], 'matches': len(matches), 'offers': len(rows),
-               'new_match_rows': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else ''] for r in matches if r[16]],
+               'new_match_rows': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else '', r[4]] for r in matches if r[16]],
+               'new_close': sum(1 for r in mine['active'] if r[16] and r[21] == 2),
+               'new_open': sum(1 for r in mine['active'] if r[16] and r[21] == 3),
+               'applied': len(mine['applied']),
+               'selection_deadlines': [[r[1], r[2], r[15], r[10].isoformat(), 'Postulé' if r[28] == 'Postulé' else 'Favori']
+                                       for r in sorted(mine['applied'] + mine['favourites'], key=lambda r: r[11] if r[11] is not None else 999)
+                                       if r[11] is not None and 0 <= r[11] <= 21],
+               'top_targets': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else '', r[4]] for r in matches[:25]],
+               'failing_since': [[h[0], h[5], h[4][:120]] for h in health if len(h) > 5 and h[5]
+                                 and (dt.date.today() - dt.date.fromisoformat(h[5])).days >= 3],
                'deadline_rows': [[r[1], r[2], r[15], r[10].isoformat()] for r in sorted(matches, key=lambda r: r[11] if r[11] is not None else 999)
                                  if r[11] is not None and 0 <= r[11] <= 14],
                'new_by_company': Counter(r[1] for r in records_new(new_ids, rows)),
