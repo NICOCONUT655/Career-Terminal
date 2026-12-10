@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 from control import WEIGHTS, apply_control, create_control, read_control
-from offers import normalized_url, store_offers, text_key
+from offers import normalized_url, rename_companies, store_offers, text_key
 from radar import calendar_snapshot
 from sources import read_import
 from coverage import COVERAGE, read_coverage
@@ -240,6 +240,9 @@ def run():
     imports = read_import(STATE / 'import_officiel.csv', dt.date.today()) if not args.sans_controle else []
     raw_rows.extend(imports)
     registry = args.db.with_name(args.db.stem + '-canonical.db')
+    merged = rename_companies(registry, names)
+    if merged:
+        print(f'{merged} doublon(s) issus d’un renommage d’employeur fusionné(s).', flush=True)
     rows, redirects = store_offers(registry, raw_rows)
     duplicates = duplicate_groups(rows)
     print(f'{len(raw_rows)} lignes source, {len(rows)} offres canoniques, {len(duplicates)} doublon(s).', flush=True)

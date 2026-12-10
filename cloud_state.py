@@ -79,8 +79,13 @@ def offers_count(path):
     with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         if db.execute('PRAGMA quick_check').fetchone() != ('ok',):
             raise ValueError(f'Base SQLite corrompue : {path.name}')
-        table = 'offers' if db.execute("SELECT 1 FROM sqlite_master WHERE name='offers'").fetchone() else 'seen_jobs'
-        return db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='offers'").fetchone():
+            # merged duplicates stay known through their redirect: offers + redirects never decreases
+            count = db.execute('SELECT COUNT(*) FROM offers').fetchone()[0]
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='redirects'").fetchone():
+                count += db.execute('SELECT COUNT(*) FROM redirects').fetchone()[0]
+            return count
+        return db.execute('SELECT COUNT(*) FROM seen_jobs').fetchone()[0]
 
 
 def pack(state, target):

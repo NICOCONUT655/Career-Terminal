@@ -1,5 +1,6 @@
 ﻿"""Persistent offer identities shared by report and delivery integrations."""
 import hashlib
+from pathlib import Path
 import json
 import re
 import sqlite3
@@ -55,6 +56,49 @@ def identity_keys(row):
         kind = 'business-france-id' if source == 'business-france' else 'official'
         keys.append((company, kind, str(row['official_id']).strip()))
     return keys
+
+
+def rename_companies(path, mapping):
+    """Move stored offers to the employer's current display name and merge the copies a rename created.
+
+    mapping: {old company name: new company name}. The oldest offer ID is kept; the other one redirects to it.
+    Returns the number of merged duplicates.
+    """
+    mapping = {old: new for old, new in mapping.items() if old and new and old != new}
+    if not mapping or not Path(path).exists():
+        return 0
+    merged = 0
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute('BEGIN IMMEDIATE')
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='offers'").fetchone():
+            return 0
+        rank = {offer_id: rowid for rowid, offer_id in db.execute('SELECT rowid, id FROM offers')}
+        for offer_id, payload in list(db.execute('SELECT id, payload FROM offers')):
+            data = json.loads(payload)
+            new = mapping.get(data.get('company'))
+            if not new or offer_id not in rank:
+                continue
+            old_key, new_key = text_key(data['company']), text_key(new)
+            twins = {row[0] for row in db.execute(
+                'SELECT b.offer_id FROM aliases a JOIN aliases b ON b.company=? AND b.kind=a.kind AND b.value=a.value '
+                'WHERE a.offer_id=? AND a.company=? AND b.offer_id<>?', (new_key, offer_id, old_key, offer_id))}
+            group = sorted({offer_id} | twins, key=lambda item: rank.get(item, 1 << 62))
+            keep = group[0]
+            candidates = [json.loads(db.execute('SELECT payload FROM offers WHERE id=?', (item,)).fetchone()[0]) for item in group]
+            newest = max(candidates, key=lambda item: str(item.get('last_seen') or ''))
+            first_seen = min((item['first_seen'] for item in candidates if item.get('first_seen')), default=None)
+            for loser in group[1:]:
+                db.execute('UPDATE OR REPLACE aliases SET offer_id=? WHERE offer_id=?', (keep, loser))
+                db.execute('UPDATE redirects SET offer_id=? WHERE offer_id=?', (keep, loser))
+                db.execute('INSERT OR REPLACE INTO redirects VALUES (?, ?)', (loser, keep))
+                db.execute('UPDATE OR IGNORE observations SET offer_id=? WHERE offer_id=?', (keep, loser))
+                db.execute('DELETE FROM offers WHERE id=?', (loser,))
+                rank.pop(loser, None)
+                merged += 1
+            db.execute('UPDATE OR REPLACE aliases SET company=? WHERE offer_id=? AND company=?', (new_key, keep, old_key))
+            db.execute('UPDATE offers SET payload=? WHERE id=?',
+                       (json.dumps(dict(newest, id=keep, company=new, first_seen=first_seen), ensure_ascii=False), keep))
+    return merged
 
 
 def store_offers(path, rows):

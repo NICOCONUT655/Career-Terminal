@@ -69,6 +69,27 @@ class TestTri(unittest.TestCase):
         decisions.merge([('a', 'Bank A', 'Intern', '↩ Rétablir'), ('x', 'Bank D', '', '↩ Rétablir')], store)
         self.assertEqual(decisions.read(store), ({'b': ('Postulé', '2026-12-10')}, {}))
 
+    def test_employer_rename_merges_copies_and_keeps_decisions(self):
+        from offers import rename_companies, store_offers
+        from report import export
+        db = self.tmp('.db')
+        old = {'id': 'wd_1', 'company': 'Santander CIB', 'title': 'Rates Trading Intern', 'url': 'https://e.com/job/1',
+               'first_seen': '2026-12-01', 'last_seen': '2026-12-09'}
+        store_offers(db, [old])
+        store_offers(db, [dict(old, company='Banco Santander', last_seen='2026-12-10', first_seen='2026-12-10')])
+        self.assertEqual(rename_companies(db, {'Santander CIB': 'Banco Santander'}), 1)
+        rows, redirects = store_offers(db, [dict(old, company='Banco Santander', last_seen='2026-12-11', first_seen='2026-12-11')])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]['company'], rows[0]['first_seen']), ('Banco Santander', '2026-12-01'))
+        self.assertEqual(rename_companies(db, {'Santander CIB': 'Banco Santander'}), 0)
+        store = self.tmp('.csv')
+        for loser, keep in redirects.items():
+            decisions.merge([(loser, 'Banco Santander', '', '✅ Postulé')], store)
+        cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
+        mine = export(rows, dict(cfg, companies=['Banco Santander']), [], self.tmp('.xlsx'), set(), {}, redirects, {},
+                      decisions_path=store)[5]
+        self.assertEqual([r[0] for r in mine['applied']], [rows[0]['id']] if redirects else [])
+
     def test_report_applies_decisions(self):
         from report import export
         cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))

@@ -154,6 +154,7 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     page_watch, scan_state = page_watch or {}, scan_state or {}
     today = dt.date.today()
     decided, hidden = decisions_module.read(decisions_path or decisions_module.PATH)
+    decided = {redirects.get(job_id, job_id): value for job_id, value in decided.items()}
     evidence = {}
     for job_id, (_, _, status, checked) in applications.items():
         canonical_id = redirects.get(job_id, job_id)
