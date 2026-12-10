@@ -1,0 +1,60 @@
+{
+ "https://careers.societegenerale.com/en/students-graduates": {
+  "changed": "",
+  "checked": "2026-12-10",
+  "company": "Société Générale",
+  "detail": "Aucun changement.",
+  "digest": "9f0521f137960b547a4a1ad41c838c358765c95aa1b09ef2cb46b45a6c1afd7d",
+  "programme": "Students and Graduates",
+  "signals": "",
+  "status": "Surveillée"
+ },
+ "https://group.bnpparibas/en/careers/students-graduates": {
+  "checked": "2026-12-10",
+  "company": "BNP Paribas",
+  "detail": "Conditions d’utilisation : contrôle manuel.",
+  "programme": "Students and Graduates",
+  "status": "Non surveillée"
+ },
+ "https://www.goldmansachs.com/careers/students": {
+  "checked": "2026-12-10",
+  "company": "Goldman Sachs",
+  "detail": "Conditions d’utilisation : contrôle manuel.",
+  "programme": "Students and Graduates",
+  "status": "Non surveillée"
+ },
+ "https://www.goldmansachs.com/careers/students/programs-and-internships/emea/new-analyst-programme": {
+  "checked": "2026-12-10",
+  "company": "Goldman Sachs",
+  "detail": "Conditions d’utilisation : contrôle manuel.",
+  "programme": "New Analyst Programme",
+  "status": "Non surveillée"
+ },
+ "https://www.goldmansachs.com/careers/students/programs-and-internships/emea/summer-analyst-programme": {
+  "checked": "2026-12-10",
+  "company": "Goldman Sachs",
+  "detail": "Conditions d’utilisation : contrôle manuel.",
+  "programme": "Summer Analyst Programme",
+  "status": "Non surveillée"
+ },
+ "https://www.hsbc.com/careers/students-and-graduates": {
+  "changed": "",
+  "checked": "2026-12-10",
+  "company": "HSBC",
+  "detail": "Aucun changement.",
+  "digest": "b50b8e6038ac8166b1e732a50819659cc9cbc853c5b189570c712f6931cee694",
+  "programme": "Students and Graduates",
+  "signals": "",
+  "status": "Surveillée"
+ },
+ "https://www.jpmorganchase.com/careers/explore-opportunities/students-and-graduates": {
+  "changed": "",
+  "checked": "2026-12-10",
+  "company": "J.P. Morgan",
+  "detail": "Aucun changement.",
+  "digest": "080dc8f0d9af30c555c3e7cefbb938928b392e35991b6ca04e678f7982a2f6ca",
+  "programme": "Students and Graduates",
+  "signals": "ouverture",
+  "status": "Surveillée"
+ }
+}

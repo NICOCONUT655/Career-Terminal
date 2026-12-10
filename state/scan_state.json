@@ -1,0 +1,2717 @@
+{
+ "ABG Sundal Collier": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "ABN AMRO": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "118 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "ACT Commodities": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "ADM": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "RuntimeError: BrassRing reported 194 jobs but parsed 192",
+  "status": "Erreur",
+  "success": "2026-12-10T16:19:56+00:00"
+ },
+ "ALH Gruppe": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "52 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "AQR Capital Management": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "53 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "ATP": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "24 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "AXA Group (GIE AXA)": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "AXA Switzerland": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "176 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Acadian Asset Management": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Achmea Investment Management": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "39 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Advent International": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Adyen": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "39 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Aegon Asset Management": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "16 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Airbus": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "2000 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Akuna Capital": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "32 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Alantra": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "49 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "AlixPartners": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "148 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "AllianceBernstein": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "93 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "AllianceBernstein (Campus)": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Allianz Global Investors": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "52 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Alpiq": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Altman Solon": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "16 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Ampega Asset Management (Talanx)": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Amundi": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "136 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Anima Sgr": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Anthos Fund & Asset Management": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Antin Infrastructure Partners": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Apax Partners": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Apollo Global Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "52 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Apollo Global Management (Campus)": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "HTTPError: 404 Client Error: Not Found for url: https://athene.wd5.myworkdayjobs.com/wday/cxs/athene/apollononpubliccareersite/jobs",
+  "fail_since": "2026-12-10T18:19:01+00:00",
+  "status": "Erreur"
+ },
+ "Arcano Partners": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Ardian": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "54 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Ares Management": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "234 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "ArrowResources (ex-AOT Energy)": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Arthur D. Little": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "57 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Aspect Capital": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Athora": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Aurora Energy Research": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "62 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Aviva Investors": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Axpo Group": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "100 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "B2C2": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "BB Energy": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "BBVA CIB": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "281 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "BC Partners": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "BCG": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "964 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "BDO": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "585 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "BDO (Campus)": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "45 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "BGC Group": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "111 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "BIS": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "BMO Capital Markets": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "50 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "BMO Capital Markets (Campus)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "40 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "BP Supply & Trading": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "BP Supply & Trading (Early Careers)": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Baillie Gifford": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Baillie Gifford (Campus)": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Bain & Company": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "249 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Bain Capital": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "29 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Baker Tilly": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "611 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Baloise (Helvetia Baloise)": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "51 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Balyasny Asset Management": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "134 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Banc Sabadell": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Bank of America": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "1927 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Bank of America (Campus)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "23 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Bank of England": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Barclays": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "274 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Baringa": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "100 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Barings": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Barings (Early Talent)": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Barmenia Gothaer": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "BayernLB": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "30 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Belvedere Trading": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Berenberg": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "57 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Berkeley Research Group": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "134 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Bestinver": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "BlackRock": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "266 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Blackstone": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "138 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Blackstone (Campus)": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "16 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Bloomberg L.P.": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "302 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "BlueCrest Capital": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "HTTPError: 404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/bluecrestcapitalmanagement/jobs?content=true",
+  "fail_since": "2026-12-10T18:18:20+00:00",
+  "status": "Erreur"
+ },
+ "BlueOrchard": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Brattle Group": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "41 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Breega": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Brevan Howard": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "28 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Bridgepoint": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Bridgewater Associates": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Bridgewater Associates (Campus)": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Brookfield Asset Management": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "126 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Brown Advisory": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Bunge": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "38 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "CDPQ": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "27 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "CDPQ (Campus)": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "CIBC Capital Markets": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "117 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "CIBC Capital Markets (Campus)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "CME Group": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "57 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "COFCO International": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "61 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "CPP Investments": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "38 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "CaixaBank": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "44 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Candriam": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Capital Economics": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Capital Four": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Capital Fund Management (CFM)": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Capital Group": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "157 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Capital One": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "2076 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Capstone Investment Advisors": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Capula Investment Management": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Cargill": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Carlsquare": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Carlyle Group": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "57 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Castleton Commodities International": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Caxton Associates": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Cboe Global Markets": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "57 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Centrica Energy Marketing": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "48 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Charles River Associates": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "93 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Chicago Trading Company": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Cinven": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Citigroup": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "236 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Clarksons": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "38 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Clearwater International": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Coinbase Institutional": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "81 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Columbia Threadneedle Investments": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "163 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Commerzbank AG": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Compass Lexecon": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "22 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Concentro Management": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Continentale": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "105 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Copenhagen Economics": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Cornerstone Research": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Crédit Agricole CIB": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "230 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "D.E. Shaw": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "98 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "DC Advisory": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "DJE Kapital": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "DNB Carnegie": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "DNB Markets": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "DRW": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "142 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "DWS Group": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "87 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "DZ Bank": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Da Vinci Derivatives": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Danske Bank": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Debeka": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Deka Investments": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "102 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Deloitte": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "1453 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Deutsche Bank": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "1906 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Deutsche Bundesbank": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "HTTPError: 404 Client Error: Not Found for url: https://www.bundesbank.de/action/de/729936/bbksearch?pageNumString=0&query=&tfi-729938=",
+  "fail_since": "2026-12-10T18:25:12+00:00",
+  "status": "Erreur"
+ },
+ "Deutsche Börse / Eurex": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Dimensional Fund Advisors": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "67 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "E.CA Economics": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "E.ON": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "HTTPError: 403 Client Error: Forbidden for url: https://careers.eon.com/search/?q=finance&sortColumn=referencedate&sortDirection=desc&startrow=0",
+  "status": "Erreur"
+ },
+ "EBRD": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "28 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "EDF Trading": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "35 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "EDP": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "54 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "EQT": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "ERGO Group": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "92 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "ESB (Trading Academy)": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "15 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "EY": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "616 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Ebury": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "179 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Edmond de Rothschild": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Eight Advisory": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "65 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "EnBW": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "140 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Enel Global Trading": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Engelhart": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Engie Global Markets": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "25 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Eni": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "92 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Equinor Energy Trading": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Eurazeo": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Euroclear": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "90 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Euronext": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "106 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "European Central Bank": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "European Investment Bank": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "European Investment Fund": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "European Stability Mechanism (ESM)": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Evercore": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "51 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Evercore (Campus)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "ExodusPoint Capital": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "FTI Consulting": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "221 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Fidelity International": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "First Sentier Investors": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Fisch Asset Management": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Fitch Ratings": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "306 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Five Rings": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Flossbach von Storch": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "12 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Flow Traders": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "41 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "FocusEconomics": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Fortum": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Franklin Templeton": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "262 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Freepoint Commodities": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Freight Investor Services": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Frontier Economics": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "11 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "GIC": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "156 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "GMO": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "GP Bullhound": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "GSA Capital": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Galaxy Digital": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "55 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Garda Capital Partners": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "General Atlantic": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "12 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "General Atlantic (Campus)": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Generali Investments / Generali AM": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "41 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Geneva Trading": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Glencore": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Glencore Early Careers (UK)": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Golub Capital": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "29 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Graham Capital Management": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "12 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Grant Thornton": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "162 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Guggenheim Securities": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "22 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Gunvor Group": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "33 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "HSBC": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "1084 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "HUK-Coburg": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Handelsbanken Capital Markets": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Hannover Re": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "RuntimeError: SuccessFactors: fetched 1 of 102024 reported jobs — refusing partial result",
+  "fail_since": "2026-12-10T18:17:39+00:00",
+  "status": "Erreur"
+ },
+ "HarbourVest Partners": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "69 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Hauck Aufhäuser Lampe": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "19 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Hayfin Capital Management": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Headlands Technologies": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Heraeus Precious Metals": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Hiscox": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "100 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Houlihan Lokey": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "90 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Houlihan Lokey (Campus)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "51 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Howden Group": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "302 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Hudson River Trading": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "ICE": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "192 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "ICG (Intermediate Capital Group)": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "16 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "IFC": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "19 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "IMC Trading": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "140 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "IMF": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "19 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "ING Wholesale Banking": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "588 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Iberdrola": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Insight Investment": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Inter-American Development Bank": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Intesa Sanpaolo IMI CIB": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Invesco": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "97 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Invesco (Campus)": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Investec": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Itochu Corporation": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "J. Safra Sarasin": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "J.P. Morgan": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "3617 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Jain Global": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Jane Street": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "222 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Janus Henderson Investors": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "104 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Jefferies": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "Jump Trading": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "73 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Just Group": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "KBC Group": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "KKR": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "124 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "KKR (Campus)": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "KPMG Spain": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "185 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "Kepler Cheuvreux": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Keyrock": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "KfW": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "77 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Kraken": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Kroll": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "351 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "L.E.K. Consulting": {
+  "attempt": "2026-12-10T18:25:53+00:00",
+  "detail": "16 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:53+00:00"
+ },
+ "LBBW": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:22:54+00:00"
+ },
+ "LBBW Asset Management": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "LGIM": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "12 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "LGT Capital Partners": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "LSEG": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "414 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "LSEG (Graduate Careers)": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "11 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Lazard": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "39 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Lazard (Students)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "44 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Lear": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Lincoln International": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "42 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "LionTree": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Lloyd's of London": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Lloyds Banking Group": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Lloyds Banking Group (Campus)": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Lombard Odier": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "42 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "Louis Dreyfus Company": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "66 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Lynx Asset Management": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "M&G plc": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "87 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "MCF Corporate Finance": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "MEAG (Munich Re AM)": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "MET Group": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "66 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "MFS Investment Management": {
+  "attempt": "2026-12-10T18:18:28+00:00",
+  "detail": "25 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:28+00:00"
+ },
+ "MFT Energy": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "MKS PAMP": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "MSCI": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "84 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "MUFG": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "723 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Macquarie Group": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "567 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Magnetar Capital": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Mako Trading": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Man Group / Man AHL": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "55 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Mandatum Asset Management": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Marex": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "87 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "MarketAxess": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Maven Securities": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "33 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Mediobanca": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Metzler Asset Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Millennium Management": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "278 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Millennium Management (Campus)": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Mizuho (Americas)": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "107 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Mizuho (EMEA)": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "33 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Moelis & Company": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Moelis & Company (University)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Monex Europe": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "34 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Moody's": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "344 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Morgan Stanley": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "794 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Morgan Stanley (Campus)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Munich Re": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "216 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Muzinich & Co": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "NERA Economic Consulting": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "45 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "NORD/LB": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Nasdaq": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "NatWest Markets": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Neuberger Berman": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "81 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Newton Investment Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Nomura": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "494 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Nomura (Campus)": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "Nordea Markets": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Nordic Capital": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Nuveen / TIAA": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "109 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Nürnberger Versicherung": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "240 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "OECD": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "24 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "OMV Gas & Power": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "61 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Olam Group": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Old Mission Capital": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "HTTPError: 404 Client Error: Not Found for url: https://boards-api.greenhouse.io/v1/boards/oldmissioncapital/jobs?content=true",
+  "status": "Erreur"
+ },
+ "Oliver Wyman": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "290 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Ontario Teachers' Pension Plan (OTPP)": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "31 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Onyx Capital Group": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Optiver": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "136 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Ossiam": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Oxera": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Oxford Economics": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "32 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "PAI Partners": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "PEAK6": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "34 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "PFA": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "PGGM": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "44 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "PGIM": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "101 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "PIMCO": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "137 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "PJT Partners": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "44 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "PJT Partners (Students)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Partners Group": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Pemberton Asset Management": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "2 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Pension Insurance Corporation (PIC)": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Perella Weinberg Partners": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Perella Weinberg Partners (Students)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Permira": {
+  "attempt": "2026-12-10T18:19:13+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:13+00:00"
+ },
+ "Petroineos": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Pictet Asset Management": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "45 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Piper Sandler": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "56 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Point72 Asset Management": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "198 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Provinzial (Konzern)": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "180 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "PwC": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "532 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "PwC (Campus)": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "HTTPError: 522 Server Error: <none> for url: https://pwc.wd3.myworkdayjobs.com/wday/cxs/pwc/Global_Campus_Careers/jobs",
+  "fail_since": "2026-12-10T18:34:33+00:00",
+  "status": "Erreur"
+ },
+ "Quadrature Capital": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Qube Research & Technologies": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "214 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Quoniam Asset Management": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "R+V Versicherung": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "RBC Capital Markets": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "RuntimeError: Workday facet 'Category' not offered; cannot exclude",
+  "fail_since": "2026-12-10T18:36:27+00:00",
+  "status": "Erreur"
+ },
+ "RBC Capital Markets (Campus)": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "45 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "RWE Supply & Trading": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Rabobank": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Radix Trading": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Radix Trading (Campus)": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Raiffeisen Bank International": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Raiffeisen Capital Management (KAG)": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Railpen": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Raymond James": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "292 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Repsol": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "20 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Reserve Bank of Australia": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "Robeco": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Robert W. Baird": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "133 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Rokos Capital Management": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Roland Berger": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "214 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Rothesay": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Rothesay (Graduates)": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Rothschild & Co": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "106 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Rothschild & Co (Students)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "S&P Global": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "221 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "SCOR": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "18 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "SEB": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "150 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "SEFE": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "22 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "SIG (Susquehanna)": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "279 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "SIX Group": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "81 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "SMBC (APAC)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "232 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "SMBC (Americas)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "210 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "SMBC (EMEA)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "171 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Santander CIB": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Santander Early Talent": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Schonfeld": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "64 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Schroders": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "62 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Scotiabank Global Banking and Markets": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "130 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Shell Trading & Supply": {
+  "attempt": "2026-12-10T18:37:00+00:00",
+  "detail": "43 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:00+00:00"
+ },
+ "Signal Iduna": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Simon-Kucher & Partners": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "110 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Société Générale": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "630 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Squarepoint Capital": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "86 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "Standard Chartered": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "788 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Standard Life (Phoenix Group)": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "State Street Global Advisors (SSGA)": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "139 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Statkraft": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "84 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Stifel": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "181 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "StoneX Group": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "55 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Storebrand Asset Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Strategy&": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "39 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "Sumitomo Corporation (Americas)": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "3 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Sumitomo Corporation EMEA": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "7 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Swedbank Markets": {
+  "attempt": "2026-12-10T16:23:11+00:00",
+  "detail": "65 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "Swiss Life Asset Managers": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "40 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Swiss Re Asset Management": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "14 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Swisscanto / ZKB Asset Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "RuntimeError: refline: no jobs parsed for tenant 792841",
+  "fail_since": "2026-12-10T18:19:01+00:00",
+  "status": "Erreur"
+ },
+ "Symmetry Investments": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Systematica Investments": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "T. Rowe Price": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "134 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "T. Rowe Price (International)": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "26 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "TD Securities": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "362 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "TP ICAP": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "113 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "TPG": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Taula Capital": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Temasek": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "64 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Tibra Global Securities": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "TotalEnergies Trading": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "73 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Tower Research Capital": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "89 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Tradeweb": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "33 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Trafigura": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "78 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Tudor Investment Corp": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Two Sigma": {
+  "attempt": "2026-12-10T16:23:57+00:00",
+  "detail": "71 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:57+00:00"
+ },
+ "U.S. Bancorp": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "1229 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "UBS": {
+  "attempt": "2026-12-10T18:34:33+00:00",
+  "detail": "567 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:34:33+00:00"
+ },
+ "UBS (Graduate Careers)": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "RuntimeError: BrassRing reported 49 postings but fetched 41",
+  "fail_since": "2026-12-10T18:37:11+00:00",
+  "status": "Erreur"
+ },
+ "USS Investment Management": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "6 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "UniCredit CIB": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout"
+ },
+ "Union Investment": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "46 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Uniper": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "99 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Uniqa": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "25 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Van Lanschot Kempen Investment Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "RetryError: HTTPSConnectionPool(host='careers.vanlanschotkempen.com', port=443): Max retries exceeded with url: /api/vlk/vacancies/get?sc_site=careers&sc_lang=en-NL (Caused by ResponseError('too many ",
+  "fail_since": "2026-12-10T18:19:01+00:00",
+  "status": "Erreur"
+ },
+ "Vanguard": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "193 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Vattenfall Energy Trading": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:35+00:00"
+ },
+ "Verbund": {
+  "attempt": "2026-12-10T16:23:35+00:00",
+  "detail": "HTTPError: 404 Client Error: Not Found for url: https://jobs.verbund.com/api/joblist/GetJobsOnlyFy?moduleId=aeccd14e-b4b2-4325-a9cf-6f21fe56d80a&culture=de-AT&currentPage=1&currentSearchword=&currentC",
+  "status": "Erreur"
+ },
+ "Verition Fund Management": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "11 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Vienna Insurance Group": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "17 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Virtu Financial": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "40 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Vitol": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "32 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Vontobel": {
+  "attempt": "2026-12-10T18:37:07+00:00",
+  "detail": "37 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:07+00:00"
+ },
+ "W&W Asset Management / Gruppe": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "144 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "Walleye Capital": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "13 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Walleye Capital (Students)": {
+  "attempt": "2026-12-10T18:17:39+00:00",
+  "detail": "0 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:17:39+00:00"
+ },
+ "Walter Scott": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "1 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Warburg Pincus": {
+  "attempt": "2026-12-10T18:19:18+00:00",
+  "detail": "5 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:18+00:00"
+ },
+ "Wellington Management": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "127 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Wellington Management (Campus)": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "4 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "Wells Fargo Securities": {
+  "attempt": "2026-12-10T18:37:36+00:00",
+  "detail": "Lot interrompu par la limite de temps.",
+  "fail_since": "2026-12-10T18:37:36+00:00",
+  "status": "Timeout",
+  "success": "2026-12-10T16:23:11+00:00"
+ },
+ "William Blair": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "55 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ },
+ "Wintermute": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "21 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "Winton Group": {
+  "attempt": "2026-12-10T18:18:20+00:00",
+  "detail": "9 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:18:20+00:00"
+ },
+ "Wolverine Trading": {
+  "attempt": "2026-12-10T16:23:32+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T16:23:32+00:00"
+ },
+ "World Bank Group": {
+  "attempt": "2026-12-10T18:25:12+00:00",
+  "detail": "47 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:12+00:00"
+ },
+ "XTX Markets": {
+  "attempt": "2026-12-10T18:36:27+00:00",
+  "detail": "8 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:36:27+00:00"
+ },
+ "Zurich Insurance (Investment Management)": {
+  "attempt": "2026-12-10T18:25:27+00:00",
+  "detail": "69 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:25:27+00:00"
+ },
+ "abrdn": {
+  "attempt": "2026-12-10T18:19:01+00:00",
+  "detail": "29 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:19:01+00:00"
+ },
+ "i5invest": {
+  "attempt": "2026-12-10T18:37:11+00:00",
+  "detail": "10 annonces lues sur le flux public.",
+  "status": "Collecte terminee",
+  "success": "2026-12-10T18:37:11+00:00"
+ }
+}
