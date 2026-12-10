@@ -1,1 +1,2 @@
-id,entreprise,decision,date,poste
+id,entreprise,poste,lieu,url,favori,masque,statut,date_candidature,prochaine_action,relance,contact,note,maj
+oracle_CX_1001_210811859,J.P. Morgan,2027 Market Risk Management Internship - Emerging Talent Summer Experience Program,🇺🇸 New York,https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210811859,1,,,,,,,,2026-12-10
