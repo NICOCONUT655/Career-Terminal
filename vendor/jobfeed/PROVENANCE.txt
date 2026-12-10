@@ -1,0 +1,3 @@
+Copie partielle de https://github.com/mcs0002/jobfeed (licence MIT, voir LICENSE), commit 743c86eecd9ee1f1cab31482451ee743be54ea58.
+Seuls la collecte (jobfeed/, scrapers/, targets.json) et deux utilitaires de web/ sont repris.
+Le module de candidature automatique et l’interface web ne sont pas inclus.

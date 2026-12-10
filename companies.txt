@@ -1,0 +1,20 @@
+﻿[Banques internationales]
+Goldman Sachs, J.P. Morgan, Morgan Stanley, HSBC, Citi, Barclays, UBS, Deutsche Bank, Bank of America, ING, Nomura, Macquarie, Standard Chartered, MUFG, Mizuho, RBC, TD Securities, Scotiabank
+
+[Banques françaises]
+BNP Paribas, BGL BNP Paribas, Société Générale, Crédit Agricole CIB, Natixis CIB, Crédit Mutuel Arkéa, La Banque Postale, ODDO BHF, Rothschild & Co, Lazard, BRED
+
+[Trading et market making]
+Jane Street, Optiver, IMC, Flow Traders, DRW, Citadel Securities, SIG, Maven Securities, Jump Trading, XTX Markets, Tower Research, Akuna Capital
+
+[Commodities et énergie]
+Vitol, Trafigura, Glencore, Gunvor, Mercuria, TotalEnergies, Shell, BP, ENGIE, EDF Trading, Axpo, Cargill, Louis Dreyfus Company, MET Group, RWE, Freepoint Commodities
+
+[Gestion d’actifs et hedge funds]
+BlackRock, Amundi, PIMCO, Fidelity, Schroders, Man Group, Point72, Millennium, Brevan Howard, Marshall Wace, Balyasny, Carmignac, DNCA, Candriam, Robeco, Capital Group, Tikehau Capital
+
+[Produits structurés et courtiers]
+Leonteq, Marex, TP ICAP, BGC Group, Kepler Cheuvreux, Aurel BGC, Sigma Investissement, Equitim, iCapital, Silex, FinIQ, Vontobel
+
+[VIE]
+Business France

@@ -1,0 +1,17 @@
+{
+  "graduation_year": 2028,
+  "companies": ["J.P. Morgan", "HSBC", "Goldman Sachs", "BNP Paribas", "Société Générale"],
+  "role_keywords": ["sales & trading", "sales and trading", "global markets", "financial markets", "capital markets", "ficc", "structured products", "produits structurés", "finance de marché", "trading", "trader", "structuring", "structuration", "derivatives", "dérivés", "fixed income", "commodities", "energy trading", "equity research", "asset management", "portfolio management", "investment analyst", "gestion d'actifs", "gestion de portefeuille", "quantitative research", "market making", "private credit", "infrastructure", "investment banking"],
+  "location_keywords": ["Luxembourg", "Paris", "London", "Londres", "Hong Kong", "Singapore", "Singapour", "Geneva", "Genève", "Zurich", "Brussels", "Bruxelles", "Amsterdam", "Frankfurt", "Francfort", "Montreal", "Montréal", "Toronto", "New York", "Dubai", "Dubaï"],
+  "contract_keywords": ["intern", "internship", "stage", "stagiaire", "off-cycle", "off cycle", "summer analyst", "industrial placement", "graduate", "new analyst", "trainee", "traineeship", "working student", "vie", "v.i.e", "volontariat international", "international volunteer", "junior", "entry level", "early career", "cdi", "cdd"],
+  "deadline_reminder_days": [14, 7, 3, 1, 0],
+  "scan_timeout_seconds": 900,
+  "approved_connectors": {},
+  "source_review": {
+    "J.P. Morgan": "Autorisation a verifier pour Oracle HCM.",
+    "HSBC": "Autorisation a verifier pour Eightfold.",
+    "Goldman Sachs": "Conditions Goldman Sachs restrictives. Perimetre Higher GS a verifier.",
+    "BNP Paribas": "Connecteur amont desactive : rotation de sessions apres HTTP 403.",
+    "Société Générale": "Autorisation a verifier pour le portail carrieres."
+  }
+}

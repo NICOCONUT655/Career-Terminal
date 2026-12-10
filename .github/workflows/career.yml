@@ -1,0 +1,86 @@
+name: Career Terminal
+
+# Scan quotidien, rapport et briefing, sans le PC.
+# Coût : minutes incluses du compte GitHub ; le budget à 0 $ avec arrêt empêche toute facturation.
+# Aucun secret : le GITHUB_TOKEN temporaire de l'exécution suffit (écriture de la branche « etat » et du ticket).
+on:
+  schedule:
+    - cron: '30 5 * * *'   # 05:30 UTC = 06:30 (hiver) / 07:30 (été) au Luxembourg ; GitHub peut retarder le départ
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: career-terminal-state
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Dépendances
+        run: python -m pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Restaurer l'état (branche etat)
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code --heads origin etat >/dev/null; then
+            echo "::error::Branche etat absente. Publiez l'état initial depuis le PC (README, Déploiement)."
+            exit 1
+          fi
+          git fetch --depth 1 origin etat
+          git worktree add --detach etat FETCH_HEAD
+          python cloud_state.py unpack etat/state
+
+      - name: Collecte (budget 22 min)
+        run: python cloud_scan.py --budget-minutes 22
+
+      - name: Radar des pages officielles
+        continue-on-error: true
+        run: python radar_watch.py
+
+      - name: Rapport
+        id: rapport
+        continue-on-error: true
+        run: python terminal.py export --sans-controle
+
+      - name: Sauvegarder l'état
+        run: |
+          set -euo pipefail
+          python cloud_state.py pack etat/state
+          mkdir -p etat/rapport
+          for f in Career_Terminal.xlsx Career_Terminal.ics briefing.json; do
+            if [ -f "output/$f" ]; then cp "output/$f" etat/rapport/; fi
+          done
+          cd etat
+          git checkout -q --orphan etat-du-jour
+          git add -A
+          git -c user.name="career-terminal[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "État du $(date -u +%F)"
+          git push -q --force origin HEAD:refs/heads/etat
+
+      - name: Briefing (ticket GitHub, notifié par e-mail)
+        if: steps.rapport.outcome == 'success'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python notify_github.py
+
+      - name: Signaler un rapport en échec
+        if: steps.rapport.outcome != 'success'
+        run: |
+          echo "::error::Le rapport a échoué (doublon détecté ou erreur). L'état collecté a été sauvegardé."
+          exit 1

@@ -1,0 +1,28 @@
+# Changelog
+
+## 2026-12-10 — mise en service cloud
+
+- Déploiement sans secret : branche privée `etat` (bases compressées, contrôle d’intégrité, refus de toute baisse du nombre d’offres canoniques), workflow quotidien avec un budget de collecte de 22 min.
+- Scan cloud de 200 employeurs automatiques (`coverage.csv`, 222 suivis) avec `safe_jobfeed.py` : imitation TLS, navigateur, curl, enrichissement, LLM et alertes amont désactivés. Goldman Sachs et BNP Paribas restent manuels.
+- Briefing quotidien sous forme de ticket GitHub notifié par e-mail : prioritaires, deadlines, radar, perspectives du dimanche. Aucun mot de passe Gmail requis.
+- Radar : ouvertures observées par programme et par cycle, projections sans limite d’année, veille quotidienne des pages officielles (robots.txt respecté) et estimations ajoutées au calendrier.
+- VIE : l’API Business France exige un jeton et n’est donc pas collectée. Les VIE viennent des sites employeurs, de l’alerte officielle et de l’import.
+- Contrôle de doublons à chaque export et fusion des sites Campus. Répétition à blanc : 10 777 offres, 220 correspondances, 0 doublon.
+- `sync_local.py` et `synchroniser_cloud.cmd` pour récupérer l’état cloud sur le PC, avec une sauvegarde datée préalable. Copie partielle de Jobfeed dans `vendor/`, sans le module de candidature.
+- 34 tests. Sauvegarde complète des données d’avant reprise dans `..\Sauvegardes\2026-12-10_avant_reprise`.
+
+## 2026-12-09 — données canoniques et préparation du cloud
+
+- Sauvegarde SQLite vérifiée avec 1 787 lignes préservées.
+- Rapprochement persistant entre sources, liens normalisés, références reconnues et alias. Les titres similaires à référence distincte sont conservés.
+- Classeur modifiable de contrôle, suivi de candidatures et contrôles manuels datés, rapport avec 35 correspondances, vues par état et graphique.
+- Import local de liens officiels, catalogue de 87 cibles, premier radar sourcé et export calendrier ICS.
+- Workflow GitHub privé préparé, sauvegarde filtrée, aperçu Gmail et réservation avant envoi facultatif.
+
+## 2026-12-09 — stabilisation du pilote Windows
+
+- Vérification du schéma `seen_jobs`, des arguments CLI de Jobfeed, de son journal et de l'intégrité de la base.
+- Progression de scan toutes les 15 secondes, journal conservé entre exécutions et lecture du bilan Jobfeed, y compris quand une erreur interne laisse un code de retour à zéro.
+- Verrou SQLite distinct pour les nouvelles exécutions de Career Terminal et arrêt de l'arbre de processus au timeout.
+- Collecte réseau désactivée pour les sources dont l'accès automatisé reste à valider. Le connecteur BNP Paribas qui change de session après des HTTP 403 est exclu.
+- Premier rapport généré sur les données du pilote, avec dates Excel, états source et onglet VIE issu des titres archivés.
