@@ -1,0 +1,30 @@
+name: Envoyer le briefing
+
+# Renvoie l'e-mail du jour à partir du dernier scan (sans relancer la collecte, ~30 s).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  briefing:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Briefing (ticket GitHub, notifié par e-mail)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin etat
+          git show FETCH_HEAD:rapport/briefing.json > briefing.json
+          python notify_github.py --summary briefing.json --force

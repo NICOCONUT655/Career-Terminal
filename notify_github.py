@@ -92,6 +92,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--summary', type=Path, default=ROOT / 'output' / 'briefing.json')
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--force', action='store_true', help='publier même si le briefing du jour existe déjà')
     args = parser.parse_args()
     summary = json.loads(args.summary.read_text(encoding='utf-8'))
     repo = os.environ.get('GITHUB_REPOSITORY', 'owner/repo')
@@ -112,7 +113,7 @@ def main():
     base = f'https://api.github.com/repos/{repo}'
     existing = api('GET', f'{base}/issues?labels={LABEL}&state=all&per_page=20', token)
     stamp = f'{day:%d/%m/%Y}'
-    if any(stamp in issue['title'] for issue in existing):
+    if not args.force and any(stamp in issue['title'] for issue in existing):
         print('Briefing déjà publié aujourd’hui.')
         return 0
     try:
