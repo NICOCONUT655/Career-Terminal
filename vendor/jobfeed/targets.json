@@ -7855,5 +7855,420 @@
   "verified": true,
   "career_url": "https://ag.wd3.myworkdayjobs.com/Airbus",
   "notes": "Ajout Career Terminal 2026-12-10 : flux Workday public lié depuis le site carrière officiel."
+ },
+ {
+  "name": "OMERS",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "omers",
+   "version": "wd3",
+   "board": "OMERS_External"
+  },
+  "verified": true,
+  "career_url": "https://omers.wd3.myworkdayjobs.com/en-US/OMERS_External",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Desjardins",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "European & Regional Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "desjardins",
+   "version": "wd10",
+   "board": "Desjardins"
+  },
+  "verified": true,
+  "career_url": "https://desjardins.wd10.myworkdayjobs.com/en-US/Desjardins",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Sun Life",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "sunlife",
+   "version": "wd3",
+   "board": "Experienced-Jobs"
+  },
+  "verified": true,
+  "career_url": "https://sunlife.wd3.myworkdayjobs.com/en-US/Experienced-Jobs",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "HOOPP",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "hoopp",
+   "version": "wd10",
+   "board": "HOOPP"
+  },
+  "verified": true,
+  "career_url": "https://hoopp.wd10.myworkdayjobs.com/en-US/HOOPP",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "BCI",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "bci",
+   "version": "wd10",
+   "board": "BCI_Careers"
+  },
+  "verified": true,
+  "career_url": "https://bci.wd10.myworkdayjobs.com/en-US/BCI_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "OPTrust",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "optrust",
+   "version": "wd3",
+   "board": "OPTrust"
+  },
+  "verified": true,
+  "career_url": "https://optrust.wd3.myworkdayjobs.com/en-US/OPTrust",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "IMCO",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "imcoinvest",
+   "version": "wd3",
+   "board": "IMCO"
+  },
+  "verified": true,
+  "career_url": "https://imcoinvest.wd3.myworkdayjobs.com/en-US/IMCO",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "TMX Group",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Exchanges & Market Infrastructure",
+  "ats": "workday",
+  "workday": {
+   "tenant": "tmx",
+   "version": "wd3",
+   "board": "TMX_Careers"
+  },
+  "verified": true,
+  "career_url": "https://tmx.wd3.myworkdayjobs.com/en-US/TMX_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Intact Financial",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "intactfc",
+   "version": "wd3",
+   "board": "intactfc"
+  },
+  "verified": true,
+  "career_url": "https://intactfc.wd3.myworkdayjobs.com/en-US/intactfc",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "CI Financial",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asset Managers",
+  "ats": "workday",
+  "workday": {
+   "tenant": "ci",
+   "version": "wd3",
+   "board": "CI_FINANCIAL_EXTERNAL_CAREER-SITE"
+  },
+  "verified": true,
+  "career_url": "https://ci.wd3.myworkdayjobs.com/en-US/CI_FINANCIAL_EXTERNAL_CAREER-SITE",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Arrowstreet Capital",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asset Managers",
+  "ats": "workday",
+  "workday": {
+   "tenant": "arrowstreetcapital",
+   "version": "wd5",
+   "board": "Arrowstreet"
+  },
+  "verified": true,
+  "career_url": "https://arrowstreetcapital.wd5.myworkdayjobs.com/en-US/Arrowstreet",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Arrowstreet Capital (Campus)",
+  "grad_scheme": true,
+  "grad_scheme_url": "https://arrowstreetcapital.wd5.myworkdayjobs.com/en-US/Campus_Careers",
+  "category": "Asset Managers",
+  "ats": "workday",
+  "workday": {
+   "tenant": "arrowstreetcapital",
+   "version": "wd5",
+   "board": "Campus_Careers"
+  },
+  "verified": true,
+  "career_url": "https://arrowstreetcapital.wd5.myworkdayjobs.com/en-US/Campus_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Northern Trust",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Global Investment Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "ntrs",
+   "version": "wd1",
+   "board": "northerntrust"
+  },
+  "verified": true,
+  "career_url": "https://ntrs.wd1.myworkdayjobs.com/en-US/northerntrust",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Guggenheim Partners",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Boutique & Advisory Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "guggenheim",
+   "version": "wd1",
+   "board": "Guggenheim_Careers"
+  },
+  "verified": true,
+  "career_url": "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Guggenheim Partners (Campus)",
+  "grad_scheme": true,
+  "grad_scheme_url": "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus",
+  "category": "Boutique & Advisory Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "guggenheim",
+   "version": "wd1",
+   "board": "Guggenheim_Careers_Campus"
+  },
+  "verified": true,
+  "career_url": "https://guggenheim.wd1.myworkdayjobs.com/en-US/Guggenheim_Careers_Campus",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Guggenheim Investments",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asset Managers",
+  "ats": "workday",
+  "workday": {
+   "tenant": "guggenheiminvestment",
+   "version": "wd5",
+   "board": "External"
+  },
+  "verified": true,
+  "career_url": "https://guggenheiminvestment.wd5.myworkdayjobs.com/en-US/External",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "OCBC",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asian Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "ocbc",
+   "version": "wd102",
+   "board": "External"
+  },
+  "verified": true,
+  "career_url": "https://ocbc.wd102.myworkdayjobs.com/en-US/External",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "UOB",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asian Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "uobgroup",
+   "version": "wd3",
+   "board": "UOBExternal"
+  },
+  "verified": true,
+  "career_url": "https://uobgroup.wd3.myworkdayjobs.com/en-US/UOBExternal",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "DBS Bank",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Asian Banks",
+  "ats": "workday",
+  "workday": {
+   "tenant": "dbs",
+   "version": "wd3",
+   "board": "DBS_Careers"
+  },
+  "verified": true,
+  "career_url": "https://dbs.wd3.myworkdayjobs.com/en-US/DBS_Careers",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "HKEX",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Exchanges & Market Infrastructure",
+  "ats": "workday",
+  "workday": {
+   "tenant": "hkex",
+   "version": "wd3",
+   "board": "HKEXCareerPage"
+  },
+  "verified": true,
+  "career_url": "https://hkex.wd3.myworkdayjobs.com/en-US/HKEXCareerPage",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "AIA",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Pensions, Insurance & Sovereign Investors",
+  "ats": "workday",
+  "workday": {
+   "tenant": "aia",
+   "version": "wd3",
+   "board": "External"
+  },
+  "verified": true,
+  "career_url": "https://aia.wd3.myworkdayjobs.com/en-US/External",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Julius Baer",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Private Banks & Wealth",
+  "ats": "workday",
+  "workday": {
+   "tenant": "juliusbaer",
+   "version": "wd3",
+   "board": "External"
+  },
+  "verified": true,
+  "career_url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/External",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Julius Baer (Graduates)",
+  "grad_scheme": true,
+  "grad_scheme_url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/JB_Career_Site_Graduates",
+  "category": "Private Banks & Wealth",
+  "ats": "workday",
+  "workday": {
+   "tenant": "juliusbaer",
+   "version": "wd3",
+   "board": "JB_Career_Site_Graduates"
+  },
+  "verified": true,
+  "career_url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/JB_Career_Site_Graduates",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Julius Baer (Internships)",
+  "grad_scheme": true,
+  "grad_scheme_url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/Internships",
+  "category": "Private Banks & Wealth",
+  "ats": "workday",
+  "workday": {
+   "tenant": "juliusbaer",
+   "version": "wd3",
+   "board": "Internships"
+  },
+  "verified": true,
+  "career_url": "https://juliusbaer.wd3.myworkdayjobs.com/en-US/Internships",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Murex",
+  "grad_scheme": false,
+  "grad_scheme_url": "",
+  "category": "Fintech & Market Data",
+  "ats": "workday",
+  "workday": {
+   "tenant": "murex",
+   "version": "wd3",
+   "board": "MurexCareerPage1"
+  },
+  "verified": true,
+  "career_url": "https://murex.wd3.myworkdayjobs.com/en-US/MurexCareerPage1",
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Gelber Group",
+  "category": "Prop Trading & Market Makers",
+  "ats": "greenhouse",
+  "slug": "gelbergroup",
+  "verified": true,
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Ariel Investments",
+  "category": "Asset Managers",
+  "ats": "greenhouse",
+  "slug": "arielinvestments",
+  "verified": true,
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Adams Street Partners",
+  "category": "Private Equity & Credit",
+  "ats": "greenhouse",
+  "slug": "adamsstreetpartners",
+  "verified": true,
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Grasshopper",
+  "category": "Prop Trading & Market Makers",
+  "ats": "greenhouse",
+  "slug": "grasshopperasia",
+  "verified": true,
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
+ },
+ {
+  "name": "Swissquote",
+  "category": "Private Banks & Wealth",
+  "ats": "smartrecruiters",
+  "slug": "swissquote",
+  "verified": true,
+  "notes": "Ajout Career Terminal 2026-12-10 : flux public officiel vérifié (zones préférées)."
  }
 ]

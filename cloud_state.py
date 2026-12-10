@@ -54,7 +54,7 @@ def restore(bundle_path, state):
 
 
 PACKED_DBS = ('jobs.db', 'jobs-canonical.db')
-PACKED_FILES = ('exported_ids.json', 'scan_state.json', 'verify_state.json', 'radar_watch.json', 'link_state.json', 'delivery.db')
+PACKED_FILES = ('exported_ids.json', 'scan_state.json', 'verify_state.json', 'radar_watch.json', 'link_state.json', 'boards.json', 'delivery.db')
 MAX_PACKED_BYTES = 90_000_000
 
 

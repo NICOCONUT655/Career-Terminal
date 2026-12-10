@@ -60,7 +60,8 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
                         tier == 1, r.get('source') or 'Jobfeed', r.get('job_type'), tier, why,
                         TIERS[tier], place, country, category(r['title']),
                         f"{company_icon(families.get(r['company'], ''))} {r['company']}", decision, stars(relevance),
-                        int(paliers.get(r['company']) or 1), kind, mine, link, career])
+                        int(paliers.get(r['company']) or (3 if str(r.get('source', '')).startswith('board:') else 1)),
+                        kind, mine, link, career])
     records.sort(key=lambda r: (not r[FOLLOW].get('favori'), r[TIER], -r[SCORE], not r[NEW],
                                 r[DAYS] if r[DAYS] is not None else 999, str(r[COMPANY]), str(r[TITLE])))
     return records

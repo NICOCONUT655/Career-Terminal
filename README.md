@@ -119,3 +119,11 @@ Après chaque scan, le cloud vérifie jusqu'à 1 500 liens (offres suivies, puis
 404/410 ou renvoi vers une page générique = « Lien expiré » (l'offre sort des opportunités) ; 403/429/5xx = rien de prouvé.
 Sans lien direct, le site, l'Excel et l'e-mail affichent « Lien direct indisponible » et un bouton **Site carrière**.
 Aucun lien n'est inventé. Indicateur : page Technique du site.
+
+## Sources supplémentaires
+
+- **Zones préférées** (`config.json` → `zones`) : France, Belgique, Luxembourg, Suisse, Royaume-Uni, Pays-Bas, Allemagne,
+  Canada, Hong Kong, Singapour, et New York / Chicago / Boston. C'est un bonus de pertinence : rien n'est exclu ailleurs.
+- **Sites d'emploi publics** (`public_boards.py`) : Bundesagentur für Arbeit (Allemagne) et MyCareersFuture (Singapour),
+  API publiques gratuites, recherches finance / débutants. Les cabinets de recrutement sont écartés, et une offre déjà
+  publiée par l'employeur (même entreprise, intitulé proche, même ville) n'est jamais ajoutée en double.

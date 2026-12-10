@@ -47,6 +47,9 @@ ALIASES = {
     'Balyasny': ['Balyasny Asset Management'],
     'CDPQ': ['CDPQ', 'CDPQ (Campus)'], 'BMO Capital Markets': ['BMO Capital Markets', 'BMO Capital Markets (Campus)'],
     'CIBC Capital Markets': ['CIBC Capital Markets', 'CIBC Capital Markets (Campus)'],
+    'Arrowstreet Capital': ['Arrowstreet Capital', 'Arrowstreet Capital (Campus)'],
+    'Guggenheim Partners': ['Guggenheim Partners', 'Guggenheim Partners (Campus)'],
+    'Julius Baer': ['Julius Baer', 'Julius Baer (Graduates)', 'Julius Baer (Internships)'],
 }
 CATEGORY_ORDER = [
     'Global Investment Banks', 'European & Regional Banks', 'Prop Trading & Market Makers',

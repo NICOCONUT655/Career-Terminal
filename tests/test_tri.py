@@ -166,6 +166,23 @@ class TestTri(unittest.TestCase):
         self.assertIn('site carrière', posting('Trader', {'career': 'https://x.com/careers', 'why': '⚠️ lien direct indisponible'}))
         self.assertEqual(posting('Trader', 'https://e.com/job/1'), '[Trader](https://e.com/job/1)')
 
+    def test_public_boards_never_duplicate_employer_postings(self):
+        import public_boards as pb
+        store = self.tmp('.json')
+        store.write_text(json.dumps({'offers': {
+            'ba_1': {'id': 'ba_1', 'company': 'Deutsche Bank AG', 'title': 'Praktikum Global Markets (m/w/d)',
+                     'location': 'Frankfurt am Main, Deutschland', 'source': 'board:arbeitsagentur', 'url': 'https://a/1'},
+            'ba_2': {'id': 'ba_2', 'company': 'Hays AG', 'title': 'Junior Trader', 'location': 'Frankfurt',
+                     'source': 'board:arbeitsagentur', 'url': 'https://a/2'},
+            'mcf_1': {'id': 'mcf_1', 'company': 'Virtu Financial Singapore Pte. Ltd.', 'title': 'Quantitative Trader',
+                      'location': 'Singapore', 'source': 'board:mycareersfuture', 'url': 'https://m/1'},
+            'mcf_2': {'id': 'mcf_2', 'company': 'Virtu Financial Singapore Pte. Ltd.', 'title': 'Quantitative Trader',
+                      'location': 'Singapore', 'source': 'board:mycareersfuture', 'url': 'https://m/2'}}}), encoding='utf-8')
+        existing = [{'company': 'Deutsche Bank', 'title': 'Praktikum Global Markets', 'location': 'Frankfurt'}]
+        rows = pb.board_rows(store, existing, {pb.company_key('Deutsche Bank'): 'Deutsche Bank'})
+        self.assertEqual([r['id'] for r in rows], ['mcf_1'])
+        self.assertEqual(pb.company_key('United Overseas Bank Limited'), pb.company_key('United Overseas Bank'))
+
     def test_site_actions_survive_rescan_and_regeneration(self):
         """Scénario V2 : postulé, masqué, favori (+ favori ET postulé), rescan, régénération site + Excel."""
         import apply_actions

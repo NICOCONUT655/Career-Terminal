@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Plus de sources, zones préférées
+
+- 30 flux employeurs officiels ajoutés (Canada, Singapour, Hong Kong, Suisse, Chicago, Boston…) : OMERS, Desjardins, Sun Life,
+  HOOPP, BCI, OPTrust, IMCO, TMX, Intact, CI Financial, DBS, OCBC, UOB, HKEX, AIA, Julius Baer, Northern Trust, Guggenheim,
+  Arrowstreet, Gelber, Grasshopper, Swissquote, Murex…
+- Sites d'emploi publics : Bundesagentur für Arbeit, MyCareersFuture ; dédoublonnage approximatif contre les sites employeurs.
+- Zones préférées = bonus de pertinence (aucune exclusion). Collecte quotidienne portée à 30 minutes.
+
 ## 2026-12-10 — Liens directs vers les offres
 
 - Bouton « Postuler ↗ » (nouvel onglet) sur le site ; « Postuler ↗ » dans l'Excel ; liens directs dans l'e-mail.

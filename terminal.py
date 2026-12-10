@@ -272,6 +272,12 @@ def run():
         row['company'] = names.get(row['company'], row['company'])
     imports = read_import(STATE / 'import_officiel.csv', dt.date.today()) if not args.sans_controle else []
     raw_rows.extend(imports)
+    import public_boards
+    board_names = {public_boards.company_key(name): name for name in cfg['companies']}
+    boards = public_boards.board_rows(STATE / 'boards.json', raw_rows, board_names)
+    if boards:
+        print(f'Sites d’emploi publics : {len(boards)} offre(s) en plus (doublons avec les sites employeurs retirés).', flush=True)
+    raw_rows.extend(boards)
     registry = args.db.with_name(args.db.stem + '-canonical.db')
     merged = rename_companies(registry, names)
     if merged:

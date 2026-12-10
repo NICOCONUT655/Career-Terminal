@@ -61,6 +61,20 @@ def level(text):
     return next((name for name, pattern in LEVELS if re.search(pattern, text)), '')
 
 
+def zone(row, cfg):
+    """True inside your preferred zones, False outside, None when unknown. Only a bonus: nothing is excluded."""
+    zones = cfg.get('zones')
+    if not zones:
+        return None
+    from geo import clean_location
+    _, city, country = clean_location(row.get('location'), row.get('title'))
+    if not country:
+        return None
+    if country == 'US':
+        return city in zones.get('us_cities', ()) if city else None
+    return country in zones.get('countries', ())
+
+
 def assess(row, cfg, roles, places):
     """Return (tier, score /100, reasons, level)."""
     title = row.get('title') or ''
@@ -71,6 +85,8 @@ def assess(row, cfg, roles, places):
     excluded = found(title, cfg.get('exclude_keywords', DEFAULT_EXCLUDE))
     year_ok, years = eligible_years(title, cfg.get('graduation_year'))
     reasons = []
+    if not places and zone(row, cfg):
+        places = ['zone préférée']  # preferred countries / cities count as a location match (never an exclusion)
     # 0–100 : métier 35, lieu 20, contrat débutant 25, année du bon cycle 20 (10 si aucune année n'est indiquée)
     score = 35 * bool(roles) + 20 * bool(places) + 25 * bool(kind) + {True: 20, None: 10, False: 0}[year_ok]
     if senior:

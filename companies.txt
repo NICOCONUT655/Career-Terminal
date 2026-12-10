@@ -21,3 +21,15 @@ Business France
 
 [Fonds de pension et institutions canadiennes]
 CDPQ, PSP Investments, CPP Investments, Ontario Teachers' Pension Plan (OTPP), Brookfield Asset Management, BMO Capital Markets, CIBC Capital Markets
+
+[Zones préférées — Canada]
+OMERS, Desjardins, Sun Life, HOOPP, BCI, OPTrust, IMCO, TMX Group, Intact Financial, CI Financial
+
+[Zones préférées — New York, Chicago, Boston]
+Arrowstreet Capital, Northern Trust, Guggenheim Partners, Guggenheim Investments, Gelber Group, Ariel Investments, Adams Street Partners
+
+[Zones préférées — Singapour, Hong Kong]
+DBS Bank, OCBC, UOB, HKEX, AIA, Grasshopper
+
+[Zones préférées — Suisse, France]
+Julius Baer, Swissquote, Murex

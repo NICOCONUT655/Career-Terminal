@@ -22,7 +22,7 @@ jobs:
   daily:
     if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     environment:
       name: github-pages
     steps:
@@ -50,8 +50,13 @@ jobs:
           git worktree add --detach etat FETCH_HEAD
           python cloud_state.py unpack etat/state
 
-      - name: Collecte (budget 22 min)
-        run: python cloud_scan.py --budget-minutes 22
+      - name: Collecte (budget 30 min)
+        run: python cloud_scan.py --budget-minutes 30
+
+      - name: Sites d'emploi publics (Allemagne, Singapour)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python public_boards.py
 
       - name: Radar des pages officielles
         continue-on-error: true
