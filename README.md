@@ -138,3 +138,7 @@ Aucun lien n'est inventé. Indicateur : page Technique du site.
 - **Non suivies** : page Entreprises → « 🧭 Non suivies : à visiter toi-même » et onglet **NON SUIVIES** de l'Excel, avec
   le site carrière officiel (vérifié en ligne le 2026-12-10, sinon le site officiel de l'entreprise).
 - L'Excel est régénéré chaque matin dans le cloud (lien « 📊 Rapport Excel » de l'e-mail), avec les mêmes données que le site.
+- **Étape du refus** : quand une candidature passe en « Refusé », l'étape est préremplie d'après le statut précédent
+  (au CV, après un test en ligne, après un 1er entretien, après l'entretien final) et reste modifiable. Une candidature
+  « Postulé » sans réponse depuis plus de 30 jours compte comme un silence au CV. « Où ça bloque » (page Semestres,
+  onglet SEMESTRES, e-mail) n'affiche un diagnostic qu'à partir de 3 réponses connues.

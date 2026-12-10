@@ -222,20 +222,27 @@ function trackedOffers() {
             career: o?.career || '', deadline: o?.deadline || '', sem: f.semestre || o?.semester || 'À préciser'};
   }).filter(a => a.f.statut);
 }
+const stageSelect = a => `<select data-k="etape_refus" title="Jusqu’où la candidature est allée avant le refus"><option value="">— à préciser —</option>${DATA.meta.refusal_stages.map(s => `<option ${a.f.etape_refus === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
+function refusalStage(previous) { // prefilled from the status before the « no », editable
+  const S = DATA.meta.refusal_stages;
+  return previous === 'Entretien' ? S[2] : ['Online Assessment', 'HireVue'].includes(previous) ? S[1] : S[0];
+}
 function appTable(list, compact = false) {
   if (!list.length) return '<p class="muted">Rien pour l’instant. Marque une offre ✓ ou choisis le statut « À postuler ».</p>';
   const sel = a => `<select data-k="statut"><option value="">—</option>${DATA.meta.statuses.map(s => `<option ${a.f.statut === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
-  return `<table class="apps"><thead><tr><th>Statut</th><th>Semestre</th><th>Entreprise</th><th>Poste</th>${compact ? '' : '<th>Lieu</th>'}<th>Candidature</th><th>Prochaine action</th><th>Relance</th>${compact ? '' : '<th>Contact</th><th>Note</th>'}<th>Deadline</th><th></th></tr></thead><tbody>
-    ${list.map(a => `<tr data-id="${esc(a.id)}"><td>${sel(a)}</td><td>${semSelect('data-k="semestre"', a.sem)}</td><td class="co">${esc(a.company)}</td><td>${esc(a.title)}</td>${compact ? '' : `<td>${esc(a.place)}</td>`}
+  return `<table class="apps"><thead><tr><th>Statut</th><th>Étape du refus</th><th>Semestre</th><th>Entreprise</th><th>Poste</th>${compact ? '' : '<th>Lieu</th>'}<th>Candidature</th><th>Prochaine action</th><th>Relance</th>${compact ? '' : '<th>Contact</th><th>Note</th>'}<th>Deadline</th><th></th></tr></thead><tbody>
+    ${list.map(a => `<tr data-id="${esc(a.id)}"><td>${sel(a)}</td><td>${a.f.statut === 'Refusé' ? stageSelect(a) : ''}</td><td>${semSelect('data-k="semestre"', a.sem)}</td><td class="co">${esc(a.company)}</td><td>${esc(a.title)}</td>${compact ? '' : `<td>${esc(a.place)}</td>`}
       <td><input type="date" data-k="date_candidature" value="${esc(a.f.date_candidature || '')}"></td><td><input data-k="prochaine_action" value="${esc(a.f.prochaine_action || '')}" placeholder="ex. OA à faire"></td>
       <td><input type="date" data-k="relance" value="${esc(a.f.relance || '')}"></td>${compact ? '' : `<td><input data-k="contact" value="${esc(a.f.contact || '')}"></td><td><textarea data-k="note">${esc(a.f.note || '')}</textarea></td>`}
       <td>${a.deadline ? esc(a.deadline) : ''}</td><td class="acts">${applyLink(a)}</td></tr>`).join('')}</tbody></table>`;
 }
 function bindApps(root) {
   root.querySelectorAll('table.apps tr[data-id]').forEach(tr => tr.querySelectorAll('[data-k]').forEach(el => el.onchange = () => {
-    const id = tr.dataset.id, o = BY_ID[id];
-    undoStack.push([change('o', id, {[el.dataset.k]: el.value}, o ? {entreprise: o.company, poste: o.title, lieu: o.place, url: o.url} : {})]);
-    storePending(); toast('Suivi modifié');
+    const id = tr.dataset.id, o = BY_ID[id], values = {[el.dataset.k]: el.value}, before = follow(id);
+    if (el.dataset.k === 'statut' && el.value === 'Refusé' && !before.etape_refus) values.etape_refus = refusalStage(before.statut);
+    undoStack.push([change('o', id, values, o ? {entreprise: o.company, poste: o.title, lieu: o.place, url: o.url} : {})]);
+    storePending(); toast(values.etape_refus ? `Refus enregistré : ${values.etape_refus} (modifiable)` : 'Suivi modifié');
+    if (el.dataset.k === 'statut') render();
   }));
 }
 function viewCandidatures() {
@@ -251,6 +258,32 @@ function semSelect(attr, value, empty = '') {
   return `<select ${attr}>${empty ? `<option value="">${esc(empty)}</option>` : ''}${all.map(s => `<option ${s === value ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
 }
 function semStart(s) { const m = /^(Winter|Summer|Fall) (\d{4})$/.exec(s); return m ? `${m[2]}-${{Winter: '01', Summer: '05', Fall: '09'}[m[1]]}-01` : null; }
+function blockers(apps) { // same rules as semesters.blockers() in Python
+  const S = DATA.meta.refusal_stages, lost = {cv: 0, test: 0, itw: 0}, reached = [0, 0, 0];
+  let sent = 0, silences = 0, unknown = 0;
+  for (const a of apps) {
+    const st = a.f.statut;
+    if (!st || st === 'À postuler' || st === 'Retiré') continue;
+    sent++;
+    let level = st === 'Offre reçue' ? 3 : st === 'Entretien' ? 2 : ['Online Assessment', 'HireVue'].includes(st) ? 1 : 0;
+    if (st === 'Refusé') {
+      const i = S.indexOf(a.f.etape_refus);
+      if (i >= 0) { level = Math.min(i, 2); lost[['cv', 'test', 'itw'][level]]++; } else unknown++;
+    } else if (st === 'Postulé' && a.f.date_candidature && (new Date(today) - new Date(a.f.date_candidature)) / 864e5 > DATA.meta.silence_days) { silences++; lost.cv++; }
+    for (let i = 0; i < 3; i++) reached[i] += level >= i + 1;
+  }
+  const known = lost.cv + lost.test + lost.itw;
+  const LABEL = {cv: 'CV / premier tri', test: 'Tests en ligne', itw: 'Entretiens'};
+  const ADVICE = {cv: 'La plupart des « non » arrivent avant tout test ou entretien : c’est le premier tri du CV. Fais relire ton CV (une page, chiffres, mots-clés de l’offre), adapte-le à chaque poste et postule dans les premiers jours.',
+    test: 'Tu passes le CV mais tu bloques aux tests en ligne : entraîne-toi aux tests numériques / logiques et aux HireVue (réponses structurées, chronométrées).',
+    itw: 'Tu obtiens des entretiens mais pas d’offre : travaille les entretiens (pourquoi ce métier / cette banque, questions techniques, actualité des marchés) et fais des entretiens blancs.'};
+  let where = '—', advice;
+  if (!sent) advice = 'Aucune candidature envoyée pour l’instant.';
+  else if (known < 3) advice = `Pas encore assez de réponses pour savoir où ça bloque (${known} sur les 3 nécessaires).`;
+  else { const key = ['cv', 'test', 'itw'].reduce((b, k) => lost[k] > lost[b] || (lost[k] === lost[b] && k === 'itw') ? k : b, 'cv'); where = LABEL[key]; advice = ADVICE[key]; }
+  if (unknown) advice += ` ${unknown} refus sans étape : renseigne-la ci-dessous.`;
+  return {sent, reachedTest: reached[0], reachedItw: reached[1], offers: reached[2], silences, lost, unknown, where, advice};
+}
 function semBoard() { // same rules as semesters.board() in Python: only my own numbers, nothing estimated
   const apps = trackedOffers();
   const open = {}; OFFERS.filter(o => visible(o) && o.tier <= 2 && !CLOSED.includes(o.status)).forEach(o => open[o.semester] = (open[o.semester] || 0) + 1);
@@ -276,24 +309,34 @@ function semBoard() { // same rules as semesters.board() in Python: only my own 
       else advice = `${rate} % de réponses sur ${sent} candidatures : continue au même rythme.`;
     }
     if (todo && !offers && !started) advice += ` ${todo} offre(s) « À postuler » en attente.`;
-    return {label, opened, todo, sent, waiting: n('Postulé'), tests, itw, offers, refused, withdrawn, rate, state, advice, apps: apps.filter(a => a.sem === label)};
+    return {where: blockers(apps.filter(a => a.sem === label)).where, label, opened, todo, sent, waiting: n('Postulé'), tests, itw, offers, refused, withdrawn, rate, state, advice, apps: apps.filter(a => a.sem === label)};
   });
 }
 function semTiles(list) {
   return list.map(b => `<div class="tile ${b.state.startsWith('✅') ? 'green' : b.state.startsWith('🟡') ? 'gold' : b.state.startsWith('⚫') ? '' : 'red'}" data-sem="${esc(b.label)}" title="${esc(b.advice)}">
       <b>${b.state.split(' ')[0]} ${esc(b.label)}</b><span>${b.sent} envoyée(s) · ${b.itw} entretien(s) · ${b.offers} offre(s)<br>${b.opened} offre(s) 🔴🟠 ouvertes</span></div>`).join('');
 }
+function funnel(b) {
+  const pct = n => b.sent ? Math.round(100 * n / b.sent) + ' %' : '—';
+  const step = (label, n, loss) => `<tr><td>${label}</td><td><b>${n}</b></td><td>${pct(n)}</td><td><div class="bar" style="width:${b.sent ? Math.round(100 * n / b.sent) : 0}%"></div></td><td class="muted">${loss}</td></tr>`;
+  return `<h2>Où ça bloque <small>toutes candidatures confondues</small></h2>
+    <table class="funnel"><thead><tr><th>Étape</th><th>Candidatures</th><th>Part</th><th></th><th>Perdues avant l’étape suivante</th></tr></thead><tbody>
+    ${step('Envoyées', b.sent, '')}${step('Test ou entretien obtenu (CV passé)', b.reachedTest, `${b.lost.cv} au CV (dont ${b.silences} silence(s) > ${DATA.meta.silence_days} j)`)}
+    ${step('Entretien obtenu', b.reachedItw, `${b.lost.test} après un test`)}${step('Offre reçue', b.offers, `${b.lost.itw} après entretien`)}</tbody></table>
+    <div class="card"><b>Diagnostic : ${esc(b.where)}</b><br>${esc(b.advice)}</div>`;
+}
 function viewSemestres() {
   const board = semBoard(), targets = board.filter(b => DATA.meta.semesters.includes(b.label));
   const total = board.reduce((t, b) => t + b.sent, 0);
   const cards = semTiles(targets);
   const rows = board.map(b => `<tr><td class="co">${esc(b.label)}</td><td>${b.opened ? `<a href="#opportunites/toutes" data-semgo="${esc(b.label)}">${b.opened}</a>` : 0}</td><td>${b.todo}</td><td><b>${b.sent}</b></td><td>${b.waiting}</td><td>${b.tests}</td><td>${b.itw}</td><td>${b.offers}</td><td>${b.refused}</td><td>${b.withdrawn}</td>
-      <td>${b.rate === null ? '—' : b.rate + ' %'}</td><td>${esc(b.state)}</td><td class="why">${esc(b.advice)}</td></tr>`).join('');
+      <td>${b.rate === null ? '—' : b.rate + ' %'}</td><td>${esc(b.where)}</td><td>${esc(b.state)}</td><td class="why">${esc(b.advice)}</td></tr>`).join('');
   const lists = board.filter(b => b.apps.length).map(b => `<h2>${esc(b.label)} <small>${b.apps.length}</small></h2>${appTable(b.apps.sort((x, y) => DATA.meta.statuses.indexOf(x.f.statut) - DATA.meta.statuses.indexOf(y.f.statut)), true)}`).join('');
   return `<p class="muted">Calendrier McGill : Fall = septembre–décembre · Winter = janvier–avril · Summer = mai–août. Chaque candidature est rangée dans le semestre visé par l’offre (détecté automatiquement, modifiable dans la colonne « Semestre »). ${total} candidature(s) envoyée(s) au total.</p>
     <div class="tiles">${cards}</div>
     <h2>Bilan par semestre <small>tes chiffres, rien d’estimé</small></h2>
-    <table><thead><tr><th>Semestre</th><th>Offres 🔴🟠</th><th>À postuler</th><th>Envoyées</th><th>Sans réponse</th><th>Tests</th><th>Entretiens</th><th>Offres reçues</th><th>Refus</th><th>Retirées</th><th>Réponses</th><th>État</th><th>Conseil</th></tr></thead><tbody>${rows}</tbody></table>
+    <table><thead><tr><th>Semestre</th><th>Offres 🔴🟠</th><th>À postuler</th><th>Envoyées</th><th>Sans réponse</th><th>Tests</th><th>Entretiens</th><th>Offres reçues</th><th>Refus</th><th>Retirées</th><th>Réponses</th><th>Où ça bloque</th><th>État</th><th>Conseil</th></tr></thead><tbody>${rows}</tbody></table>
+    ${funnel(blockers(trackedOffers()))}
     ${lists || '<p class="muted">Aucune candidature suivie : marque une offre ✓ dans Opportunités.</p>'}`;
 }
 function viewFavoris() {

@@ -77,20 +77,78 @@ def order(label):
 
 TESTS, INTERVIEW, OFFER, REFUSED, WITHDRAWN, TODO = {'Online Assessment', 'HireVue'}, 'Entretien', 'Offre reçue', 'Refusé', 'Retiré', 'À postuler'
 BOARD_COLUMNS = ['Semestre', 'Offres ouvertes 🔴🟠', 'À postuler', 'Candidatures envoyées', 'Sans réponse', 'Tests (OA / HireVue)',
-                 'Entretiens', 'Offres reçues', 'Refus', 'Retirées', 'Taux de réponse', 'État', 'Conseil']
+                 'Entretiens', 'Offres reçues', 'Refus', 'Retirées', 'Taux de réponse', 'Où ça bloque', 'État', 'Conseil']
+# how far an application went before the « no »; prefilled from the previous status, editable
+REFUSAL_STAGES = ['Au CV (sans test ni entretien)', 'Après test en ligne (OA / HireVue)', 'Après 1er entretien',
+                  'Après entretien final / superday']
+STAGE_LEVEL = dict(zip(REFUSAL_STAGES, range(4)))
+SILENCE_DAYS = 30
+BLOCK = {'cv': 'CV / premier tri', 'test': 'Tests en ligne', 'itw': 'Entretiens'}
+BLOCK_ADVICE = {
+    'cv': 'La plupart des « non » arrivent avant tout test ou entretien : c’est le premier tri du CV. Fais relire ton CV '
+          '(une page, chiffres, mots-clés de l’offre), adapte-le à chaque poste et postule dans les premiers jours.',
+    'test': 'Tu passes le CV mais tu bloques aux tests en ligne : entraîne-toi aux tests numériques / logiques et aux '
+            'HireVue (réponses structurées, chronométrées).',
+    'itw': 'Tu obtiens des entretiens mais pas d’offre : travaille les entretiens (pourquoi ce métier / cette banque, '
+           'questions techniques, actualité des marchés) et fais des entretiens blancs.'}
+
+
+def blockers(apps, today=None):
+    """apps: [(semester, status, refusal stage, application date)] -> funnel and where applications stop.
+
+    Silences = « Postulé » for more than 30 days. Nothing is concluded below 3 known outcomes."""
+    today = today or dt.date.today()
+    sent = silences = unknown = 0
+    reached = [0, 0, 0]  # test or interview, interview, offer
+    lost = {'cv': 0, 'test': 0, 'itw': 0}
+    for app in apps:
+        status, stage, applied = (tuple(app[1:4]) + ('', None))[:3]
+        if status in (TODO, WITHDRAWN, '', None):
+            continue
+        sent += 1
+        level = {OFFER: 3, INTERVIEW: 2}.get(status, 1 if status in TESTS else 0)
+        if status == REFUSED:
+            if stage in STAGE_LEVEL:
+                level = min(STAGE_LEVEL[stage], 2)
+                lost[['cv', 'test', 'itw'][level]] += 1
+            else:
+                unknown += 1
+        elif status == 'Postulé' and applied:
+            try:
+                if (today - dt.date.fromisoformat(str(applied)[:10])).days > SILENCE_DAYS:
+                    silences += 1
+                    lost['cv'] += 1
+            except ValueError:
+                pass
+        for i in range(3):
+            reached[i] += level >= i + 1
+    known = sum(lost.values())
+    if not sent:
+        where, advice = '—', 'Aucune candidature envoyée pour l’instant.'
+    elif known < 3:
+        where, advice = '—', f'Pas encore assez de réponses pour savoir où ça bloque ({known} sur les 3 nécessaires).'
+    else:
+        key = max(lost, key=lambda k: (lost[k], k == 'itw'))
+        where, advice = BLOCK[key], BLOCK_ADVICE[key]
+    if unknown:
+        advice += f' {unknown} refus sans étape : renseigne-la dans « Mes candidatures ».'
+    return {'sent': sent, 'reached_test': reached[0], 'reached_interview': reached[1], 'offers': reached[2],
+            'silences': silences, 'lost_cv': lost['cv'], 'lost_test': lost['test'], 'lost_interview': lost['itw'],
+            'unknown': unknown, 'where': where, 'advice': advice}
 
 
 def board(apps, open_counts, today=None):
-    """apps: [(semester, status)] of the offers I follow; open_counts: {semester: open 🔴🟠 offers I have not handled}.
+    """apps: [(semester, status, refusal stage, application date)] of the offers I follow; open_counts: {semester: open 🔴🟠 offers I have not handled}.
 
     One row per McGill target semester (always shown), then other terms, « Temps plein » and « À préciser » when used.
     Every number comes from my own follow-up: nothing is estimated."""
     today = today or dt.date.today()
-    labels = sorted(set(TARGETS) | {s for s, _ in apps} | {s for s, n in open_counts.items() if n and s in (FULL_TIME, UNKNOWN)},
+    labels = sorted(set(TARGETS) | {a[0] for a in apps} | {s for s, n in open_counts.items() if n and s in (FULL_TIME, UNKNOWN)},
                     key=order)
     rows = []
     for label in labels:
-        statuses = [status for semester, status in apps if semester == label]
+        mine = [a for a in apps if a[0] == label]
+        statuses = [a[1] for a in mine]
         todo = statuses.count(TODO)
         sent = len(statuses) - todo
         waiting = statuses.count('Postulé')
@@ -130,5 +188,5 @@ def board(apps, open_counts, today=None):
         if todo and not offers and not started:
             advice += f' {todo} offre(s) « À postuler » en attente.'
         rows.append([label, opened, todo, sent, waiting, tests, interviews, offers, refused, withdrawn,
-                     f'{rate} %' if rate is not None else '—', state, advice])
+                     f'{rate} %' if rate is not None else '—', blockers(mine, today)['where'], state, advice])
     return rows

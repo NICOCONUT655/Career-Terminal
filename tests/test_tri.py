@@ -179,14 +179,24 @@ class TestTri(unittest.TestCase):
                                            ('Winter 2027', 'Offre reçue')], {'Summer 2027': 85}, today)}
         self.assertEqual(list(rows)[:6], sm.TARGETS)
         self.assertEqual(rows['Summer 2027'][3], 13)
-        self.assertTrue(rows['Summer 2027'][11].startswith('🔴'))
-        self.assertTrue(rows['Fall 2027'][11].startswith('🟡'))
-        self.assertTrue(rows['Winter 2027'][11].startswith('✅'))
+        self.assertTrue(rows['Summer 2027'][12].startswith('🔴'))
+        self.assertTrue(rows['Fall 2027'][12].startswith('🟡'))
+        self.assertTrue(rows['Winter 2027'][12].startswith('✅'))
+        stages = sm.REFUSAL_STAGES
+        block = sm.blockers([('Summer 2027', 'Refusé', stages[2], None)] * 3 + [('Summer 2027', 'Refusé', stages[0], None),
+                             ('Summer 2027', 'Postulé', '', '2026-12-01'), ('Summer 2027', 'Refusé', '', None)], today)
+        self.assertEqual((block['where'], block['lost_interview'], block['lost_cv'], block['unknown']), ('Entretiens', 3, 1, 1))
+        self.assertEqual(sm.blockers([('Summer 2027', 'Refusé', stages[0], None)], today)['where'], '—')  # too few answers
+        self.assertEqual(sm.blockers([('S', 'Postulé', '', '2026-10-01')] * 3, today)['where'], 'CV / premier tri')  # silences
         path = self.tmp('.csv')
         decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'statut': 'Postulé', 'semestre': 'Summer 2027'}}], path)
         self.assertEqual(decisions.load(path)[0]['x1']['semestre'], 'Summer 2027')
         with self.assertRaises(ValueError):
             decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'semestre': 'Printemps'}}], path)
+        decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'statut': 'Refusé', 'etape_refus': stages[1]}}], path)
+        self.assertEqual(decisions.load(path)[0]['x1']['etape_refus'], stages[1])
+        with self.assertRaises(ValueError):
+            decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'etape_refus': 'Au hasard'}}], path)
 
     def test_public_boards_never_duplicate_employer_postings(self):
         import public_boards as pb

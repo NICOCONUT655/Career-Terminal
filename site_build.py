@@ -77,6 +77,7 @@ def write_data(out, records, coverage, targets, radar_auto, health, cfg, summary
     data = {'meta': {'links': link_stats, 'generated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                      'graduation': cfg.get('graduation_year'), 'statuses': decisions.STATUSES,
                      'semesters': semesters.TARGETS, 'semester_extra': [semesters.FULL_TIME, semesters.UNKNOWN],
+                     'refusal_stages': semesters.REFUSAL_STAGES, 'silence_days': semesters.SILENCE_DAYS,
                      'fields': OFFER_FIELDS, 'repo': os.environ.get('GITHUB_REPOSITORY', '')},
             'offers': [offer_payload(r) for r in shown],
             'companies': companies,

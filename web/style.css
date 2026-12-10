@@ -62,3 +62,5 @@ td input,td select,td textarea{width:100%;padding:3px 5px}td textarea{min-height
 .apply.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
 .nolink{color:var(--orange);font-size:11px;margin-left:4px;white-space:nowrap}
 table.apps select{min-width:118px}
+.funnel .bar{height:10px;background:var(--accent);border-radius:2px;min-width:2px}.funnel td:nth-child(4){width:30%}
+select[data-k="etape_refus"]{min-width:190px}

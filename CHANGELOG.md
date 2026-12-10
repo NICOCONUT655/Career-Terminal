@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10 — Étape du refus et « où ça bloque »
+
+- Nouveau champ `etape_refus` (prérempli, modifiable) ; entonnoir envoyées → test/entretien → entretien → offre ;
+  diagnostic CV / tests / entretiens sur le site, dans l'Excel et dans l'e-mail.
+
 ## 2026-12-10 — Semestres McGill, entreprises non suivies
 
 - Détection du semestre visé par chaque offre ; bilan par semestre (site, Excel, e-mail) ; semestre modifiable.

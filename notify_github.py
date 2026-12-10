@@ -66,11 +66,14 @@ def build(summary, day, links):
     if deadlines:
         lines += ['', f"## ⏳ Deadlines dans les 14 jours ({len(deadlines)})"]
         lines += [f"- {d} — **{c}** — {posting(t, u)}" for c, t, u, d in deadlines[:10]]
-    terms = [t for t in summary.get('semesters', []) if t[0][-4:].isdigit() and not t[11].startswith('⚫')]
+    terms = [t for t in summary.get('semesters', []) if t[0][-4:].isdigit() and not t[12].startswith('⚫')]
     if terms:
         lines += ['', '## 🎓 Mes semestres']
-        lines += [f"- {t[11].split(' ')[0]} **{t[0]}** : {t[3]} candidature(s) envoyée(s), {t[6]} entretien(s), {t[7]} offre(s) · "
+        lines += [f"- {t[12].split(' ')[0]} **{t[0]}** : {t[3]} candidature(s) envoyée(s), {t[6]} entretien(s), {t[7]} offre(s) · "
                   f"{t[1]} offre(s) 🔴🟠 ouverte(s)" for t in terms]
+    block = summary.get('blockers') or {}
+    if block.get('where') and block['where'] != '—':
+        lines += [f"- 🔎 **Où ça bloque : {block['where']}** — {block['advice']}"]
     changes, soon = summary.get('radar_changes', []), summary.get('radar_soon', [])
     if changes or soon:
         lines += ['', '## 📡 Radar']

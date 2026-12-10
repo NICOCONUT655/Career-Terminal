@@ -248,13 +248,15 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
             continue
         r = by_id.get(job_id)
         tracked.append([mine.get('semestre') or (r[SEMESTER] if r else semesters.UNKNOWN), mine['statut'],
+                        mine.get('etape_refus', '') if mine['statut'] == 'Refusé' else '',
                         r[DISPLAY] if r else mine.get('entreprise', ''), r[TITLE] if r else mine.get('poste') or '(offre)',
                         r[PLACE] if r else mine.get('lieu', ''), parse_date(mine.get('date_candidature')),
                         mine.get('prochaine_action', ''), link_cell(r) if r else (mine.get('url') or '')])
     tracked.sort(key=lambda t: (semesters.order(t[0]), decisions_module.STATUSES.index(t[1])
-                                if t[1] in decisions_module.STATUSES else 99, str(t[2])))
-    semester_rows = semesters.board([(t[0], t[1]) for t in tracked],
-                                    Counter(r[SEMESTER] for r in active if r[TIER] <= 2), today)
+                                if t[1] in decisions_module.STATUSES else 99, str(t[3])))
+    apps_info = [(t[0], t[1], t[2], t[6]) for t in tracked]
+    semester_rows = semesters.board(apps_info, Counter(r[SEMESTER] for r in active if r[TIER] <= 2), today)
+    blocking = semesters.blockers(apps_info, today)
 
     def short(r):
         return [r[STARS], r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[DEADLINE], link_cell(r)]
@@ -333,15 +335,27 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
         sem.set_tab_color('#7030A0')
         sem.hide_gridlines(2)
         sem.set_row(0, 34)
-        sem.merge_range(0, 0, 0, 12, 'SEMESTRES McGILL : où j’en suis', f['banner'])
-        sem.merge_range(1, 0, 1, 12, 'Chaque candidature est rangée dans le semestre qu’elle vise (détecté dans l’offre, '
+        sem.merge_range(0, 0, 0, 13, 'SEMESTRES McGILL : où j’en suis', f['banner'])
+        sem.merge_range(1, 0, 1, 13, 'Chaque candidature est rangée dans le semestre qu’elle vise (détecté dans l’offre, '
                                      'modifiable sur le site, onglet Mes candidatures). Tous les chiffres viennent de ton suivi.',
                         f['subtitle'])
         last = book.table(sem, 3, semesters.BOARD_COLUMNS, semester_rows,
-                          [13, 12, 10, 12, 11, 12, 10, 10, 8, 9, 10, 13, 95])
-        sem.merge_range(last + 2, 0, last + 2, 12, '📋 Mes candidatures par semestre', f['section'])
-        book.table(sem, last + 3, ['Semestre', 'Statut', 'Entreprise', 'Poste', 'Lieu', 'Candidature', 'Prochaine action', 'Lien'],
-                   tracked, link_cols=(7,), empty='Aucune candidature suivie : marque une offre ✓ sur le site ou ✅ Postulé ici.')
+                          [13, 12, 10, 12, 11, 12, 10, 10, 8, 9, 10, 16, 13, 95])
+        sem.merge_range(last + 2, 0, last + 2, 13, '🔎 Où ça bloque (toutes candidatures confondues)', f['section'])
+        b = blocking
+        last = book.table(sem, last + 3, ['Étape', 'Candidatures', 'Part des envoyées', 'Perdues à cette étape'],
+                          [[label, value, f'{round(100 * value / b["sent"])} %' if b['sent'] else '—', loss]
+                           for label, value, loss in [
+                               ('Envoyées', b['sent'], ''),
+                               ('Test ou entretien obtenu (CV passé)', b['reached_test'],
+                                f"{b['lost_cv']} (dont {b['silences']} silence(s) > {semesters.SILENCE_DAYS} j)"),
+                               ('Entretien obtenu', b['reached_interview'], b['lost_test']),
+                               ('Offre reçue', b['offers'], b['lost_interview'])]])
+        sem.merge_range(last + 1, 0, last + 1, 13, f"Diagnostic : {b['where']} — {b['advice']}", f['text'])
+        sem.merge_range(last + 3, 0, last + 3, 13, '📋 Mes candidatures par semestre', f['section'])
+        book.table(sem, last + 4, ['Semestre', 'Statut', 'Étape du refus', 'Entreprise', 'Poste', 'Lieu', 'Candidature',
+                                   'Prochaine action', 'Lien'],
+                   tracked, link_cols=(8,), empty='Aucune candidature suivie : marque une offre ✓ sur le site ou ✅ Postulé ici.')
 
         alerts = wb.add_worksheet('NON SUIVIES')
         alerts.set_tab_color(ORANGE)
@@ -461,4 +475,4 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
                   [30, 120])
         home.activate()
     return ({r[ID] for r in records}, [r[ID] for r in new], programmes, targets_list, records,
-            {'applied': applied, 'favourites': favourites, 'active': active, 'semesters': semester_rows})
+            {'applied': applied, 'favourites': favourites, 'active': active, 'semesters': semester_rows, 'blockers': blocking})

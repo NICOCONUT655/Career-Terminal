@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PATH = ROOT / 'decisions.csv'
-COLUMNS = ['id', 'entreprise', 'poste', 'lieu', 'url', 'favori', 'masque', 'statut', 'date_candidature', 'semestre',
+COLUMNS = ['id', 'entreprise', 'poste', 'lieu', 'url', 'favori', 'masque', 'statut', 'date_candidature', 'semestre', 'etape_refus',
            'prochaine_action', 'relance', 'contact', 'note', 'maj']
-EDITABLE = {'favori', 'masque', 'statut', 'date_candidature', 'semestre', 'prochaine_action', 'relance', 'contact', 'note'}
+EDITABLE = {'favori', 'masque', 'statut', 'date_candidature', 'semestre', 'etape_refus', 'prochaine_action', 'relance', 'contact', 'note'}
 INFO = {'entreprise', 'poste', 'lieu', 'url'}
 STATUSES = ['À postuler', 'Postulé', 'Online Assessment', 'HireVue', 'Entretien', 'Offre reçue', 'Refusé', 'Retiré']
 SUBMITTED = set(STATUSES) - {'À postuler'}
@@ -96,6 +96,10 @@ def apply(changes, path=PATH, today=None):
             from semesters import VALID
             if not VALID.fullmatch(str(values['semestre'])):
                 raise ValueError(f'Semestre invalide : {values["semestre"]}')
+        if values.get('etape_refus'):
+            from semesters import REFUSAL_STAGES
+            if values['etape_refus'] not in REFUSAL_STAGES:
+                raise ValueError(f'Étape de refus invalide : {values["etape_refus"]}')
         job_id, company = str(change.get('id') or '').strip(), str(change.get('entreprise') or '').strip()
         if not job_id and not company:
             raise ValueError('Action sans offre ni entreprise.')
