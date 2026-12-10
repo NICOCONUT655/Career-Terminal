@@ -12,7 +12,7 @@
 
 ## 2026-12-10 — mise en service cloud
 
-- Déploiement sans secret : branche privée `etat` (bases compressées, contrôle d’intégrité, refus de toute baisse du nombre d’offres canoniques), workflow quotidien avec un budget de collecte de 22 min.
+- Déploiement sans secret : branche `etat` (bases compressées, contrôle d’intégrité, refus de toute baisse du nombre d’offres canoniques), workflow quotidien avec un budget de collecte de 22 min.
 - Scan cloud de 200 employeurs automatiques (`coverage.csv`, 222 suivis) avec `safe_jobfeed.py` : imitation TLS, navigateur, curl, enrichissement, LLM et alertes amont désactivés. Goldman Sachs et BNP Paribas restent manuels.
 - Briefing quotidien sous forme de ticket GitHub notifié par e-mail : prioritaires, deadlines, radar, perspectives du dimanche. Aucun mot de passe Gmail requis.
 - Radar : ouvertures observées par programme et par cycle, projections sans limite d’année, veille quotidienne des pages officielles (robots.txt respecté) et estimations ajoutées au calendrier.
