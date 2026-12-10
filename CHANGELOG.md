@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 — V2 : site, boutons, suivi de candidatures
+
+- Site statique GitHub Pages (Dashboard, Opportunités, Mes candidatures, Favoris, Radar, Entreprises, Technique), mêmes données que l'Excel.
+- Boutons ✓ ☆ ✕ ↗ partout, annulation, sélection multiple ; enregistrement par ticket GitHub pré-rempli traité par un workflow réservé au propriétaire.
+- decisions.csv : nouveau format (favori, masqué, statut À postuler → Retiré, date, prochaine action, relance, contact, note), ancien format toujours lu.
+- Postes identiques chez un même employeur regroupés « ×N » à l'affichage, sans fusion (numéros officiels distincts conservés).
+- Fusion des doublons créés par un renommage d'employeur (redirections conservées).
+- Test de persistance : actions → rescan → régénération site + Excel.
+
 ## 2026-12-10 — tri, rapport lisible, 423 employeurs
 
 - Rapport Excel refondu : accueil avec tuiles et liens, colonnes Entreprise (icône de famille), Poste, Niveau, Lieu (ville unifiée et drapeau), Catégorie, Pertinence (étoiles) et lien « Ouvrir ↗ ». Les tableaux sont filtrables et les ID masqués. Les onglets techniques sont gris et placés en fin de classeur.

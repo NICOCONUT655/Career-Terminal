@@ -117,5 +117,63 @@ class TestTri(unittest.TestCase):
             self.assertIn('POSTULÉES', book.read('xl/workbook.xml').decode())
 
 
+    def test_site_actions_survive_rescan_and_regeneration(self):
+        """Scénario V2 : postulé, masqué, favori (+ favori ET postulé), rescan, régénération site + Excel."""
+        import apply_actions
+        import site_build
+        from offers import store_offers
+        from report import export
+        today = dt.date.today().isoformat()
+        cfg = json.loads((ROOT / 'config.json').read_text(encoding='utf-8'))
+        cfg = dict(cfg, companies=['Bank'], location_keywords=['London'], role_keywords=['trading'])
+        base = {'company': 'Bank', 'location': 'London', 'first_seen': today, 'last_seen': today}
+        scan = [dict(base, id=f'j{i}', title=f'{desk} Trading Intern', url=f'https://e.com/{i}')
+                for i, desk in enumerate(['Rates', 'FX', 'Credit', 'Equity'])]
+        db, store = self.tmp('.db'), self.tmp('.csv')
+        rows, redirects = store_offers(db, scan)
+        # 1-3 : actions envoyées depuis le site (corps du ticket GitHub pré-rempli)
+        body = 'texte\n```json\n' + json.dumps([
+            {'id': 'j0', 'entreprise': 'Bank', 'poste': 'Rates Trading Intern', 'set': {'statut': 'Postulé'}},
+            {'id': 'j1', 'set': {'masque': '1'}},
+            {'id': 'j2', 'set': {'favori': '1'}},
+            {'id': 'j0', 'set': {'favori': '1', 'note': 'OA reçu', 'relance': '2027-01-05'}}]) + '\n```\n' + apply_actions.MARKER
+        self.assertEqual(decisions.apply(apply_actions.parse(body), store), 4)
+        with self.assertRaises(ValueError):  # une demande malformée ne change rien
+            decisions.apply([{'id': 'j3', 'set': {'statut': 'Embauché'}}], store)
+        with self.assertRaises(ValueError):
+            decisions.apply([{'id': 'j3', 'set': {'url': 'https://evil'}}], store)
+        before = store.read_bytes()
+        # 4 : nouveau scan (mêmes offres revues le lendemain + une nouvelle)
+        later = (dt.date.today() + dt.timedelta(days=1)).isoformat()
+        rescan = [dict(r, last_seen=later, first_seen=later) for r in scan] + [
+            dict(base, id='j9', title='Commodities Trading Intern', url='https://e.com/9')]
+        rows, redirects = store_offers(db, rescan)
+        self.assertEqual(store.read_bytes(), before)  # le scanner n'écrit jamais le suivi
+        # 5 : régénération Excel + site
+        out = ROOT / f'site-{uuid4().hex}'
+        self.addCleanup(lambda: __import__('shutil').rmtree(out, ignore_errors=True))
+        result = export(rows, cfg, [], self.tmp('.xlsx'), set(), {}, redirects, {}, decisions_path=store)
+        records, mine = result[4], result[5]
+        site_build.write_data(out, records, [], {}, [], [], cfg)
+        site_build.write_suivi(out, store)
+        # 6 : tout est encore là, favori et statut coexistent, le masqué reste masqué, le nouveau est nouveau
+        self.assertEqual([r[0] for r in mine['applied']], ['j0'])
+        self.assertEqual(sorted(r[0] for r in mine['favourites']), ['j0', 'j2'])
+        self.assertNotIn('j1', [r[0] for r in mine['active']])
+        suivi = json.loads((out / 'suivi.json').read_text(encoding='utf-8'))['offers']
+        self.assertEqual((suivi['j0']['statut'], suivi['j0']['favori'], suivi['j0']['note']), ('Postulé', '1', 'OA reçu'))
+        self.assertEqual(suivi['j0']['date_candidature'], today)
+        self.assertEqual(suivi['j1']['masque'], '1')
+        data = json.loads((out / 'data.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(o[0] for o in data['offers']), ['j0', 'j1', 'j2', 'j3', 'j9'])
+        self.assertNotIn('token', (out / 'data.json').read_text(encoding='utf-8').lower())
+        # l'ancien format (une décision par ligne) est toujours lu
+        legacy = self.tmp('.csv')
+        legacy.write_text('id,entreprise,decision,date,poste\nj0,Bank,Postulé,2026-12-01,x\n,Other,Masquer entreprise,2026-12-01,\n',
+                          encoding='utf-8')
+        offers, companies = decisions.load(legacy)
+        self.assertEqual((offers['j0']['statut'], companies['Other']['masque']), ('Postulé', '1'))
+
+
 if __name__ == '__main__':
     unittest.main()

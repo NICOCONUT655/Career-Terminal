@@ -11,6 +11,8 @@ on:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: career-terminal-state
@@ -21,6 +23,8 @@ jobs:
     if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    environment:
+      name: github-pages
     steps:
       - uses: actions/checkout@v5
 
@@ -66,12 +70,24 @@ jobs:
           for f in Career_Terminal.xlsx Career_Terminal.ics briefing.json; do
             if [ -f "output/$f" ]; then cp "output/$f" etat/rapport/; fi
           done
+          if [ -d output/site ]; then rm -rf etat/site; cp -r output/site etat/site; fi
           cd etat
           git checkout -q --orphan etat-du-jour
           git add -A
           git -c user.name="career-terminal[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "État du $(date -u +%F)"
           git push -q --force origin HEAD:refs/heads/etat
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.rapport.outcome == 'success'
+        continue-on-error: true
+        with:
+          path: output/site
+
+      - name: Publier le site (GitHub Pages)
+        if: steps.rapport.outcome == 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
 
       - name: Instantané hebdomadaire (dimanche, 8 semaines conservées)
         if: github.event_name == 'schedule'

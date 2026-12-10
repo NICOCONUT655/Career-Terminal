@@ -261,6 +261,12 @@ def run():
     except PermissionError:
         print(f'Classeur indisponible : {dest}. Rapport de secours : {tmp}', file=sys.stderr)
         return 2
+    import site_build
+    site = OUT / 'site'
+    shown = site_build.write_data(site, records, coverage, targets, radar_auto, health, cfg)
+    site_build.write_suivi(site)
+    site_build.copy_assets(site)
+    print(f'Site : {site} ({shown} offres)')
     estimated = [{'company': r[0], 'programme': r[1], 'region': '', 'cycle': r[2], 'status': 'estimated',
                   'opening_date': None, 'deadline': None, 'window_start': r[5], 'window_end': r[6], 'source_url': r[8]}
                  for r in radar_auto if r[5]]
@@ -271,8 +277,9 @@ def run():
                'new_close': sum(1 for r in mine['active'] if r[16] and r[21] == 2),
                'new_open': sum(1 for r in mine['active'] if r[16] and r[21] == 3),
                'applied': len(mine['applied']),
-               'selection_deadlines': [[r[1], r[2], r[15], r[10].isoformat(), 'Postulé' if r[28] == 'Postulé' else 'Favori']
-                                       for r in sorted(mine['applied'] + mine['favourites'], key=lambda r: r[11] if r[11] is not None else 999)
+               'selection_deadlines': [[r[1], r[2], r[15], r[10].isoformat(), 'Postulé' if r[32].get('statut') else 'Favori']
+                                       for r in sorted({x[0]: x for x in mine['applied'] + mine['favourites']}.values(),
+                                                       key=lambda r: r[11] if r[11] is not None else 999)
                                        if r[11] is not None and 0 <= r[11] <= 21],
                'top_targets': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else '', r[4]] for r in matches[:25]],
                'failing_since': [[h[0], h[5], h[4][:120]] for h in health if len(h) > 5 and h[5]

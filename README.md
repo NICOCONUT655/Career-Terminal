@@ -93,3 +93,19 @@ Les tests couvrent la politique de collecte et les garde-fous, la planification 
 ## Crédits
 
 [Jobfeed](https://github.com/mcs0002/jobfeed), sous licence MIT, commit `743c86eecd9ee1f1cab31482451ee743be54ea58`. `vendor/jobfeed/` n’en reprend que la partie collecte (voir `PROVENANCE.txt`). Le module de candidature automatique et l’interface web ne sont pas inclus. Voir [ROADMAP.md](ROADMAP.md) et [CHANGELOG.md](CHANGELOG.md).
+
+## Le site (GitHub Pages)
+
+Adresse : `https://<compte>.github.io/Career-Terminal/` — mis à jour après chaque scan quotidien.
+
+Pages : **Dashboard** (à faire aujourd'hui), **Opportunités** (Cibles / Proches / Ouverts / Nouvelles / Découverte / VIE / Deadlines, recherche avec `/`),
+**Mes candidatures** (statut, date, prochaine action, relance, contact, note), **Favoris**, **Radar** (7 / 30 / 60 / 90 jours),
+**Entreprises** (liens carrière, nombre d'offres, état de surveillance) et **Technique** (santé des sources).
+
+Boutons sur chaque offre : ✓ Postulé · ☆ Favori · ✕ Masquer · ↗ Ouvrir. Sélection multiple par cases à cocher, « Annuler » (ou Ctrl+Z).
+Les clics s'appliquent tout de suite dans le navigateur. Pour les garder partout, clique sur **Enregistrer sur GitHub** puis « Create » :
+le ticket pré-rempli est lu par le workflow « Enregistrer mes actions » (uniquement pour les tickets ouverts par le propriétaire du dépôt),
+qui écrit `decisions.csv`, ferme le ticket et republie le site. Aucun jeton ni mot de passe dans le site.
+
+`decisions.csv` est la seule source de vérité du suivi : le scanner ne l'écrit jamais (il travaille sur la branche `etat`).
+Favori, masqué et statut de candidature coexistent. La colonne « Action » de l'Excel (trier.py) écrit dans le même fichier.

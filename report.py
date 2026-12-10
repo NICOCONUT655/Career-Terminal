@@ -16,13 +16,14 @@ CLOSED = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée'}
 # record fields
 (ID, COMPANY, TITLE, LOCATION, SCORE, ROLES, PLACES, CONTRACTS, POSTED, START, DEADLINE, DAYS, FIRST, LAST, STATUS, URL,
  NEW, CHECKED, MATCH, SOURCE, JOB_TYPE, TIER, WHY, TIER_LABEL, PLACE, COUNTRY, CATEGORY, DISPLAY, DECISION, STARS,
- PALIER, LEVEL) = range(32)
+ PALIER, LEVEL, FOLLOW) = range(33)
 
 
-def build_records(rows, cfg, previous, evidence, today, families=None, paliers=None, decided=None, hidden=None):
+def build_records(rows, cfg, previous, evidence, today, families=None, paliers=None, follow=None, hidden=None):
     from relevance import TIERS, assess
     from terminal import availability, parse_date, rank
-    families, paliers, decided, hidden = families or {}, paliers or {}, decided or {}, hidden or {}
+    from decisions import label
+    families, paliers, follow, hidden = families or {}, paliers or {}, follow or {}, hidden or set()
     records = []
     for r in rows:
         _, roles, places, contracts = rank(r, cfg)
@@ -42,7 +43,8 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
         if deadline and deadline < today and status not in CLOSED:
             status = 'Deadline passée'
         place, _, country = clean_location(r.get('location'), r.get('title'))
-        decision = decided.get(r['id'], ('', ''))[0] or ('Masquer entreprise' if r['company'] in hidden else '')
+        mine = follow.get(r['id'], {})
+        decision = label(mine) or ('Masquer entreprise' if r['company'] in hidden else '')
         records.append([r['id'], r['company'], r['title'], r.get('location'), relevance, ', '.join(roles),
                         ', '.join(places), ', '.join(contracts), parse_date(r.get('posted')),
                         parse_date(r.get('start_date')), deadline, (deadline - today).days if deadline else None,
@@ -51,8 +53,8 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
                         tier == 1, r.get('source') or 'Jobfeed', r.get('job_type'), tier, why,
                         TIERS[tier], place, country, category(r['title']),
                         f"{company_icon(families.get(r['company'], ''))} {r['company']}", decision, stars(relevance),
-                        int(paliers.get(r['company']) or 1), kind])
-    records.sort(key=lambda r: (r[DECISION] != 'Favori', r[TIER], -r[SCORE], not r[NEW],
+                        int(paliers.get(r['company']) or 1), kind, mine])
+    records.sort(key=lambda r: (not r[FOLLOW].get('favori'), r[TIER], -r[SCORE], not r[NEW],
                                 r[DAYS] if r[DAYS] is not None else 999, str(r[COMPANY]), str(r[TITLE])))
     return records
 
@@ -153,8 +155,9 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     from terminal import ROOT, company_catalog, parse_date
     page_watch, scan_state = page_watch or {}, scan_state or {}
     today = dt.date.today()
-    decided, hidden = decisions_module.read(decisions_path or decisions_module.PATH)
-    decided = {redirects.get(job_id, job_id): value for job_id, value in decided.items()}
+    follow, company_follow = decisions_module.load(decisions_path or decisions_module.PATH)
+    follow = {redirects.get(job_id, job_id): value for job_id, value in follow.items()}
+    hidden = {name for name, value in company_follow.items() if value.get('masque')}
     evidence = {}
     for job_id, (_, _, status, checked) in applications.items():
         canonical_id = redirects.get(job_id, job_id)
@@ -163,18 +166,19 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
             evidence[canonical_id] = (checked, 'Invérifiable' if checked == old_date and status != old_status else status)
     for job_id, (status, *_rest) in applications.items():
         canonical_id = redirects.get(job_id, job_id)
-        if status in {'Envoyée', 'Entretien', 'Offre', 'Refusée'} and canonical_id not in decided:
-            decided[canonical_id] = ('Postulé', '')
+        if status in {'Envoyée', 'Entretien', 'Offre', 'Refusée'} and not follow.get(canonical_id, {}).get('statut'):
+            follow.setdefault(canonical_id, {})['statut'] = 'Postulé'
     families = {c['entreprise']: c['famille'] for c in coverage}
     paliers = {c['entreprise']: c['palier'] for c in coverage}
-    records = build_records(rows, cfg, previous, evidence, today, families, paliers, decided, hidden)
+    records = build_records(rows, cfg, previous, evidence, today, families, paliers, follow, hidden)
     companies = set(cfg['companies'])
 
     def is_open(r):
         return r[STATUS].startswith('Présumée') or r[STATUS] == 'Ouverte confirmée'
 
     active = [r for r in records if r[COMPANY] in companies and is_open(r) and r[TIER] <= 3
-              and r[DECISION] in ('', 'Favori')]
+              and not r[FOLLOW].get('masque') and r[COMPANY] not in hidden
+              and r[FOLLOW].get('statut', '') in ('', 'À postuler')]
     core = [r for r in active if r[PALIER] < 3]
     targets_list = [r for r in core if r[TIER] == 1]
     close = [r for r in core if r[TIER] == 2]
@@ -184,11 +188,11 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     deadlines = sorted([r for r in active if r[DAYS] is not None and 0 <= r[DAYS] <= 30 and r[TIER] <= 2],
                        key=lambda r: r[DAYS])
     vie = [r for r in active if r[LEVEL] == 'VIE' or r[SOURCE] == 'business-france']
-    applied = sorted([r for r in records if r[DECISION] == 'Postulé'],
+    applied = sorted([r for r in records if r[FOLLOW].get('statut') in decisions_module.SUBMITTED],
                      key=lambda r: (r[DAYS] is None, r[DAYS] if r[DAYS] is not None else 0))
-    favourites = sorted([r for r in records if r[DECISION] == 'Favori' and is_open(r)],
+    favourites = sorted([r for r in records if r[FOLLOW].get('favori') and is_open(r)],
                         key=lambda r: (r[DAYS] is None, r[DAYS] if r[DAYS] is not None else 0, -r[SCORE]))
-    trash = [r for r in records if r[DECISION] in ('Poubelle', 'Masquer entreprise')]
+    trash = [r for r in records if r[FOLLOW].get('masque') or r[COMPANY] in hidden]
     closed = [r for r in records if r[STATUS] in CLOSED]
     unverified = [r for r in records if r[STATUS] in {'Invérifiable', 'À vérifier (ancienneté)'}]
     keys = [(text_key(r[COMPANY]), text_key(r[TITLE]), text_key(r[PLACE])) for r in records]

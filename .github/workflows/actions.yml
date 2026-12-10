@@ -1,0 +1,74 @@
+name: Enregistrer mes actions
+
+# Boutons du site -> ticket GitHub pré-rempli -> ce workflow écrit decisions.csv puis met le site à jour.
+# Seuls les tickets ouverts par le propriétaire du dépôt sont pris en compte. Aucun secret.
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: career-terminal-state
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: ${{ !github.event.repository.fork && (github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && contains(github.event.issue.body, 'career-terminal-actions'))) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Appliquer les actions (tous les tickets en attente)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python apply_actions.py apply
+
+      - name: Enregistrer decisions.csv
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- decisions.csv; then echo "Aucun changement."; exit 0; fi
+          git config user.name "career-terminal[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decisions.csv
+          git commit -q -m "Suivi mis à jour depuis le site"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+
+      - name: Fermer les tickets traités
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python apply_actions.py close
+
+      - name: Mettre le site à jour
+        id: site
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git fetch --depth 1 origin etat
+          mkdir -p output/site
+          git archive FETCH_HEAD site | tar -x -C output
+          python site_build.py assets
+          python site_build.py suivi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.site.outcome == 'success'
+        continue-on-error: true
+        with:
+          path: output/site
+
+      - uses: actions/deploy-pages@v5
+        if: steps.site.outcome == 'success'
+        continue-on-error: true
