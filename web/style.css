@@ -61,3 +61,4 @@ td input,td select,td textarea{width:100%;padding:3px 5px}td textarea{min-height
 .apply:hover{text-decoration:none;filter:brightness(1.1)}.apply .ok{color:#0a5c37}
 .apply.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
 .nolink{color:var(--orange);font-size:11px;margin-left:4px;white-space:nowrap}
+table.apps select{min-width:118px}

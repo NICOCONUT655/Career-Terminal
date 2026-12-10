@@ -33,3 +33,36 @@ DBS Bank, OCBC, UOB, HKEX, AIA, Grasshopper
 
 [Zones préférées — Suisse, France]
 Julius Baer, Swissquote, Murex
+
+[À visiter — Canada]
+Fiera Capital, National Bank of Canada, Laurentian Bank, Power Corporation, Mackenzie Investments, IG Wealth Management, Onex, iA Financial Group, Addenda Capital, Jarislowsky Fraser, Hydro-Québec, Investissement Québec, Letko Brosseau, Enbridge, TC Energy, Ninepoint Partners, Mawer Investment
+
+[À visiter — États-Unis]
+Mesirow, Calamos, Grosvenor Capital Management, Madison Dearborn, GTCR, Putnam Investments, Loomis Sayles, Baupost Group, PanAgora, Berkshire Partners, TA Associates, Liberty Mutual Investments, Cantor Fitzgerald, BTIG, SMBC, Oppenheimer
+
+[À visiter — Singapour]
+Dymon Asia, Maybank, SGX Group, Fullerton Fund Management, Nikko Asset Management, Olam, Wilmar, Phillip Securities
+
+[À visiter — Hong Kong]
+Hang Seng Bank, BOCHK, CLSA, CICC, Haitong International, HKMA, SFC Hong Kong, Mirae Asset, Hillhouse, PAG, Value Partners, Prudential
+
+[À visiter — Luxembourg]
+BIL, Spuerkeess, Banque de Luxembourg, Quintet Private Bank, LuxSE, FundRock, Carne Group, ESM European Stability Mechanism, Allfunds, Banque Raiffeisen
+
+[À visiter — Belgique]
+KBC, Belfius, National Bank of Belgium, Ageas, DPAM, Argenta, Sofina, Elia Group
+
+[À visiter — Suisse]
+EFG International, Mirabaud, UBP, Swiss National Bank, LGT, BKW, Zürcher Kantonalbank, Raiffeisen Schweiz, PostFinance, BCV, BCGE, Unigestion, GAM, Banque Syz, Pictet
+
+[À visiter — Pays-Bas]
+All Options, Saen Options, Nationale-Nederlanden, APG, MN, De Nederlandsche Bank, Essent
+
+[À visiter — Allemagne]
+DekaBank, M.M. Warburg, Aareal Bank
+
+[À visiter — Royaume-Uni]
+Legal & General, M&G, Jupiter, Ninety One, Santander UK, LCH
+
+[À visiter — France]
+AXA Investment Managers, Caisse des Dépôts, Ostrum Asset Management, Mirova, Ofi Invest, Banque de France, AMF, Sycomore AM, Lyxor, Idinvest

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — Semestres McGill, entreprises non suivies
+
+- Détection du semestre visé par chaque offre ; bilan par semestre (site, Excel, e-mail) ; semestre modifiable.
+- 112 employeurs des zones préférées sans flux automatique ajoutés avec leur site carrière vérifié ;
+  page « Non suivies » sur le site et onglet NON SUIVIES (ex-ALERTES OFFICIELLES) placé en tête de l'Excel.
+- Les offres des sites d'emploi publics apparaissent aussi dans l'Excel (onglet DÉCOUVERTE).
+
 ## 2026-12-10 — Plus de sources, zones préférées
 
 - 30 flux employeurs officiels ajoutés (Canada, Singapour, Hong Kong, Suisse, Chicago, Boston…) : OMERS, Desjardins, Sun Life,

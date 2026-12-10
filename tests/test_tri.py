@@ -166,6 +166,28 @@ class TestTri(unittest.TestCase):
         self.assertIn('site carrière', posting('Trader', {'career': 'https://x.com/careers', 'why': '⚠️ lien direct indisponible'}))
         self.assertEqual(posting('Trader', 'https://e.com/job/1'), '[Trader](https://e.com/job/1)')
 
+    def test_semesters(self):
+        import semesters as sm
+        today = dt.date(2026, 12, 10)
+        self.assertEqual(sm.guess('2027 Summer Analyst - Sales & Trading', today=today), 'Summer 2027')
+        self.assertEqual(sm.guess('Stage Été 2027 - Structuration', today=today), 'Summer 2027')
+        self.assertEqual(sm.guess('Fall 2027 Co-op Trading', today=today), 'Fall 2027')
+        self.assertEqual(sm.guess('Off-cycle intern', '2027-01-15', today=today), 'Winter 2027')
+        self.assertEqual(sm.guess('Summer Analyst Program', today=today), 'Summer 2027')
+        self.assertEqual(sm.guess('Off-Cycle Internship', today=today), sm.UNKNOWN)
+        rows = {r[0]: r for r in sm.board([('Summer 2027', 'Postulé')] * 12 + [('Summer 2027', 'Refusé'), ('Fall 2027', 'Entretien'),
+                                           ('Winter 2027', 'Offre reçue')], {'Summer 2027': 85}, today)}
+        self.assertEqual(list(rows)[:6], sm.TARGETS)
+        self.assertEqual(rows['Summer 2027'][3], 13)
+        self.assertTrue(rows['Summer 2027'][11].startswith('🔴'))
+        self.assertTrue(rows['Fall 2027'][11].startswith('🟡'))
+        self.assertTrue(rows['Winter 2027'][11].startswith('✅'))
+        path = self.tmp('.csv')
+        decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'statut': 'Postulé', 'semestre': 'Summer 2027'}}], path)
+        self.assertEqual(decisions.load(path)[0]['x1']['semestre'], 'Summer 2027')
+        with self.assertRaises(ValueError):
+            decisions.apply([{'id': 'x1', 'entreprise': 'A', 'set': {'semestre': 'Printemps'}}], path)
+
     def test_public_boards_never_duplicate_employer_postings(self):
         import public_boards as pb
         store = self.tmp('.json')

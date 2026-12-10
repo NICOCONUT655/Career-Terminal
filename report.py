@@ -10,13 +10,13 @@ from relevance import stars
 
 NAVY, GREEN, RED, ORANGE, GREY, LIGHT = '#17365D', '#1E7B5A', '#C0392B', '#D9822B', '#7F8C8D', '#F3F5F8'
 OFFER_COLUMNS = ['Action', 'Entreprise', 'Poste', 'Niveau', 'Lieu', 'Catégorie', 'Pertinence', 'Score', 'Deadline',
-                 'Jours', 'Nouveau', 'Publiée', 'Lien', 'Pourquoi', 'Statut', 'ID']
-OFFER_WIDTHS = [17, 30, 60, 12, 22, 19, 12, 7, 11, 7, 11, 11, 10, 55, 20, 14]
+                 'Jours', 'Nouveau', 'Publiée', 'Lien', 'Pourquoi', 'Statut', 'ID', 'Semestre']
+OFFER_WIDTHS = [17, 30, 60, 12, 22, 19, 12, 7, 11, 7, 11, 11, 10, 55, 20, 14, 13]
 CLOSED = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée', 'Lien expiré'}
 # record fields
 (ID, COMPANY, TITLE, LOCATION, SCORE, ROLES, PLACES, CONTRACTS, POSTED, START, DEADLINE, DAYS, FIRST, LAST, STATUS, URL,
  NEW, CHECKED, MATCH, SOURCE, JOB_TYPE, TIER, WHY, TIER_LABEL, PLACE, COUNTRY, CATEGORY, DISPLAY, DECISION, STARS,
- PALIER, LEVEL, FOLLOW, LINK, CAREER) = range(35)
+ PALIER, LEVEL, FOLLOW, LINK, CAREER, SEMESTER) = range(36)
 
 
 def build_records(rows, cfg, previous, evidence, today, families=None, paliers=None, follow=None, hidden=None,
@@ -25,6 +25,7 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
     from terminal import availability, parse_date, rank
     from decisions import label
     import links
+    import semesters
     families, paliers, follow, hidden = families or {}, paliers or {}, follow or {}, hidden or set()
     link_state, pages, careers = link_info or ({}, set(), {})
     records = []
@@ -61,7 +62,9 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
                         TIERS[tier], place, country, category(r['title']),
                         f"{company_icon(families.get(r['company'], ''))} {r['company']}", decision, stars(relevance),
                         int(paliers.get(r['company']) or (3 if str(r.get('source', '')).startswith('board:') else 1)),
-                        kind, mine, link, career])
+                        kind, mine, link, career,
+                        mine.get('semestre') or semesters.guess(r['title'], r.get('start_date'), kind,
+                                                                parse_date(r.get('posted')), today)])
     records.sort(key=lambda r: (not r[FOLLOW].get('favori'), r[TIER], -r[SCORE], not r[NEW],
                                 r[DAYS] if r[DAYS] is not None else 999, str(r[COMPANY]), str(r[TITLE])))
     return records
@@ -69,7 +72,8 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
 
 def offer_row(r):
     return [LABELS.get(r[DECISION], ''), r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[CATEGORY], r[STARS], r[SCORE],
-            r[DEADLINE], r[DAYS], '● NOUVEAU' if r[NEW] else '', r[POSTED], link_cell(r), r[WHY], r[STATUS], r[ID]]
+            r[DEADLINE], r[DAYS], '● NOUVEAU' if r[NEW] else '', r[POSTED], link_cell(r), r[WHY], r[STATUS], r[ID],
+            r[SEMESTER]]
 
 
 def link_cell(r):
@@ -210,7 +214,7 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     def is_open(r):
         return r[STATUS].startswith('Présumée') or r[STATUS] == 'Ouverte confirmée'
 
-    active = [r for r in records if r[COMPANY] in companies and is_open(r) and r[TIER] <= 3
+    active = [r for r in records if (r[COMPANY] in companies or str(r[SOURCE]).startswith('board:')) and is_open(r) and r[TIER] <= 3
               and not r[FOLLOW].get('masque') and r[COMPANY] not in hidden
               and r[FOLLOW].get('statut', '') in ('', 'À postuler')]
     core = [r for r in active if r[PALIER] < 3]
@@ -235,6 +239,22 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     failing = [h for h in health if h[2] in ('Erreur', 'Timeout', 'Non concluant')]
     programmes = read_radar(ROOT / 'radar.csv')
     radar_soon = [r for r in radar_auto if r[5] and -30 <= (r[5] - today).days <= 60]
+
+    import semesters
+    by_id = {r[ID]: r for r in records}
+    tracked = []  # every offer I follow with a status, even when it is no longer published
+    for job_id, mine in follow.items():
+        if not mine.get('statut'):
+            continue
+        r = by_id.get(job_id)
+        tracked.append([mine.get('semestre') or (r[SEMESTER] if r else semesters.UNKNOWN), mine['statut'],
+                        r[DISPLAY] if r else mine.get('entreprise', ''), r[TITLE] if r else mine.get('poste') or '(offre)',
+                        r[PLACE] if r else mine.get('lieu', ''), parse_date(mine.get('date_candidature')),
+                        mine.get('prochaine_action', ''), link_cell(r) if r else (mine.get('url') or '')])
+    tracked.sort(key=lambda t: (semesters.order(t[0]), decisions_module.STATUSES.index(t[1])
+                                if t[1] in decisions_module.STATUSES else 99, str(t[2])))
+    semester_rows = semesters.board([(t[0], t[1]) for t in tracked],
+                                    Counter(r[SEMESTER] for r in active if r[TIER] <= 2), today)
 
     def short(r):
         return [r[STARS], r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[DEADLINE], link_cell(r)]
@@ -308,6 +328,46 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
                 'Aucune candidature n’est envoyée automatiquement. Vérifie toujours l’offre sur la page officielle (« Ouvrir ↗ »).'], row + 1):
             home.merge_range(i, 1, i, 7, text, f['text'])
 
+        # ---------- SEMESTRES
+        sem = wb.add_worksheet('SEMESTRES')
+        sem.set_tab_color('#7030A0')
+        sem.hide_gridlines(2)
+        sem.set_row(0, 34)
+        sem.merge_range(0, 0, 0, 12, 'SEMESTRES McGILL : où j’en suis', f['banner'])
+        sem.merge_range(1, 0, 1, 12, 'Chaque candidature est rangée dans le semestre qu’elle vise (détecté dans l’offre, '
+                                     'modifiable sur le site, onglet Mes candidatures). Tous les chiffres viennent de ton suivi.',
+                        f['subtitle'])
+        last = book.table(sem, 3, semesters.BOARD_COLUMNS, semester_rows,
+                          [13, 12, 10, 12, 11, 12, 10, 10, 8, 9, 10, 13, 95])
+        sem.merge_range(last + 2, 0, last + 2, 12, '📋 Mes candidatures par semestre', f['section'])
+        book.table(sem, last + 3, ['Semestre', 'Statut', 'Entreprise', 'Poste', 'Lieu', 'Candidature', 'Prochaine action', 'Lien'],
+                   tracked, link_cols=(7,), empty='Aucune candidature suivie : marque une offre ✓ sur le site ou ✅ Postulé ici.')
+
+        alerts = wb.add_worksheet('NON SUIVIES')
+        alerts.set_tab_color(ORANGE)
+        notes_perso = {}
+        try:
+            import csv as csv_module
+            with (ROOT / 'entreprises_perso.csv').open(encoding='utf-8-sig', newline='') as stream:
+                notes_perso = {row['entreprise']: row.get('note', '') for row in csv_module.DictReader(stream)}
+        except OSError:
+            pass
+        broken = {h[0] for h in health if h[2] in ('Erreur', 'Timeout', 'Non concluant')}
+        alert_rows = {}
+        for row_cov in coverage:
+            if row_cov['mode'] == 'auto' and row_cov['entreprise'] not in broken:
+                continue
+            target = targets.get(row_cov['cible_jobfeed']) or targets.get(row_cov['entreprise']) or {}
+            why = (row_cov['raison'] if row_cov['mode'] != 'auto' else 'Collecte en panne au dernier passage.')
+            alert_rows.setdefault(row_cov['entreprise'], [row_cov['entreprise'], row_cov['famille'], why,
+                                                          row_cov.get('site') or target.get('career_url') or '',
+                                                          target.get('grad_scheme_url') or '',
+                                                          notes_perso.get(row_cov['entreprise'], '')])
+        alerts.write(0, 0, f'{len(alert_rows)} employeurs sans suivi automatique : va sur leur site carrière '
+                           '(et crée une alerte e-mail quand le site le propose).', f['section'])
+        book.table(alerts, 1, ['Entreprise', 'Zone / famille', 'Pourquoi pas de suivi', 'Site carrière', 'Page étudiants', 'Vérification'],
+                   sorted(alert_rows.values(), key=lambda a: (a[1], a[0])), [30, 30, 60, 12, 12, 60], link_cols=(3, 4))
+
         # ---------- feuilles de travail
         tip = 'Colonne Action : trie l’offre. Filtres et tris : flèches des en-têtes.'
         book.offers('CIBLES', targets_list, RED, 'Aucune cible pour le moment', tip)
@@ -343,19 +403,6 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
                    [[r[3], r[0], r[1], r[2], r[4], r[5], r[6], r[7], r[8]] for r in radar_auto],
                    [20, 26, 18, 8, 14, 14, 12, 70, 10], link_cols=(8,), empty='Le radar se remplit au fil des ouvertures observées')
 
-        alerts = wb.add_worksheet('ALERTES OFFICIELLES')
-        alerts.set_tab_color(ORANGE)
-        alert_rows = {}
-        for row_cov in coverage:
-            if row_cov['mode'] == 'auto':
-                continue
-            target = targets.get(row_cov['cible_jobfeed']) or targets.get(row_cov['entreprise']) or {}
-            alert_rows[row_cov['entreprise']] = [row_cov['entreprise'], row_cov['famille'], row_cov['raison'],
-                                                 row_cov.get('site') or target.get('career_url') or '',
-                                                 target.get('grad_scheme_url') or '']
-        alerts.write(0, 0, 'Employeurs non collectés automatiquement : crée une alerte e-mail sur leur site carrière.', f['section'])
-        book.table(alerts, 1, ['Entreprise', 'Famille', 'Raison', 'Site carrière', 'Page étudiants'],
-                   list(alert_rows.values()), [30, 34, 70, 12, 12], link_cols=(3, 4))
 
         book.offers('TOUTES', active, GREY, note=tip)
 
@@ -414,4 +461,4 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
                   [30, 120])
         home.activate()
     return ({r[ID] for r in records}, [r[ID] for r in new], programmes, targets_list, records,
-            {'applied': applied, 'favourites': favourites, 'active': active})
+            {'applied': applied, 'favourites': favourites, 'active': active, 'semesters': semester_rows})

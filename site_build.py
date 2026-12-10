@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import decisions
+import semesters
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / 'web'
@@ -26,15 +27,15 @@ def _date(value):
 
 def offer_payload(r):
     from report import (CATEGORY, COMPANY, COUNTRY, DAYS, DEADLINE, LEVEL, NEW, PALIER, PLACE, POSTED, SCORE, STATUS,
-                        TIER, TITLE, URL, WHY, ID, FIRST, DISPLAY, LINK, CAREER)
+                        TIER, TITLE, URL, WHY, ID, FIRST, DISPLAY, LINK, CAREER, SEMESTER)
     icon = r[DISPLAY].split(' ', 1)[0] if ' ' in r[DISPLAY] else ''
     return [r[ID], r[COMPANY], r[TITLE], r[LEVEL], r[PLACE], r[COUNTRY], r[CATEGORY], r[TIER], r[SCORE],
             _date(r[DEADLINE]), r[DAYS], 1 if r[NEW] else 0, _date(r[POSTED]), r[URL], r[WHY], r[STATUS], r[PALIER],
-            _date(r[FIRST]), icon, r[LINK], r[CAREER]]
+            _date(r[FIRST]), icon, r[LINK], r[CAREER], r[SEMESTER]]
 
 
 OFFER_FIELDS = ['id', 'company', 'title', 'level', 'place', 'country', 'category', 'tier', 'score', 'deadline', 'days',
-                'new', 'posted', 'url', 'why', 'status', 'palier', 'first_seen', 'icon', 'link', 'career']
+                'new', 'posted', 'url', 'why', 'status', 'palier', 'first_seen', 'icon', 'link', 'career', 'semester']
 
 
 def write_data(out, records, coverage, targets, radar_auto, health, cfg, summary=None):
@@ -75,6 +76,7 @@ def write_data(out, records, coverage, targets, radar_auto, health, cfg, summary
     link_stats['pertinentes_vérifiées'] = sum(1 for r in useful if r[LINK] == links.VERIFIED)
     data = {'meta': {'links': link_stats, 'generated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                      'graduation': cfg.get('graduation_year'), 'statuses': decisions.STATUSES,
+                     'semesters': semesters.TARGETS, 'semester_extra': [semesters.FULL_TIME, semesters.UNKNOWN],
                      'fields': OFFER_FIELDS, 'repo': os.environ.get('GITHUB_REPOSITORY', '')},
             'offers': [offer_payload(r) for r in shown],
             'companies': companies,

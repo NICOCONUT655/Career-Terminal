@@ -127,3 +127,14 @@ Aucun lien n'est inventé. Indicateur : page Technique du site.
 - **Sites d'emploi publics** (`public_boards.py`) : Bundesagentur für Arbeit (Allemagne) et MyCareersFuture (Singapour),
   API publiques gratuites, recherches finance / débutants. Les cabinets de recrutement sont écartés, et une offre déjà
   publiée par l'employeur (même entreprise, intitulé proche, même ville) n'est jamais ajoutée en double.
+
+## Semestres McGill et entreprises non suivies
+
+- **Semestres** (`semesters.py`) : chaque offre est rangée dans Fall / Winter / Summer + année (saison ou mois dans le titre,
+  date de début ; « Class of 2028 » est ignoré car c'est l'année de diplôme). Sinon « Temps plein » ou « À préciser ».
+  Le semestre d'une candidature se corrige sur le site (colonne « Semestre »). Page **Semestres** du site, onglet
+  **SEMESTRES** de l'Excel et section « Mes semestres » de l'e-mail : envoyées, tests, entretiens, offres, taux de réponse,
+  état (✅ couvert / 🟡 en cours / 🔴 à couvrir) et conseil, calculés uniquement à partir de ton suivi.
+- **Non suivies** : page Entreprises → « 🧭 Non suivies : à visiter toi-même » et onglet **NON SUIVIES** de l'Excel, avec
+  le site carrière officiel (vérifié en ligne le 2026-12-10, sinon le site officiel de l'entreprise).
+- L'Excel est régénéré chaque matin dans le cloud (lien « 📊 Rapport Excel » de l'e-mail), avec les mêmes données que le site.

@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PATH = ROOT / 'decisions.csv'
-COLUMNS = ['id', 'entreprise', 'poste', 'lieu', 'url', 'favori', 'masque', 'statut', 'date_candidature',
+COLUMNS = ['id', 'entreprise', 'poste', 'lieu', 'url', 'favori', 'masque', 'statut', 'date_candidature', 'semestre',
            'prochaine_action', 'relance', 'contact', 'note', 'maj']
-EDITABLE = {'favori', 'masque', 'statut', 'date_candidature', 'prochaine_action', 'relance', 'contact', 'note'}
+EDITABLE = {'favori', 'masque', 'statut', 'date_candidature', 'semestre', 'prochaine_action', 'relance', 'contact', 'note'}
 INFO = {'entreprise', 'poste', 'lieu', 'url'}
 STATUSES = ['À postuler', 'Postulé', 'Online Assessment', 'HireVue', 'Entretien', 'Offre reçue', 'Refusé', 'Retiré']
 SUBMITTED = set(STATUSES) - {'À postuler'}
@@ -92,6 +92,10 @@ def apply(changes, path=PATH, today=None):
         for field in ('date_candidature', 'relance'):
             if values.get(field) and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', values[field]):
                 raise ValueError(f'Date invalide : {values[field]}')
+        if values.get('semestre'):
+            from semesters import VALID
+            if not VALID.fullmatch(str(values['semestre'])):
+                raise ValueError(f'Semestre invalide : {values["semestre"]}')
         job_id, company = str(change.get('id') or '').strip(), str(change.get('entreprise') or '').strip()
         if not job_id and not company:
             raise ValueError('Action sans offre ni entreprise.')

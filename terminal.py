@@ -335,6 +335,7 @@ def run():
                'health': Counter(row[2] for row in health),
                'radar_changes': [[e.get('company'), e.get('programme'), url] for url, e in page_watch.items()
                                  if e.get('changed') == dt.date.today().isoformat()],
+               'semesters': mine.get('semesters', []),
                'radar_soon': [[r[0], r[1], r[2], r[3], r[5].isoformat()] for r in radar_auto
                               if r[5] and 0 <= (r[5] - dt.date.today()).days <= 30]}
     summary_tmp = OUT / 'briefing.tmp.json'

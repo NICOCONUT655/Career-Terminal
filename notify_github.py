@@ -66,6 +66,11 @@ def build(summary, day, links):
     if deadlines:
         lines += ['', f"## ⏳ Deadlines dans les 14 jours ({len(deadlines)})"]
         lines += [f"- {d} — **{c}** — {posting(t, u)}" for c, t, u, d in deadlines[:10]]
+    terms = [t for t in summary.get('semesters', []) if t[0][-4:].isdigit() and not t[11].startswith('⚫')]
+    if terms:
+        lines += ['', '## 🎓 Mes semestres']
+        lines += [f"- {t[11].split(' ')[0]} **{t[0]}** : {t[3]} candidature(s) envoyée(s), {t[6]} entretien(s), {t[7]} offre(s) · "
+                  f"{t[1]} offre(s) 🔴🟠 ouverte(s)" for t in terms]
     changes, soon = summary.get('radar_changes', []), summary.get('radar_soon', [])
     if changes or soon:
         lines += ['', '## 📡 Radar']
@@ -82,7 +87,7 @@ def build(summary, day, links):
         lines += ['', '_Pense à mettre à jour ton suivi sur le site (onglet Mes candidatures)._']
     health = summary.get('health', {})
     lines += ['', f"Collecte : {health.get('Collecte terminee', 0)} OK · {health.get('Erreur', 0)} en erreur · "
-                  f"{health.get('Veille manuelle', 0)} en veille manuelle (onglet ALERTES OFFICIELLES).",
+                  f"{health.get('Veille manuelle', 0)} sans suivi automatique (onglet NON SUIVIES, page Entreprises du site).",
               '', (f"🖥️ [Site]({links['site']}) · " if links.get('site') else '') + f"📊 [Rapport Excel]({links['report']}) · 🗓️ [Calendrier]({links['ics']}) · [Exécution]({links['run']})",
               '', '_Aucune candidature n’est envoyée automatiquement. Vérifiez chaque offre sur la page officielle._']
     return title, '\n'.join(lines)[:MAX_BODY]

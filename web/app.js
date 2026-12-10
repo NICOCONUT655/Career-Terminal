@@ -9,7 +9,7 @@ const PENDING_KEY = 'career-terminal-pending-v1';
 const TIER = {1: ['🔴', 'Cible', 't1'], 2: ['🟠', 'Proche', 't2'], 3: ['🟢', 'Ouvert', 't3'], 4: ['⚪', 'Hors cible', 't4']};
 const CONF = {'Ouverture observée': ['Observé', 'elevee'], 'Estimation': ['Moyenne', 'moyenne'], 'Indicatif (1 cycle)': ['Indicatif', 'indicatif']};
 let DATA, SUIVI, OFFERS = [], BY_ID = {}, pending = {}, selected = new Set(), undoStack = [];
-const ui = {opp: 'cibles', q: '', level: '', country: '', category: '', limit: 150, trash: false,
+const ui = {opp: 'cibles', q: '', level: '', country: '', category: '', semester: '', limit: 150, trash: false,
             coQ: '', coFam: '', coMode: '', radarH: 60};
 
 /* ---------- state ---------- */
@@ -37,6 +37,7 @@ function act(ids, values, label) {
     const o = BY_ID[id];
     const info = o ? {entreprise: o.company, poste: o.title, lieu: o.place, url: o.url} : {};
     if (values.statut && values.statut !== '' && !follow(id).date_candidature && values.statut !== 'À postuler') values = Object.assign({date_candidature: today}, values);
+    if (values.statut && !follow(id).semestre && o && o.semester && o.semester !== 'À préciser') values = Object.assign({semestre: o.semester}, values);
     return change('o', id, values, info);
   });
   undoStack.push(snapshot); storePending(); render(); toast(label + (ids.length > 1 ? ` (${ids.length})` : ''));
@@ -185,11 +186,11 @@ function viewOpportunites() {
   let list = OFFERS.filter(o => test(o) && (ui.trash ? isHidden(o) : visible(o)) && !CLOSED.includes(o.status));
   const q = ui.q.toLowerCase();
   if (q) list = list.filter(o => (o.company + ' ' + o.title + ' ' + o.place + ' ' + o.category).toLowerCase().includes(q));
-  for (const k of ['level', 'country', 'category']) if (ui[k]) list = list.filter(o => o[k] === ui[k]);
+  for (const k of ['level', 'country', 'category', 'semester']) if (ui[k]) list = list.filter(o => o[k] === ui[k]);
   if (ui.opp === 'deadlines') list.sort((a, b) => a.days - b.days);
   const opts = (k, label) => `<select data-f="${k}"><option value="">${label}</option>${[...new Set(OFFERS.map(o => o[k]).filter(Boolean))].sort().map(v => `<option ${ui[k] === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
   return `<div class="chips">${Object.entries(OPP).map(([k, [l, t]]) => `<span class="chip ${ui.opp === k ? 'on' : ''}" data-opp="${k}">${l} <small>${OFFERS.filter(o => t(o) && visible(o)).length}</small></span>`).join('')}</div>
-    <div class="filters"><input type="search" id="q" placeholder="Rechercher entreprise, poste, ville… ( / )" value="${esc(ui.q)}">${opts('level', 'Niveau')}${opts('country', 'Pays')}${opts('category', 'Catégorie')}
+    <div class="filters"><input type="search" id="q" placeholder="Rechercher entreprise, poste, ville… ( / )" value="${esc(ui.q)}">${opts('level', 'Niveau')}${opts('country', 'Pays')}${opts('category', 'Catégorie')}${semSelect('data-f="semester"', ui.semester, 'Semestre')}
       <label class="muted"><input type="checkbox" id="trash" ${ui.trash ? 'checked' : ''}> Corbeille</label><span class="muted">${list.length} offre(s)</span></div>
     <div id="bulk" class="bulk hidden"></div>${offerRows(list)}`;
 }
@@ -205,6 +206,7 @@ function viewDashboard() {
   return `<div class="tiles">${tile(newTop.length, '🆕 Nouvelles cibles', 'red', 'opportunites/nouvelles')}${tile(open.filter(o => o.tier === 1 && o.palier < 3).length, '🔴 Cibles ouvertes', 'red', 'opportunites/cibles')}
     ${tile(soon.length, '⏳ Deadlines ≤ 14 j', 'orange', 'opportunites/deadlines')}${tile(todo.length, '📝 À postuler', 'gold', 'candidatures')}
     ${tile(running.length, '✅ Candidatures en cours', 'green', 'candidatures')}${tile(relances.length, '🔔 Relances ≤ 3 j', 'gold', 'candidatures')}${tile(radar.length, '📡 Ouvertures ≤ 30 j', '', 'radar')}</div>
+    <h2>Mes semestres <small><a href="#semestres">bilan complet →</a></small></h2><div class="tiles">${semTiles(semBoard().filter(b => DATA.meta.semesters.includes(b.label) && !b.state.startsWith('⚫')))}</div>
     <h2>À faire aujourd’hui <small>nouvelles cibles, puis deadlines</small></h2>${offerRows(newTop.slice(0, 12), {showWhy: false})}
     <h2>Deadlines imminentes</h2>${offerRows(soon.slice(0, 12), {showWhy: false})}
     <div class="grid2"><div><h2>Mes candidatures à faire / relancer</h2>${appTable(todo.concat(relances).slice(0, 12), true)}</div>
@@ -217,14 +219,14 @@ function trackedOffers() {
     const f = follow(id), o = BY_ID[id], info = (pending['o:' + id] || {}).info || {};
     return {id, f, o, company: o?.company || f.entreprise || info.entreprise || '', title: o?.title || f.poste || info.poste || '(offre)',
             place: o?.place || f.lieu || info.lieu || '', url: o ? o.url : (f.url || info.url || ''), link: o?.link || 'direct',
-            career: o?.career || '', deadline: o?.deadline || ''};
+            career: o?.career || '', deadline: o?.deadline || '', sem: f.semestre || o?.semester || 'À préciser'};
   }).filter(a => a.f.statut);
 }
 function appTable(list, compact = false) {
   if (!list.length) return '<p class="muted">Rien pour l’instant. Marque une offre ✓ ou choisis le statut « À postuler ».</p>';
   const sel = a => `<select data-k="statut"><option value="">—</option>${DATA.meta.statuses.map(s => `<option ${a.f.statut === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
-  return `<table class="apps"><thead><tr><th>Statut</th><th>Entreprise</th><th>Poste</th>${compact ? '' : '<th>Lieu</th>'}<th>Candidature</th><th>Prochaine action</th><th>Relance</th>${compact ? '' : '<th>Contact</th><th>Note</th>'}<th>Deadline</th><th></th></tr></thead><tbody>
-    ${list.map(a => `<tr data-id="${esc(a.id)}"><td>${sel(a)}</td><td class="co">${esc(a.company)}</td><td>${esc(a.title)}</td>${compact ? '' : `<td>${esc(a.place)}</td>`}
+  return `<table class="apps"><thead><tr><th>Statut</th><th>Semestre</th><th>Entreprise</th><th>Poste</th>${compact ? '' : '<th>Lieu</th>'}<th>Candidature</th><th>Prochaine action</th><th>Relance</th>${compact ? '' : '<th>Contact</th><th>Note</th>'}<th>Deadline</th><th></th></tr></thead><tbody>
+    ${list.map(a => `<tr data-id="${esc(a.id)}"><td>${sel(a)}</td><td>${semSelect('data-k="semestre"', a.sem)}</td><td class="co">${esc(a.company)}</td><td>${esc(a.title)}</td>${compact ? '' : `<td>${esc(a.place)}</td>`}
       <td><input type="date" data-k="date_candidature" value="${esc(a.f.date_candidature || '')}"></td><td><input data-k="prochaine_action" value="${esc(a.f.prochaine_action || '')}" placeholder="ex. OA à faire"></td>
       <td><input type="date" data-k="relance" value="${esc(a.f.relance || '')}"></td>${compact ? '' : `<td><input data-k="contact" value="${esc(a.f.contact || '')}"></td><td><textarea data-k="note">${esc(a.f.note || '')}</textarea></td>`}
       <td>${a.deadline ? esc(a.deadline) : ''}</td><td class="acts">${applyLink(a)}</td></tr>`).join('')}</tbody></table>`;
@@ -240,6 +242,59 @@ function viewCandidatures() {
   const apps = trackedOffers().sort((a, b) => (DATA.meta.statuses.indexOf(a.f.statut) - DATA.meta.statuses.indexOf(b.f.statut)) || (b.f.date_candidature || '').localeCompare(a.f.date_candidature || ''));
   const counts = DATA.meta.statuses.map(s => `<span class="chip">${esc(s)} <small>${apps.filter(a => a.f.statut === s).length}</small></span>`).join('');
   return `<div class="chips">${counts}</div>${appTable(apps)}<p class="muted">L’historique reste ici même quand l’offre est fermée. Les champs s’enregistrent avec la barre du bas.</p>`;
+}
+/* ---------- semesters (McGill: Fall = Sept–Dec, Winter = Jan–Apr, Summer = May–Aug) ---------- */
+const SEM_ORDER = s => { const t = DATA.meta.semesters.indexOf(s); if (t >= 0) return t; const m = /^(Winter|Summer|Fall) (\d{4})$/.exec(s || '');
+  return m ? 100 + (+m[2]) * 3 + ['Winter', 'Summer', 'Fall'].indexOf(m[1]) : s === 'Temps plein' ? 9e4 : 9e5; };
+function semSelect(attr, value, empty = '') {
+  const all = [...new Set([...DATA.meta.semesters, ...OFFERS.map(o => o.semester), ...DATA.meta.semester_extra, value].filter(Boolean))].sort((a, b) => SEM_ORDER(a) - SEM_ORDER(b));
+  return `<select ${attr}>${empty ? `<option value="">${esc(empty)}</option>` : ''}${all.map(s => `<option ${s === value ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
+}
+function semStart(s) { const m = /^(Winter|Summer|Fall) (\d{4})$/.exec(s); return m ? `${m[2]}-${{Winter: '01', Summer: '05', Fall: '09'}[m[1]]}-01` : null; }
+function semBoard() { // same rules as semesters.board() in Python: only my own numbers, nothing estimated
+  const apps = trackedOffers();
+  const open = {}; OFFERS.filter(o => visible(o) && o.tier <= 2 && !CLOSED.includes(o.status)).forEach(o => open[o.semester] = (open[o.semester] || 0) + 1);
+  const labels = [...new Set([...DATA.meta.semesters, ...apps.map(a => a.sem)])].sort((a, b) => SEM_ORDER(a) - SEM_ORDER(b));
+  return labels.map(label => {
+    const st = apps.filter(a => a.sem === label).map(a => a.f.statut), n = s => st.filter(x => x === s).length;
+    const todo = n('À postuler'), sent = st.length - todo, tests = n('Online Assessment') + n('HireVue'), itw = n('Entretien'), offers = n('Offre reçue'),
+          refused = n('Refusé'), withdrawn = n('Retiré'), base = sent - withdrawn, rate = base > 0 ? Math.round(100 * (tests + itw + offers + refused) / base) : null;
+    const start = semStart(label), started = start && start <= today, opened = open[label] || 0;
+    const months = start ? (+start.slice(0, 4) - +today.slice(0, 4)) * 12 + (+start.slice(5, 7)) - (+today.slice(5, 7)) : 0;
+    let state, advice;
+    if (offers) [state, advice] = ['✅ Couvert', 'Offre reçue : ce semestre est couvert.'];
+    else if (label === 'Temps plein') [state, advice] = ['—', 'Postes à temps plein (graduate / analyst) : pour après le diplôme, hors semestres de stage.'];
+    else if (label === 'À préciser') [state, advice] = ['❔', 'Semestre non détecté : choisis-le dans la colonne « Semestre » ci-dessous.'];
+    else if (started) [state, advice] = ['⚫ Commencé', 'Ce semestre a déjà commencé.'];
+    else if (tests || itw) [state, advice] = ['🟡 En cours', itw ? `${itw} entretien(s) en cours : prépare-les à fond.` : `${tests} test(s) en ligne : fais-les vite, ils ont souvent un délai.`];
+    else {
+      state = '🔴 À couvrir';
+      if (!sent && opened) advice = `Aucune candidature envoyée alors que ${opened} offre(s) 🔴🟠 sont ouvertes : commence par les deadlines.`;
+      else if (!sent) advice = months > 6 ? `Encore très peu d’offres publiées, normal à ${months} mois du début : surveille le Radar.` : 'Aucune offre 🔴🟠 ouverte pour l’instant : élargis aux 🟢 et au Radar.';
+      else if (sent < 10) advice = `${sent} candidature(s) seulement : volume encore faible pour en tirer une conclusion, continue.`;
+      else if (rate !== null && rate < 15) advice = `${rate} % de réponses sur ${sent} candidatures : beaucoup de silences. Revois CV / lettre, postule dans les premiers jours après publication et privilégie les 🔴.`;
+      else advice = `${rate} % de réponses sur ${sent} candidatures : continue au même rythme.`;
+    }
+    if (todo && !offers && !started) advice += ` ${todo} offre(s) « À postuler » en attente.`;
+    return {label, opened, todo, sent, waiting: n('Postulé'), tests, itw, offers, refused, withdrawn, rate, state, advice, apps: apps.filter(a => a.sem === label)};
+  });
+}
+function semTiles(list) {
+  return list.map(b => `<div class="tile ${b.state.startsWith('✅') ? 'green' : b.state.startsWith('🟡') ? 'gold' : b.state.startsWith('⚫') ? '' : 'red'}" data-sem="${esc(b.label)}" title="${esc(b.advice)}">
+      <b>${b.state.split(' ')[0]} ${esc(b.label)}</b><span>${b.sent} envoyée(s) · ${b.itw} entretien(s) · ${b.offers} offre(s)<br>${b.opened} offre(s) 🔴🟠 ouvertes</span></div>`).join('');
+}
+function viewSemestres() {
+  const board = semBoard(), targets = board.filter(b => DATA.meta.semesters.includes(b.label));
+  const total = board.reduce((t, b) => t + b.sent, 0);
+  const cards = semTiles(targets);
+  const rows = board.map(b => `<tr><td class="co">${esc(b.label)}</td><td>${b.opened ? `<a href="#opportunites/toutes" data-semgo="${esc(b.label)}">${b.opened}</a>` : 0}</td><td>${b.todo}</td><td><b>${b.sent}</b></td><td>${b.waiting}</td><td>${b.tests}</td><td>${b.itw}</td><td>${b.offers}</td><td>${b.refused}</td><td>${b.withdrawn}</td>
+      <td>${b.rate === null ? '—' : b.rate + ' %'}</td><td>${esc(b.state)}</td><td class="why">${esc(b.advice)}</td></tr>`).join('');
+  const lists = board.filter(b => b.apps.length).map(b => `<h2>${esc(b.label)} <small>${b.apps.length}</small></h2>${appTable(b.apps.sort((x, y) => DATA.meta.statuses.indexOf(x.f.statut) - DATA.meta.statuses.indexOf(y.f.statut)), true)}`).join('');
+  return `<p class="muted">Calendrier McGill : Fall = septembre–décembre · Winter = janvier–avril · Summer = mai–août. Chaque candidature est rangée dans le semestre visé par l’offre (détecté automatiquement, modifiable dans la colonne « Semestre »). ${total} candidature(s) envoyée(s) au total.</p>
+    <div class="tiles">${cards}</div>
+    <h2>Bilan par semestre <small>tes chiffres, rien d’estimé</small></h2>
+    <table><thead><tr><th>Semestre</th><th>Offres 🔴🟠</th><th>À postuler</th><th>Envoyées</th><th>Sans réponse</th><th>Tests</th><th>Entretiens</th><th>Offres reçues</th><th>Refus</th><th>Retirées</th><th>Réponses</th><th>État</th><th>Conseil</th></tr></thead><tbody>${rows}</tbody></table>
+    ${lists || '<p class="muted">Aucune candidature suivie : marque une offre ✓ dans Opportunités.</p>'}`;
 }
 function viewFavoris() {
   const offers = OFFERS.filter(o => follow(o.id).favori);
@@ -272,7 +327,7 @@ function pageLinks(c, short) {
   return items.filter(([u]) => u).map(([u, l]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join('');
 }
 function health(c) {
-  if (c.mode !== 'auto') return 'Contrôle manuel (alerte officielle)';
+  if (c.mode !== 'auto') return '🧭 Non suivie : à visiter';
   return {'Collecte terminee': '✅ Surveillée', 'Erreur': '⚠️ Indisponible', 'Timeout': '⏱ Reportée', 'En attente': '… En attente'}[c.health] || c.health || '… En attente';
 }
 function bindCompanies(root) {
@@ -287,7 +342,11 @@ function viewEntreprises() {
   let list = DATA.companies.filter(c => (!q || c.name.toLowerCase().includes(q)) && (!ui.coFam || c.family === ui.coFam) && (!ui.coMode || health(c) === ui.coMode));
   list.sort((a, b) => b.match - a.match || b.open - a.open || a.name.localeCompare(b.name));
   const fams = [...new Set(DATA.companies.map(c => c.family))].sort(), modes = [...new Set(DATA.companies.map(health))].sort();
-  return `<div class="filters"><input type="search" id="coq" placeholder="Rechercher une entreprise" value="${esc(ui.coQ)}">
+  const visit = DATA.companies.filter(c => c.mode !== 'auto').length, broken = DATA.companies.filter(c => health(c) === '⚠️ Indisponible').length;
+  const chip = (mode, label, n) => `<span class="chip ${ui.coMode === mode ? 'on' : ''}" data-comode="${esc(mode)}">${label} <small>${n}</small></span>`;
+  return `<div class="chips">${chip('', 'Toutes', DATA.companies.length)}${chip('🧭 Non suivie : à visiter', '🧭 Non suivies : à visiter toi-même', visit)}${chip('⚠️ Indisponible', '⚠️ Suivi en panne', broken)}${chip('✅ Surveillée', '✅ Suivies automatiquement', DATA.companies.filter(c => health(c) === '✅ Surveillée').length)}</div>
+    ${ui.coMode === '🧭 Non suivie : à visiter' ? '<p class="muted">Ces employeurs ne publient pas de flux lisible automatiquement (ou l’interdisent). Ouvre leur site carrière, et crée une alerte e-mail quand le site le propose.</p>' : ''}
+    <div class="filters"><input type="search" id="coq" placeholder="Rechercher une entreprise" value="${esc(ui.coQ)}">
     <select id="cofam"><option value="">Catégorie</option>${fams.map(f => `<option ${ui.coFam === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
     <select id="comode"><option value="">Statut</option>${modes.map(f => `<option ${ui.coMode === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
     <span class="muted">${list.length} entreprise(s) sur ${DATA.companies.length}</span></div>${companyTable(list)}`;
@@ -333,10 +392,13 @@ function render() {
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('active', a.dataset.view === (view === 'entreprise' ? 'entreprises' : view)));
   const main = $('#main'), y = scrollY;
   const views = {dashboard: viewDashboard, opportunites: viewOpportunites, candidatures: viewCandidatures, favoris: viewFavoris,
-                 radar: viewRadar, entreprises: viewEntreprises, entreprise: () => viewEntreprise(arg), technique: viewTechnique};
+                 radar: viewRadar, semestres: viewSemestres, entreprises: viewEntreprises, entreprise: () => viewEntreprise(arg), technique: viewTechnique};
   main.innerHTML = (views[view] || viewDashboard)();
   bindOffers(main); bindApps(main); bindCompanies(main); renderBulk();
   main.querySelectorAll('[data-opp]').forEach(c => c.onclick = () => { location.hash = 'opportunites/' + c.dataset.opp; ui.limit = 150; });
+  main.querySelectorAll('[data-comode]').forEach(c => c.onclick = () => { ui.coMode = c.dataset.comode; render(); });
+  main.querySelectorAll('[data-semgo]').forEach(a => a.onclick = () => { ui.semester = a.dataset.semgo; ui.opp = 'toutes'; });
+  main.querySelectorAll('.tile[data-sem]').forEach(t => t.onclick = () => { ui.semester = t.dataset.sem; ui.opp = 'toutes'; location.hash = 'opportunites/toutes'; });
   main.querySelectorAll('[data-h]').forEach(c => c.onclick = () => { ui.radarH = +c.dataset.h; render(); });
   main.querySelectorAll('[data-f]').forEach(s => s.onchange = () => { ui[s.dataset.f] = s.value; ui.limit = 150; render(); });
   const bindInput = (sel, key) => { const el = $(sel); if (el) el.oninput = () => { ui[key] = el.value; ui.limit = 150; clearTimeout(el._t); el._t = setTimeout(() => { render(); const n = $(sel); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); }; };
