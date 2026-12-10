@@ -107,6 +107,37 @@ def display_names(coverage):
     return {row['cible_jobfeed']: row['entreprise'] for row in coverage if row['cible_jobfeed']}
 
 
+def link_candidates(rows, cfg, redirects):
+    """Offers worth a link check, most useful first: followed ones, then 🔴, 🟠, 🟢 still open, newest first."""
+    import decisions
+    from relevance import assess
+    followed = {redirects.get(k, k) for k in decisions.load()[0]}
+    today = dt.date.today()
+    ranked = []
+    for r in rows:
+        if r['id'] in followed:
+            ranked.append((0, r))
+            continue
+        if not availability(r, today).startswith('Présumée'):
+            continue
+        _, roles, places, _ = rank(r, cfg)
+        tier = assess(r, cfg, roles, places)[0]
+        if tier <= 3:
+            ranked.append((tier, r))
+    ranked.sort(key=lambda item: str(item[1].get('first_seen') or ''), reverse=True)  # newest first
+    ranked.sort(key=lambda item: item[0])  # stable: followed, then 🔴, 🟠, 🟢
+    return [(r['id'], r.get('url'), r.get('title')) for _, r in ranked]
+
+
+def mail_link(r):
+    """Direct posting URL for the e-mail, or the career site with the reason (records from report.build_records)."""
+    from report import CAREER, LINK, URL
+    import links
+    if r[URL] and r[LINK] != links.EXPIRED:
+        return r[URL]
+    return {'career': r[CAREER], 'why': '⛔ lien expiré' if r[LINK] == links.EXPIRED else '⚠️ lien direct indisponible'}
+
+
 def collection_health(companies, coverage, scan_state, legacy_log):
     """One row per employer. Several boards of one employer: the least favourable result wins."""
     legacy = {row[0]: row for row in scan_health(companies, legacy_log)}
@@ -205,6 +236,8 @@ def run():
     p.add_argument('--db', type=Path, default=DB)
     p.add_argument('--sans-controle', action='store_true', help='Utiliser config.json sans importer les données personnelles')
     p.add_argument('--output', type=Path, default=OUT / 'Career_Terminal.xlsx')
+    p.add_argument('--verifier-liens', type=int, default=0, metavar='N',
+                   help='Vérifier en ligne jusqu’à N liens d’offres pertinentes avant le rapport (cloud)')
     args = p.parse_args()
     if args.action == 'scan' and args.db != DB:
         p.error('--db est reserve a export')
@@ -246,6 +279,11 @@ def run():
     rows, redirects = store_offers(registry, raw_rows)
     duplicates = duplicate_groups(rows)
     print(f'{len(raw_rows)} lignes source, {len(rows)} offres canoniques, {len(duplicates)} doublon(s).', flush=True)
+    if args.verifier_liens:
+        import links
+        checked, counts = links.verify(link_candidates(rows, cfg, redirects), budget=args.verifier_liens,
+                                       known_pages=links.known_pages(targets, coverage))
+        print(f'Liens vérifiés : {checked} ({counts})', flush=True)
     radar_auto = projections(observed_openings(rows), dt.date.today())
     page_watch = load_state(STATE / 'radar_watch.json')
     previous=set(json.loads(SEEN.read_text())) if SEEN.exists() else None
@@ -273,18 +311,18 @@ def run():
     calendar_snapshot(OUT / 'Career_Terminal.ics', programmes + estimated, matches, dt.date.today())
     summary = {'sha256': hashlib.sha256(dest.read_bytes()).hexdigest(), 'new_ids': new_ids,
                'new_matches': [r[0] for r in matches if r[16]], 'matches': len(matches), 'offers': len(rows),
-               'new_match_rows': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else '', r[4]] for r in matches if r[16]],
+               'new_match_rows': [[r[1], r[2], r[3], mail_link(r), r[10].isoformat() if r[10] else '', r[4]] for r in matches if r[16]],
                'new_close': sum(1 for r in mine['active'] if r[16] and r[21] == 2),
                'new_open': sum(1 for r in mine['active'] if r[16] and r[21] == 3),
                'applied': len(mine['applied']),
-               'selection_deadlines': [[r[1], r[2], r[15], r[10].isoformat(), 'Postulé' if r[32].get('statut') else 'Favori']
+               'selection_deadlines': [[r[1], r[2], mail_link(r), r[10].isoformat(), 'Postulé' if r[32].get('statut') else 'Favori']
                                        for r in sorted({x[0]: x for x in mine['applied'] + mine['favourites']}.values(),
                                                        key=lambda r: r[11] if r[11] is not None else 999)
                                        if r[11] is not None and 0 <= r[11] <= 21],
-               'top_targets': [[r[1], r[2], r[3], r[15], r[10].isoformat() if r[10] else '', r[4]] for r in matches[:25]],
+               'top_targets': [[r[1], r[2], r[3], mail_link(r), r[10].isoformat() if r[10] else '', r[4]] for r in matches[:25]],
                'failing_since': [[h[0], h[5], h[4][:120]] for h in health if len(h) > 5 and h[5]
                                  and (dt.date.today() - dt.date.fromisoformat(h[5])).days >= 3],
-               'deadline_rows': [[r[1], r[2], r[15], r[10].isoformat()] for r in sorted(matches, key=lambda r: r[11] if r[11] is not None else 999)
+               'deadline_rows': [[r[1], r[2], mail_link(r), r[10].isoformat()] for r in sorted(matches, key=lambda r: r[11] if r[11] is not None else 999)
                                  if r[11] is not None and 0 <= r[11] <= 14],
                'new_by_company': Counter(r[1] for r in records_new(new_ids, rows)),
                'duplicates': len(duplicates),

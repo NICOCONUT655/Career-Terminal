@@ -57,3 +57,7 @@ tr.applied td{background:rgba(63,179,127,.08)}tr.hiddenrow td{opacity:.45;text-d
 .c-moyenne{background:rgba(217,130,43,.25);color:var(--orange)}.c-indicatif{background:#2a3347;color:var(--muted)}
 td input,td select,td textarea{width:100%;padding:3px 5px}td textarea{min-height:28px;resize:vertical}
 .kbd{font:11px monospace;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.apply{display:inline-block;background:var(--accent);color:#1a1200;font-weight:700;font-size:12px;padding:3px 9px;border-radius:4px;margin-left:4px;white-space:nowrap}
+.apply:hover{text-decoration:none;filter:brightness(1.1)}.apply .ok{color:#0a5c37}
+.apply.ghost{background:transparent;color:var(--blue);border:1px solid var(--line)}
+.nolink{color:var(--orange);font-size:11px;margin-left:4px;white-space:nowrap}

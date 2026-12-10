@@ -109,3 +109,13 @@ qui écrit `decisions.csv`, ferme le ticket et republie le site. Aucun jeton ni 
 
 `decisions.csv` est la seule source de vérité du suivi : le scanner ne l'écrit jamais (il travaille sur la branche `etat`).
 Favori, masqué et statut de candidature coexistent. La colonne « Action » de l'Excel (trier.py) écrit dans le même fichier.
+
+## Liens vers les offres
+
+Chaque offre a un bouton **Postuler ↗** qui ouvre l'annonce officielle exacte dans un nouvel onglet (✓ = lien vérifié).
+`links.py` reconstruit le lien officiel quand l'ATS publie un format public (SmartRecruiters, Workday myworkdaysite),
+répare les adresses cassées par un titre « (w/m/d) », et repère les liens génériques (page carrière, liste de postes).
+Après chaque scan, le cloud vérifie jusqu'à 1 500 liens (offres suivies, puis 🔴, 🟠, 🟢 ; revérifiés tous les 3 jours) :
+404/410 ou renvoi vers une page générique = « Lien expiré » (l'offre sort des opportunités) ; 403/429/5xx = rien de prouvé.
+Sans lien direct, le site, l'Excel et l'e-mail affichent « Lien direct indisponible » et un bouton **Site carrière**.
+Aucun lien n'est inventé. Indicateur : page Technique du site.

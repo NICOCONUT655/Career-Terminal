@@ -12,18 +12,21 @@ NAVY, GREEN, RED, ORANGE, GREY, LIGHT = '#17365D', '#1E7B5A', '#C0392B', '#D9822
 OFFER_COLUMNS = ['Action', 'Entreprise', 'Poste', 'Niveau', 'Lieu', 'Catégorie', 'Pertinence', 'Score', 'Deadline',
                  'Jours', 'Nouveau', 'Publiée', 'Lien', 'Pourquoi', 'Statut', 'ID']
 OFFER_WIDTHS = [17, 30, 60, 12, 22, 19, 12, 7, 11, 7, 11, 11, 10, 55, 20, 14]
-CLOSED = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée'}
+CLOSED = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée', 'Lien expiré'}
 # record fields
 (ID, COMPANY, TITLE, LOCATION, SCORE, ROLES, PLACES, CONTRACTS, POSTED, START, DEADLINE, DAYS, FIRST, LAST, STATUS, URL,
  NEW, CHECKED, MATCH, SOURCE, JOB_TYPE, TIER, WHY, TIER_LABEL, PLACE, COUNTRY, CATEGORY, DISPLAY, DECISION, STARS,
- PALIER, LEVEL, FOLLOW) = range(33)
+ PALIER, LEVEL, FOLLOW, LINK, CAREER) = range(35)
 
 
-def build_records(rows, cfg, previous, evidence, today, families=None, paliers=None, follow=None, hidden=None):
+def build_records(rows, cfg, previous, evidence, today, families=None, paliers=None, follow=None, hidden=None,
+                  link_info=None):
     from relevance import TIERS, assess
     from terminal import availability, parse_date, rank
     from decisions import label
+    import links
     families, paliers, follow, hidden = families or {}, paliers or {}, follow or {}, hidden or set()
+    link_state, pages, careers = link_info or ({}, set(), {})
     records = []
     for r in rows:
         _, roles, places, contracts = rank(r, cfg)
@@ -42,18 +45,22 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
         deadline = parse_date(r.get('deadline'))
         if deadline and deadline < today and status not in CLOSED:
             status = 'Deadline passée'
+        link, url = links.status(r['id'], r.get('url'), link_state, pages)
+        if link == links.EXPIRED and status not in CLOSED:
+            status = 'Lien expiré'
+        career = careers.get(r['company']) or links.origin(r.get('url'))
         place, _, country = clean_location(r.get('location'), r.get('title'))
         mine = follow.get(r['id'], {})
         decision = label(mine) or ('Masquer entreprise' if r['company'] in hidden else '')
         records.append([r['id'], r['company'], r['title'], r.get('location'), relevance, ', '.join(roles),
                         ', '.join(places), ', '.join(contracts), parse_date(r.get('posted')),
                         parse_date(r.get('start_date')), deadline, (deadline - today).days if deadline else None,
-                        parse_date(r.get('first_seen')), last_seen, status, r.get('url'),
+                        parse_date(r.get('first_seen')), last_seen, status, url,
                         r.get('id') not in previous if previous is not None else False, parse_date(checked),
                         tier == 1, r.get('source') or 'Jobfeed', r.get('job_type'), tier, why,
                         TIERS[tier], place, country, category(r['title']),
                         f"{company_icon(families.get(r['company'], ''))} {r['company']}", decision, stars(relevance),
-                        int(paliers.get(r['company']) or 1), kind, mine])
+                        int(paliers.get(r['company']) or 1), kind, mine, link, career])
     records.sort(key=lambda r: (not r[FOLLOW].get('favori'), r[TIER], -r[SCORE], not r[NEW],
                                 r[DAYS] if r[DAYS] is not None else 999, str(r[COMPANY]), str(r[TITLE])))
     return records
@@ -61,7 +68,16 @@ def build_records(rows, cfg, previous, evidence, today, families=None, paliers=N
 
 def offer_row(r):
     return [LABELS.get(r[DECISION], ''), r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[CATEGORY], r[STARS], r[SCORE],
-            r[DEADLINE], r[DAYS], '● NOUVEAU' if r[NEW] else '', r[POSTED], r[URL], r[WHY], r[STATUS], r[ID]]
+            r[DEADLINE], r[DAYS], '● NOUVEAU' if r[NEW] else '', r[POSTED], link_cell(r), r[WHY], r[STATUS], r[ID]]
+
+
+def link_cell(r):
+    """(url, text) for the « Lien » column: the posting itself, or the career site with the reason."""
+    import links
+    if r[URL] and r[LINK] != links.EXPIRED:
+        return r[URL], 'Postuler ↗ ✅' if r[LINK] == links.VERIFIED else 'Postuler ↗'
+    text = '⛔ Expiré · site carrière' if r[LINK] == links.EXPIRED else '⚠️ Indisponible · site carrière'
+    return (r[CAREER], text) if r[CAREER] else ('', 'Lien direct indisponible')
 
 
 class Book:
@@ -103,7 +119,16 @@ class Book:
                 cell = left + j
                 if value is None or value == '':
                     continue
-                if j in link_cols and isinstance(value, str) and value.startswith(('http://', 'https://')):
+                if isinstance(value, tuple):
+                    value, text = value
+                    if not value.startswith(('http://', 'https://')):
+                        ws.write_string(i, cell, text)
+                        continue
+                    try:
+                        ws.write_url(i, cell, value, self.f['link'], text)
+                    except ValueError:
+                        ws.write_string(i, cell, value[:255])
+                elif j in link_cols and isinstance(value, str) and value.startswith(('http://', 'https://')):
                     try:
                         ws.write_url(i, cell, value, self.f['link'], 'Ouvrir ↗')
                     except ValueError:
@@ -148,7 +173,7 @@ class Book:
 
 
 def export(rows, cfg, health, path, previous, applications, redirects, targets, radar_auto=(), page_watch=None,
-           duplicates=(), coverage=(), scan_state=None, decisions_path=None):
+           duplicates=(), coverage=(), scan_state=None, decisions_path=None, link_path=None):
     import xlsxwriter
     import decisions as decisions_module
     from radar import COLUMNS as RADAR_COLUMNS, read_radar
@@ -170,7 +195,15 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
             follow.setdefault(canonical_id, {})['statut'] = 'Postulé'
     families = {c['entreprise']: c['famille'] for c in coverage}
     paliers = {c['entreprise']: c['palier'] for c in coverage}
-    records = build_records(rows, cfg, previous, evidence, today, families, paliers, follow, hidden)
+    import links
+    link_state = links.load(link_path) if link_path else links.load()
+    pages = links.known_pages(targets, coverage)
+    careers = {}
+    for row_cov in coverage:
+        target = targets.get(row_cov.get('cible_jobfeed')) or targets.get(row_cov['entreprise']) or {}
+        careers.setdefault(row_cov['entreprise'], links.career_links(row_cov['entreprise'], target, row_cov)['career'])
+    records = build_records(rows, cfg, previous, evidence, today, families, paliers, follow, hidden,
+                            (link_state, pages, careers))
     companies = set(cfg['companies'])
 
     def is_open(r):
@@ -203,7 +236,7 @@ def export(rows, cfg, health, path, previous, applications, redirects, targets, 
     radar_soon = [r for r in radar_auto if r[5] and -30 <= (r[5] - today).days <= 60]
 
     def short(r):
-        return [r[STARS], r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[DEADLINE], r[URL]]
+        return [r[STARS], r[DISPLAY], r[TITLE], r[LEVEL], r[PLACE], r[DEADLINE], link_cell(r)]
 
     with xlsxwriter.Workbook(str(path), {'strings_to_formulas': False, 'strings_to_urls': False, 'in_memory': True}) as wb:
         book = Book(wb)

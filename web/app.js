@@ -99,6 +99,16 @@ function dl(o) {
   const d = Math.round((new Date(o.deadline) - new Date(today)) / 864e5);
   return `<span class="dl ${d <= 7 ? 'soon' : d <= 14 ? 'near' : ''}">${o.deadline.slice(8, 10)}/${o.deadline.slice(5, 7)} · J-${d}</span>`;
 }
+const CLOSED = ['Fermée confirmée', 'Deadline passée', 'Retirée selon Jobfeed', 'Lien expiré'];
+function applyLink(o) { // exact posting in a new tab, or an explicit « unavailable » + the official career site
+  const url = o.url || '', career = o.career || '';
+  if (url && o.link !== 'expiré') {
+    const ok = o.link === 'vérifié';
+    return `<a class="apply" href="${esc(url)}" target="_blank" rel="noopener" title="${ok ? 'Lien direct vérifié' : 'Lien direct vers l’annonce officielle'}">Postuler ↗${ok ? ' <span class="ok">✓</span>' : ''}</a>`;
+  }
+  const why = o.link === 'expiré' ? 'Lien expiré' : 'Lien direct indisponible';
+  return `<span class="nolink">${why}</span>${career ? `<a class="apply ghost" href="${esc(career)}" target="_blank" rel="noopener">Site carrière ↗</a>` : ''}`;
+}
 function groups(list) { // same employer + title + place = one line « ×N » (distinct official postings, never merged)
   const map = new Map();
   for (const o of list) { const k = [o.company, o.title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), o.place].join('|'); if (!map.has(k)) map.set(k, []); map.get(k).push(o); }
@@ -122,7 +132,7 @@ function offerRows(list, {group = true, showWhy = true} = {}) {
         <button class="act ok ${submitted(st) ? 'on' : ''}" data-a="ok" title="Postulé">✓</button>
         <button class="act fav ${f.favori ? 'on' : ''}" data-a="fav" title="Favori">☆</button>
         <button class="act x ${hid ? 'on' : ''}" data-a="x" title="Masquer / pas intéressé">✕</button>
-        <a class="act" href="${esc(o.url)}" target="_blank" rel="noopener" title="Ouvrir l’offre">↗</a></td></tr>`;
+        ${applyLink(o)}</td></tr>`;
   }).join('');
   const more = gs.length > shown.length ? `<button class="more" data-more>Afficher plus (${gs.length - shown.length} restantes)</button>` : '';
   return `<table class="offers"><thead><tr><th><input type="checkbox" class="selall"></th><th></th><th>Entreprise</th><th>Poste</th><th>Niveau</th><th>Lieu</th><th>Catégorie</th><th>Pertinence</th><th>Deadline</th><th></th></tr></thead>
@@ -172,7 +182,7 @@ const OPP = {
 };
 function viewOpportunites() {
   const [, test] = OPP[ui.opp];
-  let list = OFFERS.filter(o => test(o) && (ui.trash ? isHidden(o) : visible(o)) && !['Fermée confirmée', 'Deadline passée', 'Retirée selon Jobfeed'].includes(o.status));
+  let list = OFFERS.filter(o => test(o) && (ui.trash ? isHidden(o) : visible(o)) && !CLOSED.includes(o.status));
   const q = ui.q.toLowerCase();
   if (q) list = list.filter(o => (o.company + ' ' + o.title + ' ' + o.place + ' ' + o.category).toLowerCase().includes(q));
   for (const k of ['level', 'country', 'category']) if (ui[k]) list = list.filter(o => o[k] === ui[k]);
@@ -206,7 +216,8 @@ function trackedOffers() {
   return [...ids].map(id => {
     const f = follow(id), o = BY_ID[id], info = (pending['o:' + id] || {}).info || {};
     return {id, f, o, company: o?.company || f.entreprise || info.entreprise || '', title: o?.title || f.poste || info.poste || '(offre)',
-            place: o?.place || f.lieu || info.lieu || '', url: o?.url || f.url || info.url || '', deadline: o?.deadline || ''};
+            place: o?.place || f.lieu || info.lieu || '', url: o ? o.url : (f.url || info.url || ''), link: o?.link || 'direct',
+            career: o?.career || '', deadline: o?.deadline || ''};
   }).filter(a => a.f.statut);
 }
 function appTable(list, compact = false) {
@@ -216,7 +227,7 @@ function appTable(list, compact = false) {
     ${list.map(a => `<tr data-id="${esc(a.id)}"><td>${sel(a)}</td><td class="co">${esc(a.company)}</td><td>${esc(a.title)}</td>${compact ? '' : `<td>${esc(a.place)}</td>`}
       <td><input type="date" data-k="date_candidature" value="${esc(a.f.date_candidature || '')}"></td><td><input data-k="prochaine_action" value="${esc(a.f.prochaine_action || '')}" placeholder="ex. OA à faire"></td>
       <td><input type="date" data-k="relance" value="${esc(a.f.relance || '')}"></td>${compact ? '' : `<td><input data-k="contact" value="${esc(a.f.contact || '')}"></td><td><textarea data-k="note">${esc(a.f.note || '')}</textarea></td>`}
-      <td>${a.deadline ? esc(a.deadline) : ''}</td><td class="acts">${a.url ? `<a class="act" href="${esc(a.url)}" target="_blank" rel="noopener">↗</a>` : ''}</td></tr>`).join('')}</tbody></table>`;
+      <td>${a.deadline ? esc(a.deadline) : ''}</td><td class="acts">${applyLink(a)}</td></tr>`).join('')}</tbody></table>`;
 }
 function bindApps(root) {
   root.querySelectorAll('table.apps tr[data-id]').forEach(tr => tr.querySelectorAll('[data-k]').forEach(el => el.onchange = () => {
@@ -252,8 +263,13 @@ function companyTable(list) {
   return `<table><thead><tr><th>Entreprise</th><th>Catégorie</th><th>Offres</th><th>Pour moi</th><th>Mes candidatures</th><th>Surveillance</th><th>Liens</th><th></th></tr></thead><tbody>
     ${list.map(c => { const cf = companyFollow(c.name); return `<tr class="${cf.masque ? 'hiddenrow' : ''}"><td class="co"><a href="#entreprise/${encodeURIComponent(c.name)}">${esc(c.name)}</a></td><td class="muted">${esc(c.family)}</td>
       <td>${c.open}</td><td>${c.match}</td><td>${mine[c.name] || ''}</td><td>${esc(health(c))}</td>
-      <td class="links">${c.career ? `<a href="${esc(c.career)}" target="_blank" rel="noopener">Carrières</a>` : ''}${c.students ? `<a href="${esc(c.students)}" target="_blank" rel="noopener">Étudiants</a>` : ''}</td>
+      <td class="links">${pageLinks(c, true)}</td>
       <td class="acts"><button class="act fav ${cf.favori ? 'on' : ''}" data-co="${esc(c.name)}" data-a="fav" title="Entreprise favorite">☆</button><button class="act x ${cf.masque ? 'on' : ''}" data-co="${esc(c.name)}" data-a="x" title="Masquer l’entreprise">✕</button></td></tr>`; }).join('')}</tbody></table>`;
+}
+function pageLinks(c, short) {
+  const items = [[c.career, short ? 'Carrières' : 'Site carrière ↗'], [c.students, short ? 'Étudiants' : 'Stages & étudiants ↗'],
+                 [c.graduate, short ? 'Graduate' : 'Graduate programmes ↗']];
+  return items.filter(([u]) => u).map(([u, l]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join('');
 }
 function health(c) {
   if (c.mode !== 'auto') return 'Contrôle manuel (alerte officielle)';
@@ -278,10 +294,10 @@ function viewEntreprises() {
 }
 function viewEntreprise(name) {
   const c = DATA.companies.find(x => x.name === name) || {name, family: '', career: '', students: '', mode: '', open: 0, match: 0};
-  const offers = OFFERS.filter(o => o.company === name && !['Fermée confirmée', 'Deadline passée'].includes(o.status));
+  const offers = OFFERS.filter(o => o.company === name && !CLOSED.includes(o.status));
   const radar = DATA.radar.filter(r => r[1] === name);
   return `<p><a href="#entreprises">← Toutes les entreprises</a></p><div class="card"><h2 style="margin-top:0">${esc(name)} <small>${esc(c.family)}</small></h2>
-    <p class="links">${c.career ? `<a href="${esc(c.career)}" target="_blank" rel="noopener">Site carrière ↗</a>` : ''}${c.students ? `<a href="${esc(c.students)}" target="_blank" rel="noopener">Students &amp; Graduates ↗</a>` : ''}</p>
+    <p class="links">${pageLinks(c, false) || '<span class="muted">Aucune page carrière connue.</span>'}</p>
     <p class="muted">Surveillance : ${esc(health(c))}${c.checked ? ' · dernière vérification ' + esc(c.checked) : ''}${c.detail && c.health !== 'Collecte terminee' ? ' · ' + esc(c.detail) : ''} · ${c.open} offre(s) suivie(s), ${c.match} pour toi</p>
     ${companyTable([c]).replace(/<thead>.*?<\/thead>/s, '')}</div>
     <h2>Offres</h2>${offerRows(offers)}${radar.length ? '<h2>Radar</h2>' + radarTable(radar) : ''}`;
@@ -292,8 +308,22 @@ function viewTechnique() {
   const count = s => DATA.health.filter(h => h[2] === s).length;
   return `<div class="tiles"><div class="tile green"><b>${count('Collecte terminee')}</b><span>Sources fonctionnelles</span></div><div class="tile red"><b>${count('Erreur')}</b><span>Temporairement indisponibles</span></div>
     <div class="tile orange"><b>${count('Timeout')}</b><span>Reportées (temps écoulé)</span></div><div class="tile"><b>${count('Veille manuelle')}</b><span>Contrôle manuel</span></div></div>
+    ${linkTiles()}
     <p class="muted">Une source en erreur ne ferme jamais ses offres : elles restent « présumées ouvertes » jusqu’à la prochaine collecte réussie.</p>
     <table><thead><tr><th>Entreprise</th><th>Résultat</th><th>Dernière tentative</th><th>En panne depuis</th><th>Détail</th></tr></thead><tbody>${rows.map(h => `<tr><td class="co">${esc(h[0])}</td><td>${esc(h[2])}</td><td class="muted">${esc(h[1])}</td><td>${esc(h[3])}</td><td class="why">${esc(h[4])}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function linkTiles() {
+  const L = DATA.meta.links; if (!L) return '';
+  const pct = (n, d) => d ? Math.round(100 * n / d) + ' %' : '—';
+  const direct = L['vérifié'] + L.direct;
+  return `<h2>Liens vers les offres <small>offres ouvertes</small></h2><div class="tiles">
+    <div class="tile green"><b>${pct(L['vérifié'], L.total)}</b><span>Lien direct vérifié (${L['vérifié']} / ${L.total})</span></div>
+    <div class="tile green"><b>${pct(L['pertinentes_vérifiées'], L.pertinentes)}</b><span>Vérifiés parmi 🔴🟠 (${L['pertinentes_vérifiées']} / ${L.pertinentes})</span></div>
+    <div class="tile"><b>${pct(direct, L.total)}</b><span>Lien direct (vérifié ou non)</span></div>
+    <div class="tile orange"><b>${L.indisponible}</b><span>Lien direct indisponible</span></div>
+    <div class="tile red"><b>${L['expirées']}</b><span>Liens expirés (offres retirées)</span></div></div>
+    <p class="muted">Vérifié = la page officielle de l’annonce répond et correspond à son identifiant ou à son titre. Les offres pertinentes sont revérifiées tous les 3 jours.</p>`;
 }
 
 /* ---------- router ---------- */

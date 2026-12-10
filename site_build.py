@@ -26,22 +26,23 @@ def _date(value):
 
 def offer_payload(r):
     from report import (CATEGORY, COMPANY, COUNTRY, DAYS, DEADLINE, LEVEL, NEW, PALIER, PLACE, POSTED, SCORE, STATUS,
-                        TIER, TITLE, URL, WHY, ID, FIRST, DISPLAY)
+                        TIER, TITLE, URL, WHY, ID, FIRST, DISPLAY, LINK, CAREER)
     icon = r[DISPLAY].split(' ', 1)[0] if ' ' in r[DISPLAY] else ''
     return [r[ID], r[COMPANY], r[TITLE], r[LEVEL], r[PLACE], r[COUNTRY], r[CATEGORY], r[TIER], r[SCORE],
             _date(r[DEADLINE]), r[DAYS], 1 if r[NEW] else 0, _date(r[POSTED]), r[URL], r[WHY], r[STATUS], r[PALIER],
-            _date(r[FIRST]), icon]
+            _date(r[FIRST]), icon, r[LINK], r[CAREER]]
 
 
 OFFER_FIELDS = ['id', 'company', 'title', 'level', 'place', 'country', 'category', 'tier', 'score', 'deadline', 'days',
-                'new', 'posted', 'url', 'why', 'status', 'palier', 'first_seen', 'icon']
+                'new', 'posted', 'url', 'why', 'status', 'palier', 'first_seen', 'icon', 'link', 'career']
 
 
 def write_data(out, records, coverage, targets, radar_auto, health, cfg, summary=None):
     """Offers worth showing (open, not senior/out of cycle) + every offer you follow, companies, radar, health."""
-    from report import COMPANY, FOLLOW, STATUS, TIER
+    import links
+    from report import COMPANY, FOLLOW, LINK, STATUS, TIER
     out.mkdir(parents=True, exist_ok=True)
-    closed = {'Fermée confirmée', 'Retirée selon Jobfeed', 'Deadline passée'}
+    from report import CLOSED as closed
     shown = [r for r in records if (r[TIER] <= 3 and r[STATUS] not in closed) or r[FOLLOW]]
     open_count, match_count = {}, {}
     for r in records:
@@ -57,13 +58,22 @@ def write_data(out, records, coverage, targets, radar_auto, health, cfg, summary
             continue
         target = targets.get(row.get('cible_jobfeed')) or targets.get(name) or {}
         status = worst.get(name, ['', '', '', '', ''])
+        pages = links.career_links(name, target, row)
         companies.append({'name': name, 'family': row.get('famille', ''), 'mode': row.get('mode', ''),
                           'palier': row.get('palier', ''), 'ats': row.get('ats', ''),
-                          'career': row.get('site') or target.get('career_url') or '',
-                          'students': target.get('grad_scheme_url') or '', 'open': open_count.get(name, 0),
+                          'career': pages['career'], 'students': pages['students'], 'graduate': pages['graduate'],
+                          'open': open_count.get(name, 0),
                           'match': match_count.get(name, 0), 'health': status[2], 'checked': status[1],
                           'detail': (status[4] or '')[:160]})
-    data = {'meta': {'generated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
+    open_records = [r for r in records if r[STATUS] not in closed and r[TIER] <= 3]
+    link_stats = {state: sum(1 for r in open_records if r[LINK] == state)
+                  for state in (links.VERIFIED, links.DIRECT, links.EXPIRED, links.MISSING)}
+    link_stats['expirées'] = sum(1 for r in records if r[STATUS] == 'Lien expiré')
+    link_stats['total'] = len(open_records)
+    useful = [r for r in open_records if r[TIER] <= 2]
+    link_stats['pertinentes'] = len(useful)
+    link_stats['pertinentes_vérifiées'] = sum(1 for r in useful if r[LINK] == links.VERIFIED)
+    data = {'meta': {'links': link_stats, 'generated': dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),
                      'graduation': cfg.get('graduation_year'), 'statuses': decisions.STATUSES,
                      'fields': OFFER_FIELDS, 'repo': os.environ.get('GITHUB_REPOSITORY', '')},
             'offers': [offer_payload(r) for r in shown],

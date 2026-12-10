@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Liens directs vers les offres
+
+- Bouton « Postuler ↗ » (nouvel onglet) sur le site ; « Postuler ↗ » dans l'Excel ; liens directs dans l'e-mail.
+- Audit des 21 223 liens : 300 SmartRecruiters (adresse API) et 116 Baird / Perella Weinberg (myworkdaysite sans employeur)
+  reconstruits au format public officiel ; 25 Uniper réparés (« (w/m/d) ») ; liens génériques repérés.
+- Vérification quotidienne en ligne (link_state.json) : vérifié / expiré ; « Lien direct indisponible » + « Site carrière » sinon.
+- Page Entreprises : site carrière, stages & étudiants, graduate programmes séparés. Indicateur de liens vérifiés (Technique).
+
 ## 2026-12-10 — V2 : site, boutons, suivi de candidatures
 
 - Site statique GitHub Pages (Dashboard, Opportunités, Mes candidatures, Favoris, Radar, Entreprises, Technique), mêmes données que l'Excel.

@@ -60,7 +60,7 @@ jobs:
       - name: Rapport
         id: rapport
         continue-on-error: true
-        run: python terminal.py export --sans-controle
+        run: python terminal.py export --sans-controle --verifier-liens 1500
 
       - name: Sauvegarder l'état
         run: |

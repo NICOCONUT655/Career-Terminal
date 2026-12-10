@@ -117,6 +117,55 @@ class TestTri(unittest.TestCase):
             self.assertIn('POSTULÉES', book.read('xl/workbook.xml').decode())
 
 
+    def test_direct_links(self):
+        import links
+        from notify_github import posting
+        self.assertEqual(links.official_url('https://api.smartrecruiters.com/v1/companies/Vitol/postings/7440001'),
+                         'https://jobs.smartrecruiters.com/Vitol/7440001')
+        self.assertEqual(links.official_url('https://careers.uniper.energy/job/Landshut-Werkstudent-(w/m/d)/89697'),
+                         'https://careers.uniper.energy/job/Landshut-Werkstudent-(w%2Fm%2Fd)/89697')
+        self.assertEqual(links.official_url('https://wd1.myworkdaysite.com/Careers/job/EUR-London/IB-Analyst_R2026807',
+                                            'wd_baird_IB-Analyst_R2026807'),
+                         'https://wd1.myworkdaysite.com/recruiting/baird/Careers/job/EUR-London/IB-Analyst_R2026807')
+        self.assertEqual(links.official_url('https://jobs.citi.com/job/new-york/analyst/287/1021'),
+                         'https://jobs.citi.com/job/new-york/analyst/287/1021')
+        pages = links.known_pages({'X': {'career_url': 'https://x.com/careers/'}})
+        self.assertTrue(links.is_generic('https://www.learlab.com/careers/vacancies/', 'lear_944b'))
+        self.assertTrue(links.is_generic('https://x.com/careers', 'x_1', pages))
+        self.assertFalse(links.is_generic('https://jobs.commerzbank.com/index.php?ac=jobad&id=63365', 'beesite_cb_63365'))
+        self.assertFalse(links.is_generic('https://www.alpiq.com/career/open-jobs/your-application/17', 'alpiq_R-10113'))
+        self.assertFalse(links.is_generic('https://ms.wd5.myworkdayjobs.com/External/job/NY/Analyst_JR047605', 'wd_ms_JR047605'))
+        state = {'a': {'s': links.EXPIRED, 'url': 'https://e.com/job/1', 'd': '2026-12-10'}}
+        self.assertEqual(links.status('a', 'https://e.com/job/1', state), (links.EXPIRED, 'https://e.com/job/1'))
+        self.assertEqual(links.status('a', 'https://e.com/job/2', state)[0], links.DIRECT)  # new URL = new check
+        self.assertEqual(links.status('b', 'https://x.com/careers/', {}, pages), (links.MISSING, ''))
+        self.assertEqual(links.career_links('X', {'grad_scheme_url': 'https://x.com/graduate-programme'})['graduate'],
+                         'https://x.com/graduate-programme')
+
+        class Page:
+            def __init__(self, code, url, text=''):
+                self.status_code, self.url, self.encoding = code, url, 'utf-8'
+                self.raw = type('R', (), {'read': lambda _s, *a, **k: text.encode()})()
+
+            def close(self):
+                pass
+
+        def session(page):
+            return type('S', (), {'get': lambda _s, *a, **k: page})()
+
+        url = 'https://boards.greenhouse.io/virtu/jobs/123456'
+        self.assertEqual(links.check('gh_123456', url, 'Trader', session(Page(404, url)))['s'], links.EXPIRED)
+        self.assertEqual(links.check('gh_123456', url, 'Trader', session(Page(200, 'https://boards.greenhouse.io/virtu')))['s'],
+                         links.EXPIRED)  # redirected to the generic board
+        self.assertEqual(links.check('gh_123456', url, 'Rates Trader', session(Page(200, url, 'Rates Trader London')))['s'],
+                         links.VERIFIED)
+        self.assertIsNone(links.check('gh_123456', url, 'Trader', session(Page(403, url))))  # proves nothing
+        moved = Page(200, 'https://www.ckw.ch/jobs/fachspezialist-energiemanagement', 'Fachspezialist Energiemanagement Projekte')
+        self.assertEqual(links.check('teamtailor_8850941', 'https://ckw.teamtailor.com/jobs/8850941-fachspezialist',
+                                     'Fachspezialist Energiemanagement Projekte', session(moved))['s'], links.VERIFIED)
+        self.assertIn('site carrière', posting('Trader', {'career': 'https://x.com/careers', 'why': '⚠️ lien direct indisponible'}))
+        self.assertEqual(posting('Trader', 'https://e.com/job/1'), '[Trader](https://e.com/job/1)')
+
     def test_site_actions_survive_rescan_and_regeneration(self):
         """Scénario V2 : postulé, masqué, favori (+ favori ET postulé), rescan, régénération site + Excel."""
         import apply_actions

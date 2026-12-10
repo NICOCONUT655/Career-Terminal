@@ -28,9 +28,17 @@ def today():
         return dt.date.today()
 
 
+def posting(title, url):
+    """Direct link to the posting, or the career site with an explicit warning (never a guessed link)."""
+    if isinstance(url, dict):
+        career = f" · [site carrière]({url['career']})" if url.get('career') else ''
+        return f"{title} — {url.get('why', '⚠️ lien direct indisponible')}{career}"
+    return f"[{title}]({url})" if url else f"{title} — ⚠️ lien direct indisponible"
+
+
 def offer_line(row):
     company, title, location, url, deadline = row[:5]
-    return f"- **{company}** — [{title}]({url}) — {location or 'lieu ?'}" + (f" — ⏳ {deadline}" if deadline else '')
+    return f"- **{company}** — {posting(title, url)} — {location or 'lieu ?'}" + (f" — ⏳ {deadline}" if deadline else '')
 
 
 def build(summary, day, links):
@@ -53,11 +61,11 @@ def build(summary, day, links):
     mine = summary.get('selection_deadlines', [])
     if mine:
         lines += ['', f"## ⏰ Tes candidatures et favoris : deadlines sous 21 jours ({len(mine)})"]
-        lines += [f"- {d} — {'✅' if kind == 'Postulé' else '⭐'} **{c}** — [{t}]({u})" for c, t, u, d, kind in mine[:10]]
+        lines += [f"- {d} — {'✅' if kind == 'Postulé' else '⭐'} **{c}** — {posting(t, u)}" for c, t, u, d, kind in mine[:10]]
     deadlines = summary.get('deadline_rows', [])
     if deadlines:
         lines += ['', f"## ⏳ Deadlines dans les 14 jours ({len(deadlines)})"]
-        lines += [f"- {d} — **{c}** — [{t}]({u})" for c, t, u, d in deadlines[:10]]
+        lines += [f"- {d} — **{c}** — {posting(t, u)}" for c, t, u, d in deadlines[:10]]
     changes, soon = summary.get('radar_changes', []), summary.get('radar_soon', [])
     if changes or soon:
         lines += ['', '## 📡 Radar']
@@ -71,11 +79,11 @@ def build(summary, day, links):
         top = summary.get('top_targets', [])
         lines += ['', f"## 🗓️ Récap du dimanche : les {len(top)} meilleures cibles ouvertes"]
         lines += [offer_line(r) for r in top] or ['- Aucune.']
-        lines += ['', '_Pensez à mettre à jour votre suivi (classeur de contrôle ou suivi.csv)._']
+        lines += ['', '_Pense à mettre à jour ton suivi sur le site (onglet Mes candidatures)._']
     health = summary.get('health', {})
     lines += ['', f"Collecte : {health.get('Collecte terminee', 0)} OK · {health.get('Erreur', 0)} en erreur · "
                   f"{health.get('Veille manuelle', 0)} en veille manuelle (onglet ALERTES OFFICIELLES).",
-              '', f"📊 [Rapport Excel]({links['report']}) · 🗓️ [Calendrier]({links['ics']}) · [Exécution]({links['run']})",
+              '', (f"🖥️ [Site]({links['site']}) · " if links.get('site') else '') + f"📊 [Rapport Excel]({links['report']}) · 🗓️ [Calendrier]({links['ics']}) · [Exécution]({links['run']})",
               '', '_Aucune candidature n’est envoyée automatiquement. Vérifiez chaque offre sur la page officielle._']
     return title, '\n'.join(lines)[:MAX_BODY]
 
@@ -100,7 +108,8 @@ def main():
     branch = os.environ.get('CAREER_STATE_BRANCH', 'etat')
     links = {'report': f'{server}/{repo}/raw/{branch}/rapport/Career_Terminal.xlsx',
              'ics': f'{server}/{repo}/blob/{branch}/rapport/Career_Terminal.ics',
-             'run': f"{server}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"}
+             'run': f"{server}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}",
+             'site': f"https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[-1]}/" if '/' in repo else ''}
     day = today()
     title, body = build(summary, day, links)
     owner = os.environ.get('GITHUB_REPOSITORY_OWNER')
